@@ -1,12 +1,14 @@
 import tempfile
-from datetime import date
+from datetime import date, datetime
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
 from django.urls import reverse
 from rest_framework.test import APITestCase
 
-from .models import CrewMember, Founder, Newsletter
+from django.utils import timezone
+
+from .models import CrewMember, Event, Founder, Newsletter
 
 
 class ContentApiTests(APITestCase):
@@ -118,3 +120,28 @@ class ContentApiTests(APITestCase):
         self.assertEqual(founder_response.status_code, 200)
         self.assertEqual(len(founder_response.data), 1)
         self.assertEqual(founder_response.data[0]["name"], "Founder")
+
+    def test_event_api_returns_only_published_events(self):
+        Event.objects.create(
+            title="Live event",
+            description="Live now.",
+            category=Event.Category.SPECIAL,
+            status=Event.Status.LIVE,
+            start_at=timezone.make_aware(datetime(2026, 12, 11, 18)),
+            is_published=True,
+        )
+        Event.objects.create(
+            title="Draft event",
+            description="Not public.",
+            category=Event.Category.INTERNALS,
+            status=Event.Status.UPCOMING,
+            start_at=timezone.make_aware(datetime(2026, 12, 12, 18)),
+            is_published=False,
+        )
+
+        response = self.client.get(reverse("event-list"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["title"], "Live event")
+        self.assertEqual(response.data[0]["status"], "live")

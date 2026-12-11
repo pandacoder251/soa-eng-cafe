@@ -12,10 +12,12 @@ export default function Newsletter({ theme }) {
     error,
     loading,
   } = useApiCollection("/newsletters/");
+
   const selectedNewsletter = useMemo(() => {
     const issueParam = Number(
       new URLSearchParams(window.location.search).get("issue"),
     );
+
     return (
       newsletters.find(
         (newsletter) => newsletter.id === issueParam,
@@ -33,7 +35,9 @@ export default function Newsletter({ theme }) {
       <header className="newsletter-header">
         <div>
           <p className="newsletter-eyebrow">SOA English Café library</p>
-          <h1 id="newsletter-heading">Newsletter Archive</h1>
+          <h1 id="newsletter-heading" data-theme={theme}>
+            Newsletter Archive
+          </h1>
         </div>
         <p className="newsletter-header-description">
           Read the selected publication directly in the interactive

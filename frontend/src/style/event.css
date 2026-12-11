@@ -1,0 +1,423 @@
+.events-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
+  color: var(--events-text);
+  background: var(--events-bg);
+  font-family: "NYT Cheltenham", "Times New Roman", serif;
+}
+
+.events-page__ambient {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(70px);
+}
+
+.events-page__ambient--radial {
+  top: -12rem;
+  right: -8rem;
+  width: 32rem;
+  height: 32rem;
+  background: var(--events-glow);
+}
+
+.events-page__ambient--accent {
+  bottom: 8rem;
+  left: -10rem;
+  width: 24rem;
+  height: 24rem;
+  background: var(--events-accent-glow);
+}
+
+.events-page__hero,
+.events-page__schedule-shell {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+}
+
+.events-page__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 0.38fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.events-page__hero-card,
+.events-page__next-event,
+.events-page__schedule-panel {
+  border: 1px solid var(--events-border);
+  background: var(--events-card);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+.events-page__hero-card {
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: 28px;
+}
+
+.events-page__hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+  color: var(--events-accent);
+  font-family: "NYT Franklin", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.events-page__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--events-accent);
+  box-shadow: 0 0 0 5px var(--events-accent-soft);
+}
+
+.events-page__hero h1 {
+  max-width: 760px;
+  margin-bottom: 1.5rem;
+  font-family: "NYT Franklin", Arial, sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.events-page__hero-copy {
+  max-width: 760px;
+  line-height: 1.75;
+}
+
+.events-page__hero-copy p {
+  margin-bottom: 1rem;
+}
+
+.events-page__hero-subtitle {
+  color: var(--events-accent);
+  font-family: "NYT Franklin", Arial, sans-serif;
+  font-weight: 800;
+}
+
+.events-page__hero-copy ul {
+  margin: 0 0 1.25rem 1.25rem;
+}
+
+.events-page__next-event {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  border-radius: 28px;
+}
+
+.events-page__next-event-date {
+  display: flex;
+  flex-direction: column;
+  color: var(--events-accent);
+  font-family: "NYT Franklin", Arial, sans-serif;
+}
+
+.events-page__next-event-date span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.events-page__next-event-date strong {
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  line-height: 1;
+}
+
+.events-page__next-event-copy > span {
+  color: var(--events-accent);
+  font-family: "NYT Franklin", Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.events-page__next-event-copy p {
+  margin: 0.55rem 0 1.25rem;
+  font-size: 1.1rem;
+}
+
+.events-page__next-event-copy small {
+  color: var(--events-muted);
+}
+
+.events-page__schedule-shell {
+  position: relative;
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+
+
+.events-page__schedule-panel {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: 28px;
+}
+
+.events-page__filters {
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.events-page__filter-list {
+  display: flex;
+  gap: 0.65rem;
+  min-width: max-content;
+}
+
+.events-page__filter {
+  padding: 0.75rem 1rem;
+  color: var(--events-text);
+  border: 1px solid var(--events-border);
+  border-radius: 999px;
+  background: transparent;
+  font-family: "NYT Franklin", Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.events-page__filter:hover {
+  transform: translateY(-2px);
+}
+
+.events-page__filter--active {
+  color: var(--events-button-text);
+  border-color: var(--events-accent);
+  background: var(--events-accent);
+}
+
+.events-page__items {
+  display: grid;
+  gap: 1rem;
+}
+
+.events-page__item {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  border: 1px solid var(--events-border);
+  border-radius: 20px;
+  background: var(--events-item);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.events-page__item:hover {
+  transform: translateY(-3px);
+  border-color: var(--events-accent);
+}
+
+.events-page__item[data-status="live"] {
+  border-color: var(--events-accent);
+}
+
+.events-page__item[data-status="upcoming"] {
+  border-left: 4px solid var(--events-accent);
+}
+
+.events-page__item[data-status="recent"] {
+  opacity: 0.84;
+}
+
+.events-page__date-block {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.events-page__date-box {
+  min-width: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--events-accent);
+  font-family: "NYT Franklin", Arial, sans-serif;
+}
+
+.events-page__date-box span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.events-page__date-box strong {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.events-page__date-divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--events-border);
+}
+
+.events-page__details {
+  min-width: 0;
+}
+
+.events-page__heading-row {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.45rem;
+}
+
+.events-page__weekday,
+.events-page__tag {
+  color: var(--events-muted);
+  font-family: "NYT Franklin", Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.events-page__tag {
+  color: var(--events-accent);
+}
+
+.events-page__details h2 {
+  margin-bottom: 0.45rem;
+  font-family: "NYT Franklin", Arial, sans-serif;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1.1;
+}
+
+.events-page__details p {
+  color: var(--events-muted);
+  line-height: 1.55;
+}
+
+.events-page__meta {
+  flex-shrink: 0;
+}
+
+.events-page__time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  color: var(--events-accent);
+  border: 1px solid var(--events-border);
+  border-radius: 999px;
+  font-family: "NYT Franklin", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.events-page__status {
+  margin: 1.5rem 0;
+  color: var(--events-muted);
+  text-align: center;
+}
+
+.events-page__clock {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+body[data-theme="light"] {
+  --events-bg: #f1ebe5;
+  --events-text: #29251f;
+  --events-muted: #73685f;
+  --events-accent: #a71924;
+  --events-accent-soft: rgba(167, 25, 36, 0.14);
+  --events-accent-glow: rgba(167, 25, 36, 0.08);
+  --events-border: rgba(61, 48, 39, 0.16);
+  --events-card: rgba(255, 250, 244, 0.88);
+  --events-item: rgba(255, 255, 255, 0.58);
+  --events-button-text: #ffffff;
+  --events-glow: rgba(167, 25, 36, 0.08);
+}
+
+body[data-theme="dark"] {
+  --events-bg: #1f1c18;
+  --events-text: #f4eee6;
+  --events-muted: #c6bbb0;
+  --events-accent: #ef5963;
+  --events-accent-soft: rgba(239, 89, 99, 0.16);
+  --events-accent-glow: rgba(239, 89, 99, 0.08);
+  --events-border: rgba(255, 255, 255, 0.14);
+  --events-card: rgba(48, 42, 36, 0.92);
+  --events-item: rgba(20, 20, 20, 0.38);
+  --events-button-text: #ffffff;
+  --events-glow: rgba(239, 89, 99, 0.08);
+}
+
+@media (max-width: 820px) {
+  .events-page__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .events-page__next-event {
+    flex-direction: row;
+    align-items: end;
+  }
+
+  .events-page__item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .events-page__meta {
+    margin-left: 98px;
+  }
+}
+
+@media (max-width: 520px) {
+  .events-page {
+    padding: 3.5rem 1rem;
+  }
+
+  .events-page__hero-card,
+  .events-page__next-event,
+  .events-page__schedule-panel {
+    border-radius: 20px;
+  }
+
+  .events-page__hero-card,
+  .events-page__next-event,
+  .events-page__schedule-panel {
+    padding: 1.25rem;
+  }
+
+  .events-page__next-event {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .events-page__date-block {
+    align-items: flex-start;
+  }
+
+  .events-page__date-box {
+    min-width: 58px;
+  }
+
+  .events-page__date-box strong {
+    font-size: 2.25rem;
+  }
+
+  .events-page__meta {
+    margin-left: 82px;
+  }
+
+ 
+}

@@ -37,7 +37,7 @@ export default function Header({ theme, onToggleTheme }) {
             <li><a href="/newsletter" onClick={() => setMenuOpen(false)}>Newsletter</a></li>
             <li><a href="#founder" onClick={() => setMenuOpen(false)}>Founder</a></li>
             <li><a href="#core" onClick={() => setMenuOpen(false)}>Core</a></li>
-            <li><a href="#events" onClick={() => setMenuOpen(false)}>Events</a></li>
+            <li><a href="/events" onClick={() => setMenuOpen(false)}>Events</a></li>
             <li><a href="#spotlight" onClick={() => setMenuOpen(false)}>Spotlight</a></li>
           </ul>
         </nav>

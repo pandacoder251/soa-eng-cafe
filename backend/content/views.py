@@ -6,10 +6,11 @@ from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
-from .models import CrewMember, Founder, Newsletter
+from .models import CrewMember, Event, Founder, Newsletter
 from .serializers import (
     CrewMemberSerializer,
     FounderSerializer,
+    EventSerializer,
     NewsletterSerializer,
 )
 
@@ -48,3 +49,11 @@ class FounderViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self):
         return Founder.objects.filter(is_active=True)
+
+
+class EventViewSet(ReadOnlyModelViewSet):
+    serializer_class = EventSerializer
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        return Event.objects.filter(is_published=True)

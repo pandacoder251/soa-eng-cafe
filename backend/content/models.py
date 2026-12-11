@@ -52,3 +52,41 @@ class Founder(models.Model):
 
     def __str__(self):
         return f"{self.name} — {self.role}"
+
+
+class Event(models.Model):
+    class Category(models.TextChoices):
+        FLAGGED = "flagged", "Flagged Events"
+        INTERNALS = "internals", "Internals"
+        SPECIAL = "special", "Special"
+        PODCASTS = "podcasts", "Podcasts"
+
+    class Status(models.TextChoices):
+        LIVE = "live", "Live"
+        UPCOMING = "upcoming", "Upcoming"
+        RECENT = "recent", "Recent"
+
+    title = models.CharField(max_length=200)
+    description = models.TextField()
+    category = models.CharField(
+        max_length=20,
+        choices=Category.choices,
+        default=Category.SPECIAL,
+    )
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.UPCOMING,
+    )
+    start_at = models.DateTimeField()
+    location = models.CharField(max_length=200, default="SOA English Café")
+    is_published = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["order", "start_at"]
+
+    def __str__(self):
+        return f"{self.title} ({self.status})"

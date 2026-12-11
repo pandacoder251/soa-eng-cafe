@@ -3,6 +3,7 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import Substack from "./components/Substack.jsx";
+import Events from "./pages/Event.jsx";
 import NewsletterCard from "./components/Newsletter_card.jsx";
 import Newsletter from "./pages/Newsletter.jsx";
 
@@ -12,6 +13,8 @@ export default function App() {
   );
   const isNewsletterPage =
     window.location.pathname.replace(/\/+$/, "") === "/newsletter";
+  const isEventsPage =
+    window.location.pathname.replace(/\/+$/, "") === "/events";
 
   useEffect(() => {
     document.body.dataset.theme = theme;
@@ -29,6 +32,15 @@ export default function App() {
       <>
         <Header theme={theme} onToggleTheme={toggleTheme} />
         <Newsletter theme={theme} />
+      </>
+    );
+  }
+
+  if (isEventsPage) {
+    return (
+      <>
+        <Header theme={theme} onToggleTheme={toggleTheme} />
+        <Events theme={theme} />
       </>
     );
   }
