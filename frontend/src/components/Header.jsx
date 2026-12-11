@@ -12,16 +12,21 @@ export default function Header({ theme, onToggleTheme }) {
     <header>
       <div className="head">
 
-        {/* Logo */}
+         {/* Logo */}
         <div className="logo">
           <a href="/">
             {theme === "dark" ? (
               <img src={darkThemeLogo} alt="SOA English Café" />
             ) : (
-              <img src={lightThemeLogo} alt="SOA English Café" />
+              <img
+                className="light-logo"
+                src={lightThemeLogo}
+                alt="SOA English Café"
+              />
             )}
           </a>
         </div>
+
 
         {/* Navigation */}
         <nav

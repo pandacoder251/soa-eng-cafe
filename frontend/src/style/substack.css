@@ -1,0 +1,313 @@
+
+/* ---------- SUBSTACK SECTION ---------- */
+
+.substack-section {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    padding: clamp(2rem, 6vw, 5rem);
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: var(--substack-text);
+    font-family: "NYT Cheltenham", "Times New Roman", serif;
+}
+
+.substack-section::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--substack-overlay);
+}
+
+/* ---------- SUBSCRIPTION CARD ---------- */
+
+.footer-center {
+    position: relative;
+    width: min(520px, 100%);
+    padding: clamp(2.25rem, 4vw, 3.5rem);
+
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    border: 1px solid var(--substack-border);
+    border-radius: 28px;
+    background: var(--substack-card);
+
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.footer-center::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    border-radius: 28px 28px 0 0;
+    background: var(--substack-accent);
+}
+
+.footer-articles,
+.card-main {
+    width: 100%;
+}
+
+.footer-articles {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.substack-eyebrow {
+    margin-bottom: 0.75rem;
+    color: var(--substack-accent);
+    font-family: "NYT Franklin", Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.footer-articles h2 {
+    margin-bottom: 1rem;
+    color: var(--substack-text);
+
+    font-family: "NYT Franklin", "Times New Roman", serif;
+    font-size: clamp(2.35rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.substack-description {
+    max-width: 460px;
+    color: var(--substack-text);
+    font-size: clamp(1rem, 1.35vw, 1.15rem);
+    line-height: 1.7;
+}
+
+/* ---------- SUBSTACK EMBED ---------- */
+
+.card-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.substack-container {
+    width: 100%;
+    max-width: 440px;
+    height: 190px;
+    overflow: hidden;
+
+    border: 1px solid var(--substack-border);
+    border-radius: 22px;
+    background: var(--substack-form-bg);
+
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+
+.substack-container iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 22px;
+}
+
+/* ---------- SOCIAL FOOTER ---------- */
+
+.footer {
+    width: 100%;
+    padding: 2rem 1.5rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+
+    background: var(--footer-bg, #111);
+    color: var(--footer-text, #fff);
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+}
+
+.footer-socials a {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.footer-socials svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.footer-socials a:hover {
+    color: var(--footer-bg, #111);
+    background: var(--footer-text, #fff);
+    border-color: var(--footer-text, #fff);
+    transform: translateY(-4px);
+}
+
+.footer-socials a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.footer-copyright {
+    margin: 0;
+    font-family: "NYT Franklin", Arial, sans-serif;
+    font-size: 0.8rem;
+    text-align: center;
+    opacity: 0.7;
+}
+
+/* ---------- LIGHT THEME ---------- */
+
+body[data-theme="light"] {
+    --substack-card: rgba(255, 255, 255, 0.76);
+    --substack-border: rgba(61, 48, 39, 0.18);
+    --substack-text: #29251f;
+    --substack-accent: #a71924;
+    --substack-form-bg: rgba(255, 255, 255, 0.82);
+
+    --substack-overlay: linear-gradient(
+        90deg,
+        rgba(241, 235, 229, 0.08),
+        rgba(241, 235, 229, 0.34)
+    );
+
+    --footer-bg: #f1ebe5;
+    --footer-text: #29251f;
+}
+
+/* ---------- DARK THEME ---------- */
+
+body[data-theme="dark"] {
+    --substack-card: rgba(20, 20, 20, 0.78);
+    --substack-border: rgba(255, 255, 255, 0.14);
+    --substack-text: #f3f3f3;
+    --substack-accent: #ef5963;
+    --substack-form-bg: rgba(20, 20, 20, 0.9);
+
+    --substack-overlay: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.12),
+        rgba(0, 0, 0, 0.52)
+    );
+
+    --footer-bg: #141414;
+    --footer-text: #f3f3f3;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 768px) {
+    .substack-section {
+        min-height: auto;
+        padding: 3rem 1.25rem;
+        justify-content: center;
+    }
+
+    .footer-center {
+        width: 100%;
+        padding: 2rem 1.5rem;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .footer-articles {
+        align-items: center;
+    }
+
+    .footer-articles h2 {
+        font-size: 2.2rem;
+    }
+
+    .substack-description {
+        max-width: 100%;
+    }
+
+    .substack-container {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .substack-section {
+        padding: 2rem 1rem;
+    }
+
+    .footer-center {
+        padding: 2rem 1.25rem;
+        border-radius: 22px;
+    }
+
+    .footer-articles h2 {
+        font-size: 1.9rem;
+    }
+
+    .substack-container {
+        height: 190px;
+    }
+
+    .footer {
+        padding: 1.5rem 1rem;
+    }
+
+    .footer-socials {
+        gap: 1rem;
+    }
+
+    .footer-socials a {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-socials a {
+        transition: none;
+    }
+
+    .footer-socials a:hover {
+        transform: none;
+    }
+}
