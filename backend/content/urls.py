@@ -1,7 +1,7 @@
 from rest_framework.routers import DefaultRouter
 
 from .views import (
-    CrewMemberViewSet,
+    CoreMemberViewSet,
     EventViewSet,
     FounderViewSet,
     NewsletterViewSet,
@@ -9,8 +9,8 @@ from .views import (
 
 router = DefaultRouter()
 router.register("newsletters", NewsletterViewSet, basename="newsletter")
-router.register("crew", CrewMemberViewSet, basename="crew")
 router.register("founders", FounderViewSet, basename="founder")
+router.register("core-members", CoreMemberViewSet, basename="core-member")
 router.register("events", EventViewSet, basename="event")
 
 urlpatterns = router.urls

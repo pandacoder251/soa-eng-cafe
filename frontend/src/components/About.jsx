@@ -28,13 +28,8 @@ function About({ theme }) {
     error: founderError,
     loading: founderLoading,
   } = useApiCollection("/founders/");
-  const {
-    data: crew,
-    error: crewError,
-    loading: crewLoading,
-  } = useApiCollection("/crew/");
-  const profileError = founderError || crewError;
-  const profileLoading = founderLoading || crewLoading;
+  const profileError = founderError;
+  const profileLoading = founderLoading;
 
   return (
     <section
@@ -151,16 +146,6 @@ function About({ theme }) {
             </section>
           )}
 
-          {crew.length > 0 && (
-            <section className="about-team-section">
-              <h2>Our Crew</h2>
-              <div className="about-profile-grid">
-                {crew.map((member) => (
-                  <ProfileCard key={member.id} profile={member} />
-                ))}
-              </div>
-            </section>
-          )}
         </div>
       </div>
     </section>

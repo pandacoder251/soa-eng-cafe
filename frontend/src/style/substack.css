@@ -44,8 +44,8 @@
 
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
 
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(24px) saturate(125%);
+    -webkit-backdrop-filter: blur(24px) saturate(125%);
 }
 
 .footer-center::before {
@@ -139,6 +139,8 @@
     border: 1px solid var(--substack-border);
     border-radius: 22px;
     background: var(--substack-form-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
 }
@@ -226,11 +228,11 @@
 /* ---------- LIGHT THEME ---------- */
 
 body[data-theme="light"] {
-    --substack-card: rgba(255, 255, 255, 0.76);
+    --substack-card: rgba(255, 255, 255, 0.62);
     --substack-border: rgba(61, 48, 39, 0.18);
     --substack-text: #29251f;
     --substack-accent: #a71924;
-    --substack-form-bg: rgba(255, 255, 255, 0.82);
+    --substack-form-bg: rgba(255, 255, 255, 0.68);
 
     --substack-overlay: linear-gradient(
         90deg,
@@ -245,11 +247,11 @@ body[data-theme="light"] {
 /* ---------- DARK THEME ---------- */
 
 body[data-theme="dark"] {
-    --substack-card: rgba(20, 20, 20, 0.78);
+    --substack-card: rgba(20, 20, 20, 0.62);
     --substack-border: rgba(255, 255, 255, 0.14);
     --substack-text: #f3f3f3;
     --substack-accent: #ef5963;
-    --substack-form-bg: rgba(20, 20, 20, 0.9);
+    --substack-form-bg: rgba(20, 20, 20, 0.68);
 
     --substack-overlay: linear-gradient(
         90deg,

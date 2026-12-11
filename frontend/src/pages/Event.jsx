@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { useApiCollection } from "../utils/api.js";
+import eventDark from "../assets/event_dark.png";
+import eventLight from "../assets/event_light.png";
 import "../style/event.css";
 
 const filters = [
@@ -46,6 +48,8 @@ function EventStatus({ event }) {
 
 export default function Events({ theme }) {
   const [activeFilter, setActiveFilter] = useState("all");
+  const backgroundImage =
+    theme === "dark" ? eventDark : eventLight;
   const {
     data: events,
     error,
@@ -76,6 +80,7 @@ export default function Events({ theme }) {
       id="events"
       className="events-page"
       data-theme={theme}
+      style={{ backgroundImage: `url("${backgroundImage}")` }}
       aria-labelledby="events-heading"
     >
       <div

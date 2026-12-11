@@ -8,7 +8,7 @@ from rest_framework.test import APITestCase
 
 from django.utils import timezone
 
-from .models import CrewMember, Event, Founder, Newsletter
+from .models import CoreMember, Event, Founder, Newsletter
 
 
 class ContentApiTests(APITestCase):
@@ -73,29 +73,11 @@ class ContentApiTests(APITestCase):
         self.assertIn("inline", response["Content-Disposition"])
         self.assertNotIn("X-Frame-Options", response)
 
-    def test_profile_apis_return_only_active_profiles(self):
+    def test_profile_api_returns_only_active_founders(self):
         photo = SimpleUploadedFile(
             "profile.jpg",
             b"test image",
             content_type="image/jpeg",
-        )
-        CrewMember.objects.create(
-            name="Active Crew",
-            role="Editor",
-            quote="Words matter.",
-            photo=photo,
-            is_active=True,
-        )
-        CrewMember.objects.create(
-            name="Hidden Crew",
-            role="Editor",
-            quote="Hidden.",
-            photo=SimpleUploadedFile(
-                "hidden.jpg",
-                b"test image",
-                content_type="image/jpeg",
-            ),
-            is_active=False,
         )
         Founder.objects.create(
             name="Founder",
@@ -109,13 +91,7 @@ class ContentApiTests(APITestCase):
             is_active=True,
         )
 
-        crew_response = self.client.get(reverse("crew-list"))
         founder_response = self.client.get(reverse("founder-list"))
-
-        self.assertEqual(crew_response.status_code, 200)
-        self.assertEqual(len(crew_response.data), 1)
-        self.assertEqual(crew_response.data[0]["name"], "Active Crew")
-        self.assertTrue(crew_response.data[0]["photo_url"].endswith(".jpg"))
 
         self.assertEqual(founder_response.status_code, 200)
         self.assertEqual(len(founder_response.data), 1)
@@ -145,3 +121,25 @@ class ContentApiTests(APITestCase):
         self.assertEqual(len(response.data), 1)
         self.assertEqual(response.data[0]["title"], "Live event")
         self.assertEqual(response.data[0]["status"], "live")
+
+    def test_core_member_api_returns_session_and_photo(self):
+        CoreMember.objects.create(
+            name="Core Member",
+            role="Creative Lead",
+            quote="Create with purpose.",
+            photo=SimpleUploadedFile(
+                "core.jpg",
+                b"test image",
+                content_type="image/jpeg",
+            ),
+            session="2026-2027",
+            is_active=True,
+        )
+
+        response = self.client.get(reverse("core-member-list"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["name"], "Core Member")
+        self.assertEqual(response.data[0]["session"], "2026-2027")
+        self.assertTrue(response.data[0]["photo_url"].endswith(".jpg"))

@@ -133,11 +133,13 @@ every 30 seconds, so admin updates appear without rebuilding the frontend.
 |---|---|
 | `GET /api/newsletters/` | Published newsletter PDFs |
 | `GET /api/newsletters/<id>/read/` | Inline, iframe-readable PDF |
-| `GET /api/crew/` | Active crew profiles |
 | `GET /api/founders/` | Active founder profiles |
+| `GET /api/core-members/` | Active core member profiles |
 
 Newsletter records require a title, PDF, and issue date. Crew and founder
 records require a name, role, quote, and photograph.
+
+Core member records require a name, role, quote, photograph, and session.
 
 The newsletter list includes a `read_url` for the inline PDF endpoint. The
 frontend uses this URL in its embedded PDF viewer.

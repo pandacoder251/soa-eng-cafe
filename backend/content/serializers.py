@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from django.urls import reverse
 
-from .models import CrewMember, Event, Founder, Newsletter
+from .models import CoreMember, Event, Founder, Newsletter
 
 
 class NewsletterSerializer(serializers.ModelSerializer):
@@ -54,14 +54,23 @@ class ProfileSerializer(serializers.ModelSerializer):
         return request.build_absolute_uri(obj.photo.url)
 
 
-class CrewMemberSerializer(ProfileSerializer):
-    class Meta(ProfileSerializer.Meta):
-        model = CrewMember
-
-
 class FounderSerializer(ProfileSerializer):
     class Meta(ProfileSerializer.Meta):
         model = Founder
+
+
+class CoreMemberSerializer(ProfileSerializer):
+    class Meta(ProfileSerializer.Meta):
+        model = CoreMember
+        fields = [
+            "id",
+            "name",
+            "role",
+            "quote",
+            "photo_url",
+            "session",
+            "order",
+        ]
 
 
 class EventSerializer(serializers.ModelSerializer):

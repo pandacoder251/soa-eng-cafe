@@ -4,7 +4,11 @@
   overflow: hidden;
   padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem);
   color: var(--events-text);
-  background: var(--events-bg);
+  background-color: var(--events-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   font-family: "NYT Cheltenham", "Times New Roman", serif;
 }
 
@@ -13,11 +17,7 @@
   position: absolute;
   z-index: -2;
   inset: 0;
-  background:
-    linear-gradient(var(--events-grid), var(--events-grid)),
-    linear-gradient(90deg, var(--events-grid), var(--events-grid));
-  background-size: 64px 64px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 72%);
+  background: var(--events-background-overlay);
 }
 
 .events-page__ambient {
@@ -65,8 +65,8 @@
   box-shadow:
     0 18px 48px rgba(0, 0, 0, 0.12),
     inset 0 1px 0 var(--events-glass-highlight);
-  backdrop-filter: blur(24px) saturate(120%);
-  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
 }
 
 .events-page__hero-card {
@@ -231,8 +231,8 @@
   box-shadow:
     0 10px 26px rgba(0, 0, 0, 0.08),
     inset 0 1px 0 var(--events-glass-highlight);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
   transition:
     transform 180ms ease,
     border-color 180ms ease,
@@ -372,12 +372,17 @@ body[data-theme="light"] {
   --events-accent-soft: rgba(167, 25, 36, 0.14);
   --events-accent-glow: rgba(167, 25, 36, 0.08);
   --events-border: rgba(61, 48, 39, 0.16);
-  --events-card: rgba(255, 250, 244, 0.82);
-  --events-item: rgba(255, 255, 255, 0.62);
+  --events-card: rgba(255, 250, 244, 0.66);
+  --events-item: rgba(255, 255, 255, 0.52);
   --events-glass-highlight: rgba(255, 255, 255, 0.78);
   --events-grid: rgba(41, 37, 31, 0.045);
   --events-button-text: #ffffff;
   --events-glow: rgba(167, 25, 36, 0.08);
+  --events-background-overlay: linear-gradient(
+    90deg,
+    rgba(241, 235, 229, 0.42),
+    rgba(241, 235, 229, 0.72)
+  );
 }
 
 body[data-theme="dark"] {
@@ -388,15 +393,25 @@ body[data-theme="dark"] {
   --events-accent-soft: rgba(239, 89, 99, 0.16);
   --events-accent-glow: rgba(239, 89, 99, 0.08);
   --events-border: rgba(255, 255, 255, 0.14);
-  --events-card: rgba(48, 42, 36, 0.86);
-  --events-item: rgba(20, 20, 20, 0.46);
+  --events-card: rgba(48, 42, 36, 0.66);
+  --events-item: rgba(20, 20, 20, 0.52);
   --events-glass-highlight: rgba(255, 255, 255, 0.12);
   --events-grid: rgba(255, 255, 255, 0.045);
   --events-button-text: #ffffff;
   --events-glow: rgba(239, 89, 99, 0.08);
+  --events-background-overlay: linear-gradient(
+    90deg,
+    rgba(31, 28, 24, 0.42),
+    rgba(31, 28, 24, 0.72)
+  );
 }
 
 @media (max-width: 820px) {
+  .events-page {
+    background-attachment: scroll;
+    background-position: 25% center;
+  }
+
   .events-page__hero {
     grid-template-columns: 1fr;
   }
