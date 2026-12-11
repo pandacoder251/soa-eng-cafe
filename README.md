@@ -1,158 +1,214 @@
-# React Setup Guide
+# SOA English Café
 
-## 1. Prerequisites
+A responsive React website for SOA English Café, built with Vite. The site
+includes a theme-aware header, hero video, About section, Substack subscription
+card, and social footer.
 
-Install the following before creating a React project:
+## Requirements
 
-- **Node.js** – JavaScript runtime.
-- **npm** – Node Package Manager (comes with Node.js).
-- **VS Code** – Code editor.
+- **Node.js** `20.19` or newer, or Node.js `22.12` or newer
+- **npm** (included with Node.js)
+- A modern browser
 
-Check installation:
-
-```bash
-node -v
-npm -v
-```
-
-## 2. Create a React Project
-
-Using Vite (recommended):
+Check your versions:
 
 ```bash
-npm create vite@latest my-react-app
+node --version
+npm --version
 ```
 
-Select:
-- Framework: React
-- Variant: JavaScript
+The Node.js requirement comes from the installed Vite version.
 
-Navigate to the project:
+## Project layout
+
+The application is inside the `frontend` directory:
+
+```text
+soa-eng-cafe/
+├── frontend/
+│   ├── public/                  # Files served from the site root
+│   ├── src/
+│   │   ├── assets/              # Imported images and media
+│   │   ├── components/          # Header, Hero, About, and Substack
+│   │   ├── style/               # Component styles
+│   │   ├── utils/               # Substack configuration
+│   │   ├── App.jsx              # Main application component
+│   │   ├── main.jsx             # React entry point
+│   │   └── style.css            # Global styles
+│   ├── index.html
+│   ├── package.json
+│   └── package-lock.json
+└── README.md
+```
+
+## Installation
+
+From the repository root:
 
 ```bash
-cd my-react-app
+cd frontend
+npm ci
 ```
 
-## 3. Install Dependencies
+`npm ci` uses `package-lock.json` to install the exact dependency versions.
+Use `npm install` instead when intentionally changing dependencies.
+
+## Run locally
 
 ```bash
-npm install
-```
-
-This installs all dependencies listed in `package.json`.
-
-### Important npm Dependencies
-
-| Package | Purpose |
-|---|---|
-| react | Core React library |
-| react-dom | Renders React components into the DOM |
-| vite | Development server and build tool |
-| @vitejs/plugin-react | React support for Vite |
-
-Install additional packages when required:
-
-```bash
-npm install axios
-npm install react-router-dom
-npm install lucide-react
-```
-
-## 4. React and React DOM
-
-**React:** Used to create reusable UI components.
-
-**React DOM:** Connects React components to the browser DOM.
-
-Example (`src/main.jsx`):
-
-```jsx
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App.jsx';
-
-ReactDOM.createRoot(
-  document.getElementById('root')
-).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
-```
-
-## 5. Create a Component
-
-`src/App.jsx`
-
-```jsx
-function App() {
-  return (
-    <div>
-      <h1>Hello React!</h1>
-      <p>My first React application.</p>
-    </div>
-  );
-}
-
-export default App;
-```
-
-## 6. Start the Development Server
-
-```bash
+cd frontend
 npm run dev
 ```
 
-Open the local URL displayed in the terminal, usually:
+Open the local URL printed by Vite, normally:
 
 ```text
 http://localhost:5173/
 ```
 
-## 7. Important npm Commands
+The development server supports hot reload.
+
+## Available scripts
+
+Run these from `frontend`:
 
 | Command | Description |
 |---|---|
-| `npm install` | Install dependencies |
-| `npm install package-name` | Install a package |
-| `npm uninstall package-name` | Remove a package |
-| `npm run dev` | Start development server |
-| `npm run build` | Create production build |
-| `npm run preview` | Preview production build |
-| `npm update` | Update dependencies |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `frontend/dist` |
+| `npm run preview` | Preview the production build locally |
 
-## 8. React Project Structure
-
-```text
-my-react-app/
-│
-├── node_modules/       # Installed dependencies
-├── public/             # Static assets
-├── src/
-│   ├── assets/         # Images and other assets
-│   ├── App.jsx         # Main component
-│   ├── main.jsx        # Entry point
-│   └── index.css       # Global CSS
-│
-├── index.html
-├── package.json        # Project metadata and dependencies
-├── package-lock.json   # Exact dependency versions
-└── vite.config.js      # Vite configuration
-```
-
-## 9. Important Concepts
-
-- **JSX:** JavaScript XML, used to write HTML-like syntax in JavaScript.
-- **Components:** Reusable building blocks of a React application.
-- **Props:** Used to pass data between components.
-- **State:** Stores dynamic component data.
-- **Hooks:** Functions such as `useState` and `useEffect` that enable React features.
-- **Virtual DOM:** A lightweight representation of the UI used by React to efficiently update the actual DOM.
-
-## 10. Run the Project
+Example production check:
 
 ```bash
-cd my-react-app
-npm install
-npm run dev
+npm run build
+npm run preview
 ```
+
+## Dependencies
+
+### Runtime dependencies
+
+| Package | Purpose |
+|---|---|
+| `react` | Component-based UI library |
+| `react-dom` | Renders React components into the browser |
+| `lucide-react` | Header icons such as menu, theme, and close icons |
+
+### Development dependencies
+
+| Package | Purpose |
+|---|---|
+| `vite` | Development server and production bundler |
+| `@vitejs/devtools` | Vite development tooling |
+| `@vitejs/devtools-rolldown` | Rolldown integration for Vite development tooling |
+| `@vitejs/devtools-vite` | Vite integration for development tooling |
+
+The exact resolved versions are recorded in `frontend/package-lock.json`.
+
+The Substack component also renders the social footer.
+
+## Configuration
+
+### Substack
+
+The subscription embed is configured in:
+
+```text
+frontend/src/utils/substackConfig.js
+```
+
+Set the Substack subdomain:
+
+```js
+export const SUBSTACK_USERNAME = "soaenglishcafe";
+```
+
+The application builds the embed URL from that value:
+
+```text
+https://<SUBSTACK_USERNAME>.substack.com/embed
+```
+
+### Theme
+
+The active theme is managed by `App.jsx`. It sets:
+
+```html
+<body data-theme="light">
+```
+
+or:
+
+```html
+<body data-theme="dark">
+```
+
+Theme-specific component styles use these `data-theme` selectors.
+
+### Media
+
+Hero videos are loaded from `frontend/public`:
+
+- `light_theme_hero.mp4`
+- `dark_theme_hero.mp4`
+
+Imported theme artwork lives in `frontend/src/assets`.
+
+## Build and deployment
+
+Create the production build:
+
+```bash
+cd frontend
+npm run build
+```
+
+The generated static site is written to:
+
+```text
+frontend/dist
+```
+
+Deploy the contents of `frontend/dist` to a static host. No backend or
+environment variables are required by the current application.
+
+For local production preview:
+
+```bash
+npm run preview
+```
+
+## Common troubleshooting
+
+### `npm ci` fails
+
+Make sure Node.js satisfies the Vite requirement, then remove stale installed
+packages and retry:
+
+```bash
+rm -rf node_modules
+npm ci
+```
+
+On Windows PowerShell:
+
+```powershell
+Remove-Item -Recurse -Force node_modules
+npm ci
+```
+
+### Vite reports an unsupported Node.js version
+
+Upgrade Node.js to `20.19+` or `22.12+`, then run:
+
+```bash
+node --version
+npm --version
+```
+
+### Substack embed does not load
+
+- Confirm `SUBSTACK_USERNAME` is the subdomain before `.substack.com`.
+- Confirm the Substack account allows embedding.
+- Check the browser console for blocked iframe or network errors.
