@@ -8,6 +8,18 @@
   font-family: "NYT Cheltenham", "Times New Roman", serif;
 }
 
+.events-page::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(var(--events-grid), var(--events-grid)),
+    linear-gradient(90deg, var(--events-grid), var(--events-grid));
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 72%);
+}
+
 .events-page__ambient {
   position: absolute;
   z-index: -1;
@@ -50,13 +62,16 @@
 .events-page__schedule-panel {
   border: 1px solid var(--events-border);
   background: var(--events-card);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(18px);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 var(--events-glass-highlight);
+  backdrop-filter: blur(24px) saturate(120%);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
 }
 
 .events-page__hero-card {
   padding: clamp(2rem, 5vw, 4rem);
-  border-radius: 28px;
+  border-radius: 14px;
 }
 
 .events-page__hero-badge {
@@ -65,7 +80,7 @@
   gap: 0.55rem;
   margin-bottom: 1.25rem;
   color: var(--events-accent);
-  font-family: "NYT Franklin", Arial, sans-serif;
+  font-family: "NYT Franklin", Times New Roman, serif;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -82,10 +97,11 @@
 .events-page__hero h1 {
   max-width: 760px;
   margin-bottom: 1.5rem;
-  font-family: "NYT Franklin", Arial, sans-serif;
+  font-family: "NYT Franklin", Times New Roman, serif;
   font-size: clamp(2.5rem, 6vw, 5.5rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .events-page__hero-copy {
@@ -99,7 +115,7 @@
 
 .events-page__hero-subtitle {
   color: var(--events-accent);
-  font-family: "NYT Franklin", Arial, sans-serif;
+  font-family: "NYT Franklin", Times New Roman, serif;
   font-weight: 800;
 }
 
@@ -113,14 +129,14 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 2rem;
-  border-radius: 28px;
+  border-radius: 14px;
 }
 
 .events-page__next-event-date {
   display: flex;
   flex-direction: column;
   color: var(--events-accent);
-  font-family: "NYT Franklin", Arial, sans-serif;
+  font-family: "NYT Franklin", Times New Roman, serif;
 }
 
 .events-page__next-event-date span {
@@ -136,7 +152,7 @@
 
 .events-page__next-event-copy > span {
   color: var(--events-accent);
-  font-family: "NYT Franklin", Arial, sans-serif;
+  font-family: "NYT Franklin", Times New Roman, serif;
   font-size: 1.15rem;
   font-weight: 800;
 }
@@ -160,7 +176,7 @@
 .events-page__schedule-panel {
   position: relative;
   padding: clamp(1.25rem, 4vw, 2.5rem);
-  border-radius: 28px;
+  border-radius: 14px;
 }
 
 .events-page__filters {
@@ -179,9 +195,9 @@
   padding: 0.75rem 1rem;
   color: var(--events-text);
   border: 1px solid var(--events-border);
-  border-radius: 999px;
+  border-radius: 6px;
   background: transparent;
-  font-family: "NYT Franklin", Arial, sans-serif;
+  font-family: "NYT Franklin", Times New Roman, serif;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -210,14 +226,25 @@
   align-items: center;
   gap: 1.5rem;
   border: 1px solid var(--events-border);
-  border-radius: 20px;
+  border-radius: 10px;
   background: var(--events-item);
-  transition: transform 180ms ease, border-color 180ms ease;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 var(--events-glass-highlight);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .events-page__item:hover {
   transform: translateY(-3px);
   border-color: var(--events-accent);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 var(--events-glass-highlight);
 }
 
 .events-page__item[data-status="live"] {
@@ -230,6 +257,10 @@
 
 .events-page__item[data-status="recent"] {
   opacity: 0.84;
+}
+
+.events-page__item[data-status="recent"] .events-page__weekday {
+  font-size: 0.82rem;
 }
 
 .events-page__date-block {
@@ -245,7 +276,7 @@
   flex-direction: column;
   align-items: center;
   color: var(--events-accent);
-  font-family: "NYT Franklin", Arial, sans-serif;
+  font-family: "NYT Franklin", Times New Roman, serif;
 }
 
 .events-page__date-box span {
@@ -279,7 +310,7 @@
 .events-page__weekday,
 .events-page__tag {
   color: var(--events-muted);
-  font-family: "NYT Franklin", Arial, sans-serif;
+  font-family: "NYT Franklin", Times New Roman, serif;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -292,7 +323,7 @@
 
 .events-page__details h2 {
   margin-bottom: 0.45rem;
-  font-family: "NYT Franklin", Arial, sans-serif;
+  font-family: "NYT Franklin", Times New Roman, serif;
   font-size: clamp(1.35rem, 3vw, 2rem);
   line-height: 1.1;
 }
@@ -313,8 +344,8 @@
   padding: 0.65rem 0.85rem;
   color: var(--events-accent);
   border: 1px solid var(--events-border);
-  border-radius: 999px;
-  font-family: "NYT Franklin", Arial, sans-serif;
+  border-radius: 6px;
+  font-family: "NYT Franklin", Times New Roman, serif;
   font-size: 0.78rem;
   font-weight: 700;
 }
@@ -341,8 +372,10 @@ body[data-theme="light"] {
   --events-accent-soft: rgba(167, 25, 36, 0.14);
   --events-accent-glow: rgba(167, 25, 36, 0.08);
   --events-border: rgba(61, 48, 39, 0.16);
-  --events-card: rgba(255, 250, 244, 0.88);
-  --events-item: rgba(255, 255, 255, 0.58);
+  --events-card: rgba(255, 250, 244, 0.82);
+  --events-item: rgba(255, 255, 255, 0.62);
+  --events-glass-highlight: rgba(255, 255, 255, 0.78);
+  --events-grid: rgba(41, 37, 31, 0.045);
   --events-button-text: #ffffff;
   --events-glow: rgba(167, 25, 36, 0.08);
 }
@@ -355,8 +388,10 @@ body[data-theme="dark"] {
   --events-accent-soft: rgba(239, 89, 99, 0.16);
   --events-accent-glow: rgba(239, 89, 99, 0.08);
   --events-border: rgba(255, 255, 255, 0.14);
-  --events-card: rgba(48, 42, 36, 0.92);
-  --events-item: rgba(20, 20, 20, 0.38);
+  --events-card: rgba(48, 42, 36, 0.86);
+  --events-item: rgba(20, 20, 20, 0.46);
+  --events-glass-highlight: rgba(255, 255, 255, 0.12);
+  --events-grid: rgba(255, 255, 255, 0.045);
   --events-button-text: #ffffff;
   --events-glow: rgba(239, 89, 99, 0.08);
 }
@@ -389,7 +424,7 @@ body[data-theme="dark"] {
   .events-page__hero-card,
   .events-page__next-event,
   .events-page__schedule-panel {
-    border-radius: 20px;
+    border-radius: 12px;
   }
 
   .events-page__hero-card,
@@ -413,6 +448,10 @@ body[data-theme="dark"] {
 
   .events-page__date-box strong {
     font-size: 2.25rem;
+  }
+
+  .events-page__item {
+    border-radius: 8px;
   }
 
   .events-page__meta {
