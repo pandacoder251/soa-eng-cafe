@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import CrewMember, Founder, Newsletter
+from .models import CrewMember, Event, Founder, Newsletter
 
 
 @admin.register(Newsletter)
@@ -25,3 +25,18 @@ class FounderAdmin(admin.ModelAdmin):
     list_filter = ("is_active",)
     search_fields = ("name", "role", "quote")
     ordering = ("order", "name")
+
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "status",
+        "category",
+        "start_at",
+        "is_published",
+        "updated_at",
+    )
+    list_filter = ("status", "category", "is_published")
+    search_fields = ("title", "description", "location")
+    ordering = ("order", "start_at")

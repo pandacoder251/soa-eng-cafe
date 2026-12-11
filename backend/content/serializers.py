@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from django.urls import reverse
 
-from .models import CrewMember, Founder, Newsletter
+from .models import CrewMember, Event, Founder, Newsletter
 
 
 class NewsletterSerializer(serializers.ModelSerializer):
@@ -62,3 +62,20 @@ class CrewMemberSerializer(ProfileSerializer):
 class FounderSerializer(ProfileSerializer):
     class Meta(ProfileSerializer.Meta):
         model = Founder
+
+
+class EventSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Event
+        fields = [
+            "id",
+            "title",
+            "description",
+            "category",
+            "status",
+            "start_at",
+            "location",
+            "order",
+            "created_at",
+            "updated_at",
+        ]

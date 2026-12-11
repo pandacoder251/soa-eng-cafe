@@ -18,6 +18,7 @@ function MagazineCard({ newsletter, position, theme }) {
   const href = newsletter
     ? `/newsletter?issue=${newsletter.id}`
     : "/newsletter";
+ 
   const content = (
     <>
      

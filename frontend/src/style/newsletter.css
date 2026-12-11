@@ -5,15 +5,15 @@
   background: var(--newsletter-bg);
   font-family: "NYT Cheltenham", "Times New Roman", serif;
 }
-.body[theme = "light"] .newsletter-page {
-  --newsletter-bg: #e1d3c5;
+body[data-theme="light"] {
+  --newsletter-bg: #f1ebe5;
   --newsletter-text: #29251f;
-  --newsletter-muted: #6d6259;
+  --newsletter-muted: #73685f;
   --newsletter-accent: #a71924;
   --newsletter-border: rgba(61, 48, 39, 0.18);
-  --newsletter-card: #ffffff;
-  --newsletter-reader-bg: rgba(255, 255, 255, 0.72);
-  --newsletter-paper: #f8f5ef;
+  --newsletter-card: #fffaf4;
+  --newsletter-reader-bg: rgba(255, 250, 244, 0.92);
+  --newsletter-paper: #fffaf4;
   --newsletter-cover-bg: #29251f;
   --newsletter-cover-accent: #a71924;
   --newsletter-cover-text: #ffffff;
@@ -22,21 +22,31 @@
   --newsletter-glow: rgba(167, 25, 36, 0.08);
 
 }
-.body[theme ="dark"] .newsletter-page {
-  --newsletter-bg: #2b261e;
-  --newsletter-text: #f3f3f3;
-  --newsletter-muted: #bbb3aa;
+body[data-theme="dark"] {
+  --newsletter-bg: #1f1c18;
+  --newsletter-text: #f4eee6;
+  --newsletter-muted: #c6bbb0;
   --newsletter-accent: #ef5963;
   --newsletter-border: rgba(255, 255, 255, 0.14);
-  --newsletter-card: #141414;
-  --newsletter-reader-bg: rgba(20, 20, 20, 0.76);
-  --newsletter-paper: #ece7df;
+  --newsletter-card: #302a24;
+  --newsletter-reader-bg: rgba(48, 42, 36, 0.94);
+  --newsletter-paper: #f3ede6;
   --newsletter-cover-bg: #141414;
   --newsletter-cover-accent: #ef5963;
   --newsletter-cover-text: #ffffff;
   --newsletter-cover-paper: #ece7df;
   --newsletter-card-button-text: #ffffff;
   --newsletter-glow: rgba(239, 89, 99, 0.08);
+}
+#newsletter-heading[data-theme="light"] {
+  --newsletter-heading-color: rgba(24, 24, 24, 0.76);
+  --newsletter-heading-highlight: rgba(255, 255, 255, 0.38);
+  --newsletter-heading-shadow: rgba(0, 0, 0, 0.34);
+}
+#newsletter-heading[data-theme="dark"] {
+  --newsletter-heading-color: rgba(255, 255, 255, 0.76);
+  --newsletter-heading-highlight: rgba(20, 20, 20, 0.38);
+    --newsletter-heading-shadow: rgba(0, 0, 0, 0.34);
 }
 .newsletter-page::before {
   content: "";
@@ -56,6 +66,8 @@
       transparent 28%
     );
 }
+
+
 
 .newsletter-page > * {
   position: relative;
@@ -146,6 +158,20 @@
   align-items: center;
   text-align: center;
 }
+newsletter-card[data-theme="light"] .newsletter-card-cover {
+  background: #2e29238a;
+  text: #ffff;
+  border: #f3ede6;
+  font-family: "NYT Franklin", Times New Roman, serif;
+  
+
+}
+newsletter-card[data-theme="dark"] .newsletter-card-cover {
+  background: #e3cdad;
+  text: #2c2121;
+  border: #ece7df;
+  font-family: "NYT Franklin", Times New Roman, serif;
+}
 
 .newsletter-carousel-track .newsletter-card-title {
   font-size: clamp(1.35rem, 3vw, 2.1rem);
@@ -234,6 +260,10 @@
   font-weight: 900;
   line-height: 0.95;
   letter-spacing: -0.04em;
+  color: var(--newsletter-heading-color);
+  text-shadow:
+    0 1px 1px var(--newsletter-heading-highlight),
+    0 12px 32px var(--newsletter-heading-shadow);
 }
 
 .newsletter-header-description {
@@ -437,6 +467,7 @@
   font-family: "NYT Franklin", Times New Roman, serif;
   font-size: clamp(1.4rem, 3vw, 2.2rem);
   line-height: 1.1;
+  color: var(--newsletter-text);
 }
 
 .newsletter-reader-header time {
@@ -445,6 +476,7 @@
   font-family: "NYT Franklin", Times New Roman, serif;
   font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .newsletter-book {
@@ -498,40 +530,6 @@
 
 .newsletter-error {
   color: var(--newsletter-accent);
-}
-
-body[data-theme="light"] {
-  --newsletter-bg: #f1ebe5;
-  --newsletter-text: #29251f;
-  --newsletter-muted: #6d6259;
-  --newsletter-accent: #a71924;
-  --newsletter-border: rgba(61, 48, 39, 0.18);
-  --newsletter-card: #ffffff;
-  --newsletter-reader-bg: rgba(255, 255, 255, 0.72);
-  --newsletter-paper: #f8f5ef;
-  --newsletter-cover-bg: #29251f;
-  --newsletter-cover-accent: #a71924;
-  --newsletter-cover-text: #ffffff;
-  --newsletter-cover-paper: #f8f5ef;
-  --newsletter-card-button-text: #ffffff;
-  --newsletter-glow: rgba(167, 25, 36, 0.08);
-}
-
-body[data-theme="dark"] {
-  --newsletter-bg: #2b261e;
-  --newsletter-text: #f3f3f3;
-  --newsletter-muted: #bbb3aa;
-  --newsletter-accent: #ef5963;
-  --newsletter-border: rgba(255, 255, 255, 0.14);
-  --newsletter-card: #141414;
-  --newsletter-reader-bg: rgba(20, 20, 20, 0.76);
-  --newsletter-paper: #ece7df;
-  --newsletter-cover-bg: #141414;
-  --newsletter-cover-accent: #ef5963;
-  --newsletter-cover-text: #ffffff;
-  --newsletter-cover-paper: #ece7df;
-  --newsletter-card-button-text: #ffffff;
-  --newsletter-glow: rgba(239, 89, 99, 0.08);
 }
 
 @media (max-width: 820px) {
@@ -605,7 +603,9 @@ body[data-theme="dark"] {
 
 @media (max-width: 520px) {
   .newsletter-page {
+    min-height: 100svh;
     padding: 3.5rem 1rem;
+    overflow-x: hidden;
   }
 
   .newsletter-card-section {
@@ -659,10 +659,15 @@ body[data-theme="dark"] {
   }
 
   .newsletter-header-description {
+    max-width: 100%;
+  }
+
+  .newsletter-header-description {
     font-size: 1rem;
   }
 
   .newsletter-reader {
+    width: 100%;
     padding: 0.75rem;
     border-radius: 18px;
   }
@@ -683,12 +688,16 @@ body[data-theme="dark"] {
   }
 
   .newsletter-book {
-    height: 68svh;
+    height: clamp(380px, 68svh, 620px);
     border-radius: 12px;
   }
 }
 
 @media (max-width: 380px) {
+  .newsletter-page {
+    padding: 3rem 0.75rem;
+  }
+
   .newsletter-carousel {
     padding: 0 1.75rem;
   }
@@ -723,6 +732,38 @@ body[data-theme="dark"] {
   }
 
   .newsletter-book {
-    height: 64svh;
+    height: clamp(340px, 64svh, 520px);
+  }
+}
+
+@media (max-width: 520px) and (orientation: landscape) {
+  .newsletter-page {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .newsletter-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .newsletter-header h1 {
+    font-size: 2.35rem;
+  }
+
+  .newsletter-header-description {
+    display: none;
+  }
+
+  .newsletter-reader {
+    padding: 0.65rem;
+  }
+
+  .newsletter-reader-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .newsletter-book {
+    height: calc(100svh - 150px);
+    min-height: 260px;
   }
 }
