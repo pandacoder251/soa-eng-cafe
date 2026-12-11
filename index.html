@@ -1,16 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOA English Café</title>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <title>SOA English Café</title>
 </head>
-
-<body>
+<body data-theme="light">
 
     <header>
         <div class="head">
@@ -18,26 +16,33 @@
             <!-- Logo -->
             <div class="logo">
                 <a href="index.html">
-                    <img src="logo.png" alt="Logo">
+                    <img src="/logo.png" alt="SOA English Café">
                 </a>
             </div>
 
             <!-- Navigation -->
-            <div class="nav">
+            <nav class="nav">
                 <ul>
-                    <li><a href="index.html">Newsletter</a></li>
-                    <li><a href="about.html">Founder</a></li>
-                    <li><a href="contact.html">Core</a></li>
-                    <li><a href="index.html">Events</a></li>
-                    <li><a href="about.html">Spotlight</a></li>
+                    <li><a href="#newsletter">Newsletter</a></li>
+                    <li><a href="#founder">Founder</a></li>
+                    <li><a href="#core">Core</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#spotlight">Spotlight</a></li>
                 </ul>
-            </div>
+            </nav>
+
+            <!-- Theme Toggle -->
+            <button id="theme-toggle">Dark Mode</button>
 
         </div>
     </header>
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
+    <!-- Hero Section -->
+    <section class="hero">
+        <video id="hero-video" autoplay muted loop playsinline>
+            <source src="/light_theme_hero.mp4" type="video/mp4">
+        </video>
+    </section>
 
 </body>
 </html>
