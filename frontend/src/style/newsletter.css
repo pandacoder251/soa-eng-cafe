@@ -11,8 +11,8 @@ body[data-theme="light"] {
   --newsletter-muted: #73685f;
   --newsletter-accent: #a71924;
   --newsletter-border: rgba(61, 48, 39, 0.18);
-  --newsletter-card: #fffaf4;
-  --newsletter-reader-bg: rgba(255, 250, 244, 0.92);
+  --newsletter-card: rgba(255, 250, 244, 0.68);
+  --newsletter-reader-bg: rgba(255, 250, 244, 0.72);
   --newsletter-paper: #fffaf4;
   --newsletter-cover-bg: #29251f;
   --newsletter-cover-accent: #a71924;
@@ -28,8 +28,8 @@ body[data-theme="dark"] {
   --newsletter-muted: #c6bbb0;
   --newsletter-accent: #ef5963;
   --newsletter-border: rgba(255, 255, 255, 0.14);
-  --newsletter-card: #302a24;
-  --newsletter-reader-bg: rgba(48, 42, 36, 0.94);
+  --newsletter-card: rgba(48, 42, 36, 0.68);
+  --newsletter-reader-bg: rgba(48, 42, 36, 0.72);
   --newsletter-paper: #f3ede6;
   --newsletter-cover-bg: #141414;
   --newsletter-cover-accent: #ef5963;
@@ -294,6 +294,8 @@ newsletter-card[data-theme="dark"] .newsletter-card-cover {
   border: 1px solid var(--newsletter-border);
   border-radius: 0;
   background: var(--newsletter-card);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
   font-family: inherit;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
 }
@@ -435,6 +437,8 @@ newsletter-card[data-theme="dark"] .newsletter-card-cover {
   border: 1px solid var(--newsletter-border);
   border-radius: 32px;
   background: var(--newsletter-reader-bg);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
   animation: newsletter-reader-in 420ms ease-out both;
 }

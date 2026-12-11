@@ -83,8 +83,8 @@
   border-radius: 28px;
   background: var(--about-card);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
 }
 
 .about-intro-text {
@@ -149,6 +149,8 @@
   border-radius: 28px;
   background: var(--about-card);
   box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
 }
 
 .about-profile img {
@@ -194,8 +196,8 @@
   border-radius: 28px;
   background: var(--about-card);
   box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
   transition:
     transform 220ms ease,
     border-color 220ms ease,
@@ -210,7 +212,7 @@
 
 body[data-theme="light"] {
   --about-bg: #dfae7757;
-  --about-card: rgba(255, 255, 255, 0.68);
+  --about-card: rgba(255, 255, 255, 0.58);
   --about-border: #c8b76224;
   --about-text: #29251f;
   --about-accent: #a71924;
@@ -221,7 +223,7 @@ body[data-theme="light"] {
 
 body[data-theme="dark"] {
   --about-bg: #05050531;
-  --about-card: rgba(20, 20, 20, 0.72);
+  --about-card: rgba(20, 20, 20, 0.62);
   --about-border: rgba(255, 255, 255, 0.14);
   --about-text: #f3f3f3;
   --about-accent: #ef5963;

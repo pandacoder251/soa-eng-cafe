@@ -6,6 +6,7 @@ import Substack from "./components/Substack.jsx";
 import Events from "./pages/Event.jsx";
 import NewsletterCard from "./components/Newsletter_card.jsx";
 import Newsletter from "./pages/Newsletter.jsx";
+import Core from "./pages/Core.jsx";
 
 export default function App() {
   const [theme, setTheme] = useState(
@@ -15,6 +16,8 @@ export default function App() {
     window.location.pathname.replace(/\/+$/, "") === "/newsletter";
   const isEventsPage =
     window.location.pathname.replace(/\/+$/, "") === "/events";
+  const isCorePage =
+    window.location.pathname.replace(/\/+$/, "") === "/core";
 
   useEffect(() => {
     document.body.dataset.theme = theme;
@@ -41,6 +44,15 @@ export default function App() {
       <>
         <Header theme={theme} onToggleTheme={toggleTheme} />
         <Events theme={theme} />
+      </>
+    );
+  }
+
+  if (isCorePage) {
+    return (
+      <>
+        <Header theme={theme} onToggleTheme={toggleTheme} />
+        <Core theme={theme} />
       </>
     );
   }

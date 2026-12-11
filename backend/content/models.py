@@ -20,23 +20,6 @@ class Newsletter(models.Model):
         return f"{self.title} ({self.issue_date})"
 
 
-class CrewMember(models.Model):
-    name = models.CharField(max_length=120)
-    role = models.CharField(max_length=120)
-    quote = models.TextField()
-    photo = models.ImageField(upload_to="profiles/")
-    order = models.PositiveIntegerField(default=0)
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        ordering = ["order", "name"]
-
-    def __str__(self):
-        return f"{self.name} — {self.role}"
-
-
 class Founder(models.Model):
     name = models.CharField(max_length=120)
     role = models.CharField(max_length=120)
@@ -48,10 +31,28 @@ class Founder(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["order", "name"]
+        ordering = ["name"]
 
     def __str__(self):
         return f"{self.name} — {self.role}"
+
+
+class CoreMember(models.Model):
+    name = models.CharField(max_length=120)
+    role = models.CharField(max_length=120)
+    quote = models.TextField()
+    photo = models.ImageField(upload_to="profiles/")
+    session = models.CharField(max_length=50)
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return f"{self.name} — {self.role} ({self.session})"
 
 
 class Event(models.Model):
