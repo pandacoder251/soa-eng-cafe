@@ -1,0 +1,64 @@
+from rest_framework import serializers
+from django.urls import reverse
+
+from .models import CrewMember, Founder, Newsletter
+
+
+class NewsletterSerializer(serializers.ModelSerializer):
+    pdf_url = serializers.SerializerMethodField()
+    read_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Newsletter
+        fields = [
+            "id",
+            "title",
+            "pdf_url",
+            "read_url",
+            "issue_date",
+            "created_at",
+            "updated_at",
+        ]
+
+    def get_pdf_url(self, obj):
+        request = self.context.get("request")
+        if request is None:
+            return obj.pdf_file.url
+        return request.build_absolute_uri(obj.pdf_file.url)
+
+    def get_read_url(self, obj):
+        request = self.context.get("request")
+        path = reverse("newsletter-read", args=[obj.pk])
+        if request is None:
+            return path
+        return request.build_absolute_uri(path)
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+    photo_url = serializers.SerializerMethodField()
+
+    class Meta:
+        fields = [
+            "id",
+            "name",
+            "role",
+            "quote",
+            "photo_url",
+            "order",
+        ]
+
+    def get_photo_url(self, obj):
+        request = self.context.get("request")
+        if request is None:
+            return obj.photo.url
+        return request.build_absolute_uri(obj.photo.url)
+
+
+class CrewMemberSerializer(ProfileSerializer):
+    class Meta(ProfileSerializer.Meta):
+        model = CrewMember
+
+
+class FounderSerializer(ProfileSerializer):
+    class Meta(ProfileSerializer.Meta):
+        model = Founder

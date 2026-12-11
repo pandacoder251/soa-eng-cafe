@@ -2,6 +2,7 @@
 import substackDark from "../assets/substack_dark.png";
 import substackLight from "../assets/substack_light.png";
 import { getSubstackEmbedUrl } from "../utils/substackConfig.js";
+import { useApiCollection } from "../utils/api.js";
 import "../style/substack.css";
 
 const socialLinks = [
@@ -71,6 +72,11 @@ function SocialIcon({ name, url, children }) {
 export default function Substack({ theme = "light" }) {
     const backgroundImage =
         theme === "dark" ? substackDark : substackLight;
+    const {
+        data: newsletters,
+        error: newsletterError,
+    } = useApiCollection("/newsletters/");
+    const latestNewsletter = newsletters[0];
 
     return (
         <>
@@ -89,6 +95,14 @@ export default function Substack({ theme = "light" }) {
                             Get the latest updates, stories, and English
                             learning tips delivered straight to your inbox.
                         </p>
+
+                        
+
+                        {newsletterError && (
+                            <p className="substack-status" role="alert">
+                                Latest newsletter PDF is unavailable.
+                            </p>
+                        )}
                     </div>
 
                     <div className="card-main">

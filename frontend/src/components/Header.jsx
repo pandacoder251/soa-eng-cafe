@@ -34,7 +34,7 @@ export default function Header({ theme, onToggleTheme }) {
           aria-label="Main navigation"
         >
           <ul>
-            <li><a href="#newsletter" onClick={() => setMenuOpen(false)}>Newsletter</a></li>
+            <li><a href="/newsletter" onClick={() => setMenuOpen(false)}>Newsletter</a></li>
             <li><a href="#founder" onClick={() => setMenuOpen(false)}>Founder</a></li>
             <li><a href="#core" onClick={() => setMenuOpen(false)}>Core</a></li>
             <li><a href="#events" onClick={() => setMenuOpen(false)}>Events</a></li>
