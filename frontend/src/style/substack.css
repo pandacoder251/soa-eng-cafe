@@ -96,6 +96,32 @@
     line-height: 1.7;
 }
 
+.newsletter-pdf-link {
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    color: var(--substack-card);
+    background: var(--substack-accent);
+    border-radius: 999px;
+    font-family: "NYT Franklin", Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.newsletter-pdf-link:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.substack-status {
+    margin-top: 1rem;
+    color: var(--substack-text);
+    font-size: 0.9rem;
+}
+
 /* ---------- SUBSTACK EMBED ---------- */
 
 .card-main {

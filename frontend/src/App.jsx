@@ -3,12 +3,19 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import Substack from "./components/Substack.jsx";
+import NewsletterCard from "./components/Newsletter_card.jsx";
+import Newsletter from "./pages/Newsletter.jsx";
 
 export default function App() {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("soa-theme") || "light",
+  );
+  const isNewsletterPage =
+    window.location.pathname.replace(/\/+$/, "") === "/newsletter";
 
   useEffect(() => {
     document.body.dataset.theme = theme;
+    localStorage.setItem("soa-theme", theme);
   }, [theme]);
 
   const toggleTheme = () => {
@@ -17,6 +24,15 @@ export default function App() {
     );
   };
 
+  if (isNewsletterPage) {
+    return (
+      <>
+        <Header theme={theme} onToggleTheme={toggleTheme} />
+        <Newsletter theme={theme} />
+      </>
+    );
+  }
+
   return (
     <>
       <Header theme={theme} onToggleTheme={toggleTheme} />
@@ -24,6 +40,9 @@ export default function App() {
         <Hero theme={theme} />
       </main>
       <About theme={theme} />
+      <div className="newsletter-card-section">
+        <NewsletterCard theme={theme} />
+      </div>
       <Substack theme={theme} />
     </>
   );

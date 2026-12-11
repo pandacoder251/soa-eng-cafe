@@ -29,7 +29,8 @@ soa-eng-cafe/
 │   ├── public/                  # Files served from the site root
 │   ├── src/
 │   │   ├── assets/              # Imported images and media
-│   │   ├── components/          # Header, Hero, About, and Substack
+│   │   ├── components/          # Header, Hero, About, Substack, and cards
+│   │   ├── pages/               # Newsletter archive page
 │   │   ├── style/               # Component styles
 │   │   ├── utils/               # Substack configuration
 │   │   ├── App.jsx              # Main application component
@@ -38,6 +39,11 @@ soa-eng-cafe/
 │   ├── index.html
 │   ├── package.json
 │   └── package-lock.json
+├── backend/
+│   ├── config/                  # Django project settings and URLs
+│   ├── content/                 # Models, admin, serializers, and API
+│   ├── manage.py
+│   └── requirements.txt
 └── README.md
 ```
 
@@ -67,6 +73,74 @@ http://localhost:5173/
 ```
 
 The development server supports hot reload.
+
+The newsletter page reads published PDFs from the Django API and displays the
+selected issue in an embedded ebook-style PDF viewer.
+
+## Django backend setup
+
+The backend is a separate Django project inside `backend`.
+
+### Create the Python environment
+
+From the repository root:
+
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+On Windows PowerShell:
+
+```powershell
+python -m venv venv
+venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### Initialize and run Django
+
+```bash
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+The API runs at `http://localhost:8000/api/`, and the admin runs at
+`http://localhost:8000/admin/`.
+
+### Backend dependencies
+
+| Package | Purpose |
+|---|---|
+| `Django` | Django project and admin |
+| `djangorestframework` | Read-only JSON API |
+| `django-cors-headers` | Allows the Vite frontend to call the API |
+| `Pillow` | Image upload support |
+
+Uploaded PDFs and profile photos are stored in `backend/media`.
+
+### Content API
+
+Use the Django admin to publish content. The frontend polls these endpoints
+every 30 seconds, so admin updates appear without rebuilding the frontend.
+
+| Endpoint | Content |
+|---|---|
+| `GET /api/newsletters/` | Published newsletter PDFs |
+| `GET /api/newsletters/<id>/read/` | Inline, iframe-readable PDF |
+| `GET /api/crew/` | Active crew profiles |
+| `GET /api/founders/` | Active founder profiles |
+
+Newsletter records require a title, PDF, and issue date. Crew and founder
+records require a name, role, quote, and photograph.
+
+The newsletter list includes a `read_url` for the inline PDF endpoint. The
+frontend uses this URL in its embedded PDF viewer.
 
 ## Available scripts
 
@@ -109,6 +183,22 @@ The exact resolved versions are recorded in `frontend/package-lock.json`.
 The Substack component also renders the social footer.
 
 ## Configuration
+
+### Frontend API URL
+
+The frontend defaults to:
+
+```text
+http://localhost:8000/api
+```
+
+To use another backend, create `frontend/.env.local`:
+
+```text
+VITE_API_URL=https://your-backend.example/api
+```
+
+Restart the Vite development server after changing this value.
 
 ### Substack
 
@@ -170,8 +260,8 @@ The generated static site is written to:
 frontend/dist
 ```
 
-Deploy the contents of `frontend/dist` to a static host. No backend or
-environment variables are required by the current application.
+Deploy the contents of `frontend/dist` to a static host. Set `VITE_API_URL`
+at build time when the Django API is hosted on a different domain.
 
 For local production preview:
 
