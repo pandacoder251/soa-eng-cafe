@@ -5,13 +5,17 @@
 }
 
 body {
-  background-color: #ffffff;
+  background-color:#f1ebe5;
   color: #0c0805;
-  font-family: "NYT Cheltenham", Georgia, serif;
+  font-family: "NYT Cheltenham";
   transition: background-color 0.3s, color 0.3s;
 }
 
+body[data-theme="light"] {
+  background-color:#dac8b7;
+  color: #0c0805;
+}
 body[data-theme="dark"] {
-  background-color: #000000;
+  background-color: #2b261e;
   color: #ffffff;
 }

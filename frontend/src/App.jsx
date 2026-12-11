@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
-import Hero from "./components/hero.jsx";
+import Hero from "./components/Hero.jsx";
+import About from "./components/About.jsx";
+import Substack from "./components/Substack.jsx";
 
 export default function App() {
   const [theme, setTheme] = useState("light");
@@ -21,6 +23,8 @@ export default function App() {
       <main>
         <Hero theme={theme} />
       </main>
+      <About theme={theme} />
+      <Substack theme={theme} />
     </>
   );
 }
