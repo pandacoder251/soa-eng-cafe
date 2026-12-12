@@ -188,24 +188,7 @@ return (
           ‹
         </button>
 
-        <div className="newsletter-carousel-track">
-          {[-1, 0, 1].map((position) => {
-            const index =
-              (active + position + newsletters.length) %
-              newsletters.length;
-            const newsletter = newsletters[index];
-
-            return (
-              <MagazineCard
-                key={`${newsletter.id}-${position}`}
-                newsletter={newsletter}
-                position={position}
-                theme={theme}
-              />
-            );
-          })}
-        </div>
-
+        
         <button
           className="newsletter-carousel-arrow next"
           type="button"
