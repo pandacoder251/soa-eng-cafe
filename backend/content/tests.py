@@ -1,14 +1,12 @@
 import tempfile
-from datetime import date, datetime
+from datetime import date
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
 from django.urls import reverse
 from rest_framework.test import APITestCase
 
-from django.utils import timezone
-
-from .models import CoreMember, Event, Founder, Newsletter
+from .models import CoreMember, Event, Founder, Newsletter, Spotlight
 
 
 class ContentApiTests(APITestCase):
@@ -82,7 +80,6 @@ class ContentApiTests(APITestCase):
         Founder.objects.create(
             name="Founder",
             role="Founder",
-            quote="Lead with language.",
             photo=SimpleUploadedFile(
                 "founder.jpg",
                 b"test image",
@@ -103,7 +100,8 @@ class ContentApiTests(APITestCase):
             description="Live now.",
             category=Event.Category.SPECIAL,
             status=Event.Status.LIVE,
-            start_at=timezone.make_aware(datetime(2026, 12, 11, 18)),
+            start_date=date(2026, 12, 11),
+            order=2,
             is_published=True,
         )
         Event.objects.create(
@@ -111,16 +109,28 @@ class ContentApiTests(APITestCase):
             description="Not public.",
             category=Event.Category.INTERNALS,
             status=Event.Status.UPCOMING,
-            start_at=timezone.make_aware(datetime(2026, 12, 12, 18)),
+            start_date=date(2026, 12, 12),
+            order=1,
             is_published=False,
+        )
+        Event.objects.create(
+            title="First by order",
+            description="Appears first.",
+            category=Event.Category.SPECIAL,
+            status=Event.Status.UPCOMING,
+            start_date=date(2026, 12, 13),
+            order=1,
+            is_published=True,
         )
 
         response = self.client.get(reverse("event-list"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.data), 1)
-        self.assertEqual(response.data[0]["title"], "Live event")
-        self.assertEqual(response.data[0]["status"], "live")
+        self.assertEqual(len(response.data), 2)
+        self.assertEqual(response.data[0]["title"], "First by order")
+        self.assertEqual(response.data[1]["title"], "Live event")
+        self.assertEqual(response.data[0]["start_date"], "2026-12-13")
+        self.assertNotIn("start_at", response.data[0])
 
     def test_core_member_api_returns_session_and_photo(self):
         CoreMember.objects.create(
@@ -143,3 +153,64 @@ class ContentApiTests(APITestCase):
         self.assertEqual(response.data[0]["name"], "Core Member")
         self.assertEqual(response.data[0]["session"], "2026-2027")
         self.assertTrue(response.data[0]["photo_url"].endswith(".jpg"))
+
+    def test_site_content_and_seasonal_endpoints(self):
+        response = self.client.get(reverse("site-content"))
+        seasonal_response = self.client.get(reverse("seasonal"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            set(response.data),
+            {
+                "seasonal",
+                "newsletters",
+                "founders",
+                "core_members",
+                "events",
+                "spotlights",
+            },
+        )
+        self.assertIn(
+            response.data["seasonal"]["season"],
+            {"winter", "spring", "summer", "autumn"},
+        )
+
+        self.assertEqual(seasonal_response.status_code, 200)
+        self.assertEqual(
+            seasonal_response.data["season"],
+            response.data["seasonal"]["season"],
+        )
+
+    def test_spotlight_api_returns_only_published_items(self):
+        Spotlight.objects.create(
+            name="Published spotlight",
+            achievement="Outstanding achievement.",
+            photo=SimpleUploadedFile(
+                "spotlight.jpg",
+                b"test image",
+                content_type="image/jpeg",
+            ),
+            order=1,
+            is_published=True,
+        )
+        Spotlight.objects.create(
+            name="Draft spotlight",
+            achievement="Not public.",
+            photo=SimpleUploadedFile(
+                "draft.jpg",
+                b"test image",
+                content_type="image/jpeg",
+            ),
+            order=2,
+            is_published=False,
+        )
+
+        response = self.client.get(reverse("spotlight-list"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["name"], "Published spotlight")
+        self.assertEqual(
+            response.data[0]["achievement"],
+            "Outstanding achievement.",
+        )

@@ -1,3 +1,4 @@
+from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from .views import (
@@ -5,6 +6,9 @@ from .views import (
     EventViewSet,
     FounderViewSet,
     NewsletterViewSet,
+    SeasonalView,
+    SiteContentView,
+    SpotlightViewSet,
 )
 
 router = DefaultRouter()
@@ -12,5 +16,10 @@ router.register("newsletters", NewsletterViewSet, basename="newsletter")
 router.register("founders", FounderViewSet, basename="founder")
 router.register("core-members", CoreMemberViewSet, basename="core-member")
 router.register("events", EventViewSet, basename="event")
+router.register("spotlights", SpotlightViewSet, basename="spotlight")
 
-urlpatterns = router.urls
+urlpatterns = [
+    *router.urls,
+    path("seasonal/", SeasonalView.as_view(), name="seasonal"),
+    path("site-content/", SiteContentView.as_view(), name="site-content"),
+]

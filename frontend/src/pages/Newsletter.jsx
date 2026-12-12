@@ -34,15 +34,10 @@ export default function Newsletter({ theme }) {
     >
       <header className="newsletter-header">
         <div>
-          <p className="newsletter-eyebrow">SOA English Café library</p>
           <h1 id="newsletter-heading" data-theme={theme}>
             Newsletter Archive
           </h1>
         </div>
-        <p className="newsletter-header-description">
-          Read the selected publication directly in the interactive
-          ebook viewer.
-        </p>
       </header>
 
       {loading && (
@@ -68,15 +63,7 @@ export default function Newsletter({ theme }) {
           <article className="newsletter-reader">
             <header className="newsletter-reader-header">
               <h2>{selectedNewsletter.title}</h2>
-              <time dateTime={selectedNewsletter.issue_date}>
-                {new Date(
-                  `${selectedNewsletter.issue_date}T00:00:00`,
-                ).toLocaleDateString(undefined, {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </time>
+               
             </header>
 
             <div className="newsletter-book">
