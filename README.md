@@ -1,325 +1,457 @@
 # SOA English Café
 
-A responsive React website for SOA English Café, built with Vite. The site
-includes theme-aware pages for the hero, About, Core team, Events, newsletter
-archive, Substack subscription, and social footer.
+A responsive, full-stack website for **SOA English Café**, built using React, Vite, and Django. The platform showcases the club's identity, team members, events, achievements, and newsletters through a dynamic, theme-aware interface backed by a Django content management system.
 
-## Requirements
+## Architecture
 
-- **Node.js** `20.19` or newer, or Node.js `22.12` or newer
-- **npm** (included with Node.js)
-- A modern browser
+The following diagram illustrates the frontend architecture, backend API, content management workflow, and external Substack integration.
 
-Check your versions:
+[![Architecture Diagram](https://gitdiagram.com/pandacoder251/soa-eng-cafe/diagram.png)](https://gitdiagram.com/pandacoder251/soa-eng-cafe)
+
+[![Generated with GitDiagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/pandacoder251/soa-eng-cafe)
+
+## Features
+
+- **Responsive Interface:** Designed for desktop, tablet, and mobile screens.
+- **Dynamic Theming:** Light and dark themes with theme-specific artwork and styling.
+- **Homepage:** Hero section, club introduction, latest newsletter carousel, and social links.
+- **Core Team:** Dynamic member profiles with interactive hover effects.
+- **Founders:** Dedicated page showcasing founder profiles and photographs.
+- **Events:** Featured events with live, upcoming, and recent event categories.
+- **Newsletter Archive:** Published newsletter collection with an embedded PDF reader.
+- **Spotlight:** Achievement showcase featuring photographs and recognition.
+- **Seasonal Effects:** Backend-controlled seasonal animations for autumn, winter, spring, and summer.
+- **Substack Integration:** Embedded newsletter subscription interface.
+- **Dynamic Content Management:** Django Admin for publishing and managing website content.
+- **Automatic Content Updates:** Frontend polls the backend every 30 seconds to retrieve published content.
+
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Styling | CSS3, Responsive CSS, CSS Variables |
+| Icons | Lucide React |
+| Backend | Python, Django |
+| API | Django REST Framework |
+| Database | SQLite (default Django configuration) |
+| Media Handling | Pillow |
+| Integration | Substack Embed |
+| Development Tools | Git, GitHub, VS Code |
+
+## Project Structure
+
+```text
+soa-eng-cafe/
+│
+├── frontend/
+│   ├── public/
+│   │   ├── light_theme_hero.mp4
+│   │   └── dark_theme_hero.mp4
+│   │
+│   ├── src/
+│   │   ├── assets/                 # Images and imported media
+│   │   ├── components/
+│   │   │   ├── seasonal/
+│   │   │   │   ├── SeasonalLayer.jsx
+│   │   │   │   ├── Autumn.jsx
+│   │   │   │   └── Winter.jsx
+│   │   │   ├── Header.jsx
+│   │   │   ├── Hero.jsx
+│   │   │   ├── About.jsx
+│   │   │   ├── Newsletter_card.jsx
+│   │   │   └── Substack.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Core.jsx
+│   │   │   ├── Event.jsx
+│   │   │   ├── Founder.jsx
+│   │   │   ├── Newsletter.jsx
+│   │   │   └── Spotlight.jsx
+│   │   │
+│   │   ├── style/
+│   │   ├── utils/
+│   │   │   ├── api.js
+│   │   │   └── substackConfig.js
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── style.css
+│   │
+│   ├── index.html
+│   ├── package.json
+│   └── package-lock.json
+│
+├── backend/
+│   ├── config/
+│   ├── content/
+│   │   ├── models.py
+│   │   ├── admin.py
+│   │   ├── serializers.py
+│   │   ├── views.py
+│   │   ├── urls.py
+│   │   └── season.py
+│   ├── media/
+│   ├── manage.py
+│   └── requirements.txt
+│
+└── README.md
+```
+
+## Prerequisites
+
+Make sure the following are installed:
+
+- Node.js **20.19+** or **22.12+**
+- npm
+- Python 3.10+
+- Git
+- A modern web browser
+
+Check installed versions:
 
 ```bash
 node --version
 npm --version
+python --version
 ```
 
-The Node.js requirement comes from the installed Vite version.
+The Node.js requirement is based on the installed Vite version.
 
-## Project layout
+## Installation and Setup
 
-The application is inside the `frontend` directory:
+Clone the repository:
 
-```text
-soa-eng-cafe/
-├── frontend/
-│   ├── public/                  # Files served from the site root
-│   ├── src/
-│   │   ├── assets/              # Imported images and media
-│   │   ├── components/          # Header, Hero, About, Substack, and cards
-│   │   ├── pages/               # Core, Events, and Newsletter pages
-│   │   ├── style/               # Component styles
-│   │   ├── utils/               # Substack configuration
-│   │   ├── App.jsx              # Main application component
-│   │   ├── main.jsx             # React entry point
-│   │   └── style.css            # Global styles
-│   ├── index.html
-│   ├── package.json
-│   └── package-lock.json
-├── backend/
-│   ├── config/                  # Django project settings and URLs
-│   ├── content/                 # Models, admin, serializers, and API
-│   ├── manage.py
-│   └── requirements.txt
-└── README.md
+```bash
+git clone https://github.com/pandacoder251/soa-eng-cafe.git
+cd soa-eng-cafe
 ```
 
-## Installation
+### 1. Frontend Setup
 
-From the repository root:
+Navigate to the frontend directory:
 
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm ci
 ```
 
-`npm ci` uses `package-lock.json` to install the exact dependency versions.
-Use `npm install` instead when intentionally changing dependencies.
-
-## Run locally
+Start the development server:
 
 ```bash
-cd frontend
 npm run dev
 ```
 
-Open the local URL printed by Vite, normally:
+Open the URL provided by Vite, normally:
 
 ```text
 http://localhost:5173/
 ```
 
-The development server supports hot reload.
+The development server supports hot module replacement.
 
-The newsletter page reads published PDFs from the Django API and displays the
-selected issue in an embedded ebook-style PDF viewer.
+### 2. Backend Setup
 
-The Core page displays backend-managed member cards. On hover, the member
-details fade away to reveal the full photograph.
-
-The Events page is a separate `/events` route. Its featured card selects a live
-event first, then an upcoming event, then a recent event.
-
-## Django backend setup
-
-The backend is a separate Django project inside `backend`.
-
-### Create the Python environment
-
-From the repository root:
+Open another terminal from the repository root:
 
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 ```
 
-On Windows PowerShell:
+Create a Python virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment.
+
+**Windows PowerShell:**
 
 ```powershell
-python -m venv venv
 venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+Install backend dependencies:
+
+```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### Initialize and run Django
+Initialize the database:
 
 ```bash
 python manage.py migrate
+```
+
+Create an administrator account:
+
+```bash
 python manage.py createsuperuser
+```
+
+Start the Django development server:
+
+```bash
 python manage.py runserver
 ```
 
-The API runs at `http://localhost:8000/api/`, and the admin runs at
-`http://localhost:8000/admin/`.
-
-### Backend dependencies
-
-| Package | Purpose |
-|---|---|
-| `Django` | Django project and admin |
-| `djangorestframework` | Read-only JSON API |
-| `django-cors-headers` | Allows the Vite frontend to call the API |
-| `Pillow` | Image upload support |
-
-Uploaded PDFs and profile photos are stored in `backend/media`.
-
-### Content API
-
-Use the Django admin to publish content. The frontend polls these endpoints
-every 30 seconds, so admin updates appear without rebuilding the frontend.
-
-| Endpoint | Content |
-|---|---|
-| `GET /api/newsletters/` | Published newsletter PDFs |
-| `GET /api/newsletters/<id>/read/` | Inline, iframe-readable PDF |
-| `GET /api/founders/` | Active founder profiles |
-| `GET /api/core-members/` | Active core member profiles |
-| `GET /api/events/` | Published live, upcoming, and recent events |
-| `GET /api/spotlights/` | Published spotlight achievements with photos |
-| `GET /api/seasonal/` | Current backend season |
-| `GET /api/site-content/` | Combined public content and current season |
-
-Newsletter records require a title, PDF, and issue date. Founder records require a name, role, and photograph.
-
-Core member records require a name, role, quote, photograph, and session.
-Event records require a title, description, category, status, start date,
-location, order, and publish state. Events are sorted by ascending order,
-then by date.
-
-Spotlight records require a name, achievement, photo, order, and publish state.
-They are displayed by ascending order, then by creation time.
-
-The combined `site-content` endpoint returns all public collections in one
-response. The seasonal layer uses this endpoint to display winter, autumn,
-summer, or spring effects based on the backend date.
-
-The newsletter list includes a `read_url` for the inline PDF endpoint. The
-frontend uses this URL in its embedded PDF viewer.
-
-## Available scripts
-
-Run these from `frontend`:
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build in `frontend/dist` |
-| `npm run preview` | Preview the production build locally |
-
-Example production check:
-
-```bash
-npm run build
-npm run preview
-```
-
-## Dependencies
-
-### Runtime dependencies
-
-| Package | Purpose |
-|---|---|
-| `react` | Component-based UI library |
-| `react-dom` | Renders React components into the browser |
-| `lucide-react` | Header icons such as menu, theme, and close icons |
-
-### Development dependencies
-
-| Package | Purpose |
-|---|---|
-| `vite` | Development server and production bundler |
-| `@vitejs/devtools` | Vite development tooling |
-| `@vitejs/devtools-rolldown` | Rolldown integration for Vite development tooling |
-| `@vitejs/devtools-vite` | Vite integration for development tooling |
-
-The exact resolved versions are recorded in `frontend/package-lock.json`.
-
-The Substack component also renders the social footer.
-
-## Configuration
-
-### Frontend API URL
-
-The frontend defaults to:
+The backend API is available at:
 
 ```text
-http://localhost:8000/api
+http://localhost:8000/api/
 ```
 
-To use another backend, create `frontend/.env.local`:
+The Django administration panel is available at:
 
 ```text
-VITE_API_URL=https://your-backend.example/api
+http://localhost:8000/admin/
 ```
 
-Restart the Vite development server after changing this value.
+## Content Management System
 
-### Backend security environment
+The project uses Django Admin as its content management interface.
 
-Copy `backend/.env.example` values into your deployment environment. Set
-`DJANGO_DEBUG=False`, provide a long random `DJANGO_SECRET_KEY`, and configure
-exact allowed hosts and CORS origins. Production settings enable HTTPS,
-HSTS, secure cookies, strict CORS, and API throttling.
+Administrators can publish and manage website content without modifying frontend code or rebuilding the application.
 
-### Substack
+| Content | Management Requirements |
+|---|---|
+| Newsletters | Title, PDF file, issue date |
+| Founders | Name, role, photograph |
+| Core Members | Name, role, quote, photograph, session |
+| Events | Title, description, category, status, start date, location, order, publish state |
+| Spotlights | Name, achievement, photograph, order, publish state |
 
-The subscription embed is configured in:
+Uploaded PDFs and profile photographs are stored in:
+
+```text
+backend/media/
+```
+
+Only published or active records are exposed through the public API.
+
+## Content API
+
+The Django REST Framework backend provides read-only public endpoints.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/newsletters/` | Retrieves published newsletters |
+| GET | `/api/newsletters/<id>/read/` | Serves newsletter PDFs inline |
+| GET | `/api/founders/` | Retrieves active founder profiles |
+| GET | `/api/core-members/` | Retrieves active core members |
+| GET | `/api/events/` | Retrieves published events |
+| GET | `/api/spotlights/` | Retrieves published achievements |
+| GET | `/api/seasonal/` | Retrieves the current season |
+| GET | `/api/site-content/` | Retrieves combined public content and seasonal information |
+
+### API Integration
+
+The React frontend communicates with the Django backend through a centralized API client:
+
+```text
+frontend/src/utils/api.js
+```
+
+The API client handles collection requests and periodically refreshes published content.
+
+The frontend polls the backend every **30 seconds**, allowing administrators to publish updates through Django Admin without requiring a new frontend deployment.
+
+The newsletter API includes a `read_url` field that provides an inline PDF endpoint for the embedded newsletter reader.
+
+The combined `site-content` endpoint provides the public collections and current seasonal information in a single response.
+
+## Application Routes
+
+| Route | Page | Description |
+|---|---|---|
+| `/` | Homepage | Hero, About, newsletter carousel, and social footer |
+| `/core` | Core Team | Member profiles and interactive photographs |
+| `/events` | Events | Live, upcoming, and recent events |
+| `/newsletter` | Newsletter Archive | Published newsletters and PDF reader |
+| `/spotlight` | Spotlight | Published achievements and recognitions |
+
+Founder profiles are currently presented through the Founders page/component.
+
+## Seasonal Effects
+
+The website includes a dynamic seasonal effects system controlled by the Django backend.
+
+The seasonal layer retrieves the current season and renders the corresponding frontend effect.
+
+Supported seasons:
+
+- Spring
+- Summer
+- Autumn
+- Winter
+
+Relevant components:
+
+```text
+frontend/src/components/seasonal/
+├── SeasonalLayer.jsx
+├── Autumn.jsx
+└── Winter.jsx
+```
+
+The backend determines the active season through:
+
+```text
+backend/content/season.py
+```
+
+## Substack Integration
+
+The Substack subscription interface is configured in:
 
 ```text
 frontend/src/utils/substackConfig.js
 ```
 
-Set the Substack subdomain:
+Set the Substack username:
 
-```js
+```javascript
 export const SUBSTACK_USERNAME = "soaenglishcafe";
 ```
 
-The application builds the embed URL from that value:
+The application generates the subscription embed URL:
 
 ```text
-https://<SUBSTACK_USERNAME>.substack.com/embed
+https://soaenglishcafe.substack.com/embed
 ```
 
-### Theme
+The Substack component also integrates the website's social footer.
 
-The active theme is managed by `App.jsx`. It sets:
+## Configuration
 
-```html
-<body data-theme="light">
+### Frontend API URL
+
+By default, the frontend connects to:
+
+```text
+http://localhost:8000/api
 ```
 
-or:
+To configure another backend URL, create:
 
-```html
-<body data-theme="dark">
+```text
+frontend/.env.local
 ```
 
-Theme-specific component styles use these `data-theme` selectors.
+Add:
 
-### Media
+```env
+VITE_API_URL=https://your-backend.example/api
+```
 
-Hero videos are loaded from `frontend/public`:
+Restart the Vite development server after changing environment variables.
 
-- `light_theme_hero.mp4`
-- `dark_theme_hero.mp4`
+### Backend Environment Variables
 
-Imported theme artwork lives in `frontend/src/assets`.
+Use the provided `backend/.env.example` as the configuration template.
 
-### Routes
+Configure the following in your deployment environment:
 
-| Route | Page |
+- `DJANGO_DEBUG=False`
+- A secure, randomly generated `DJANGO_SECRET_KEY`
+- Appropriate allowed hosts
+- Exact CORS origins
+
+Production settings should enforce HTTPS, secure cookies, HSTS, strict CORS policies, and API throttling.
+
+Never commit production secrets or private environment files to GitHub.
+
+## Available Frontend Scripts
+
+Run these commands from the `frontend` directory.
+
+| Command | Description |
 |---|---|
-| `/` | Homepage |
-| `/core` | Core team profiles |
-| `/events` | Live, upcoming, and recent events |
-| `/newsletter` | Newsletter archive and PDF reader |
-| `/spotlight` | Published spotlight achievements |
+| `npm run dev` | Starts the Vite development server |
+| `npm run build` | Creates the production build |
+| `npm run preview` | Previews the production build locally |
 
-## Build and deployment
+### Production Build
 
-Create the production build:
+```bash
+npm run build
+```
+
+The generated production files are stored in:
+
+```text
+frontend/dist/
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+## Deployment
+
+### Frontend
+
+Build the React application:
 
 ```bash
 cd frontend
 npm run build
 ```
 
-The generated static site is written to:
+Deploy the contents of `frontend/dist/` to a static hosting provider.
 
-```text
-frontend/dist
-```
+Set `VITE_API_URL` to the deployed Django API URL before building.
 
-Deploy the contents of `frontend/dist` to a static host. Set `VITE_API_URL`
-at build time when the Django API is hosted on a different domain.
+### Backend
 
-For local production preview:
+Deploy the Django application to a Python-compatible hosting environment.
+
+Before deployment:
+
+1. Set `DJANGO_DEBUG=False`.
+2. Configure a secure Django secret key.
+3. Configure `ALLOWED_HOSTS`.
+4. Configure exact CORS origins.
+5. Apply database migrations.
+6. Configure persistent media storage.
+7. Enable HTTPS and secure production settings.
+
+The frontend and backend can be hosted independently.
+
+## Troubleshooting
+
+### npm ci fails
+
+Check the installed Node.js version:
 
 ```bash
-npm run preview
+node --version
 ```
 
-## Common troubleshooting
+If necessary, remove the existing dependencies and reinstall:
 
-### `npm ci` fails
-
-Make sure Node.js satisfies the Vite requirement, then remove stale installed
-packages and retry:
+**Linux / macOS:**
 
 ```bash
 rm -rf node_modules
 npm ci
 ```
 
-On Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 Remove-Item -Recurse -Force node_modules
@@ -328,15 +460,47 @@ npm ci
 
 ### Vite reports an unsupported Node.js version
 
-Upgrade Node.js to `20.19+` or `22.12+`, then run:
-
-```bash
-node --version
-npm --version
-```
+Upgrade Node.js to version 20.19+ or 22.12+.
 
 ### Substack embed does not load
 
-- Confirm `SUBSTACK_USERNAME` is the subdomain before `.substack.com`.
-- Confirm the Substack account allows embedding.
-- Check the browser console for blocked iframe or network errors.
+- Verify `SUBSTACK_USERNAME` in `substackConfig.js`.
+- Ensure the username is the Substack subdomain, not the complete URL.
+- Check whether the Substack account permits embedding.
+- Inspect browser console errors for blocked iframe or network requests.
+
+### Frontend cannot connect to the backend
+
+- Ensure Django is running.
+- Verify the configured `VITE_API_URL`.
+- Check Django CORS settings.
+- Verify that the API endpoints are accessible.
+- Restart Vite after changing environment variables.
+
+### Newsletter PDF does not display
+
+- Verify that the newsletter has been published.
+- Ensure the PDF file exists in backend media storage.
+- Check the generated `read_url`.
+- Confirm that the PDF endpoint supports inline browser rendering.
+
+## Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Test the application.
+5. Commit your changes.
+6. Open a pull request.
+
+## License
+
+Refer to the repository's license file for usage and distribution terms.
+
+---
+
+**SOA English Café**
+
+A digital space for communication, creativity, collaboration, and community.
