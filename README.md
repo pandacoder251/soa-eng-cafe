@@ -484,17 +484,6 @@ Upgrade Node.js to version 20.19+ or 22.12+.
 - Check the generated `read_url`.
 - Confirm that the PDF endpoint supports inline browser rendering.
 
-## Contributing
-
-Contributions, suggestions, and improvements are welcome.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Implement your changes.
-4. Test the application.
-5. Commit your changes.
-6. Open a pull request.
-
 ## License
 
 Refer to the repository's license file for usage and distribution terms.
