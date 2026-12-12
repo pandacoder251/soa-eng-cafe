@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useApiCollection } from "../utils/api.js";
+import newsletterCardDark from "../assets/newsletter_card_dark.png";
+import newsletterCardLight from "../assets/newsletter_card_light.png";
 import "../style/newsletter.css";
 
 function formatIssueDate(issueDate) {
@@ -63,6 +65,10 @@ export default function NewsletterCard({ theme = "light" }) {
     loading,
   } = useApiCollection("/newsletters/");
   const [active, setActive] = useState(0);
+  const backgroundImage =
+    theme === "dark"
+      ? newsletterCardDark
+      : newsletterCardLight;
 
   useEffect(() => {
     setActive((current) =>
@@ -89,43 +95,58 @@ export default function NewsletterCard({ theme = "light" }) {
 
   if (loading) {
     return (
-      <div className="newsletter-carousel-status" aria-live="polite">
-        Loading newsletter issues...
-      </div>
+      <section
+        className="newsletter-card-section"
+        data-theme={theme}
+        style={{ backgroundImage: `url("${backgroundImage}")` }}
+      >
+        <div className="newsletter-carousel-status" aria-live="polite">
+          Loading newsletter issues...
+        </div>
+      </section>
     );
   }
 
   if (error) {
     return (
-      <div className="newsletter-carousel-status" role="alert">
-        Newsletter issues are unavailable.
-      </div>
+      <section
+        className="newsletter-card-section"
+        data-theme={theme}
+        style={{ backgroundImage: `url("${backgroundImage}")` }}
+      >
+        <div className="newsletter-carousel-status" role="alert">
+          Newsletter issues are unavailable.
+        </div>
+      </section>
     );
   }
 
-  if (newsletters.length === 0) {
-    return (
+ if (newsletters.length === 0) {
+  return (
+    <section
+      className="newsletter-card-section"
+      data-theme={theme}
+      style={{ backgroundImage: `url("${backgroundImage}")` }}
+    >
       <div className="newsletter-carousel-status">
         No published newsletters yet.
       </div>
-    );
-  }
+    </section>
+  );
+}
 
-  return (
-    <section
-      className="newsletter-carousel"
-      data-theme={theme}
-      aria-label="Latest newsletter carousel"
-    >
+return (
+  <section
+    className="newsletter-card-section"
+    data-theme={theme}
+    style={{ backgroundImage: `url("${backgroundImage}")` }}
+    aria-label="Latest newsletter carousel"
+  >
+    <div className="newsletter-carousel">
       <header className="newsletter-carousel-header">
         <div>
-          <p>SOA English Café library</p>
-          <h2>Latest newsletters</h2>
+          <h2>Latest Newsletters</h2>
         </div>
-        <span>
-          {newsletters.length}{" "}
-          
-        </span>
       </header>
 
       <button
@@ -142,6 +163,7 @@ export default function NewsletterCard({ theme = "light" }) {
           const index =
             (active + position + newsletters.length) %
             newsletters.length;
+
           const newsletter = newsletters[index];
 
           return (
@@ -155,14 +177,44 @@ export default function NewsletterCard({ theme = "light" }) {
         })}
       </div>
 
-      <button
-        className="newsletter-carousel-arrow next"
-        type="button"
-        onClick={next}
-        aria-label="Next newsletter"
-      >
-        ›
-      </button>
+ 
+
+        <button
+          className="newsletter-carousel-arrow previous"
+          type="button"
+          onClick={previous}
+          aria-label="Previous newsletter"
+        >
+          ‹
+        </button>
+
+        <div className="newsletter-carousel-track">
+          {[-1, 0, 1].map((position) => {
+            const index =
+              (active + position + newsletters.length) %
+              newsletters.length;
+            const newsletter = newsletters[index];
+
+            return (
+              <MagazineCard
+                key={`${newsletter.id}-${position}`}
+                newsletter={newsletter}
+                position={position}
+                theme={theme}
+              />
+            );
+          })}
+        </div>
+
+        <button
+          className="newsletter-carousel-arrow next"
+          type="button"
+          onClick={next}
+          aria-label="Next newsletter"
+        >
+          ›
+        </button>
+      </div>
     </section>
   );
 }

@@ -7,6 +7,16 @@ import "../style/substack.css";
 
 const socialLinks = [
     {
+        name: "Email",
+        url: "https://mail.google.com/mail/?view=cm&fs=1&to=englishcafeiter%40gmail.com&su=Hello%20SOA%20English%20Cafe%20Team&body=Dear%20SOA%20English%20Cafe%20Team%2C%0A%0AI%20am%20reaching%20out%20regarding%20...%0A%0ABest%20regards%2C%0A",
+        icon: (
+            <>
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </>
+        ),
+    },
+    {
         name: "Instagram",
         url: "https://www.instagram.com/soaenglishcafe/",
         icon: (
@@ -50,16 +60,32 @@ const socialLinks = [
     },
 ];
 
+
 function SocialIcon({ name, url, children }) {
+    const isEmail = name === "Email";
+
     return (
+
         <a
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Visit SOA English Café on ${name}`}
+            aria-label={
+                isEmail
+                    ? "Send an email to SOA English Café"
+                    : `Visit SOA English Café on ${name}`
+            }
+            title={isEmail ? "Email us" : name}
         >
             <svg
                 viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 aria-hidden="true"
                 focusable="false"
             >
@@ -96,7 +122,7 @@ export default function Substack({ theme = "light" }) {
                             learning tips delivered straight to your inbox.
                         </p>
 
-                        
+
 
                         {newsletterError && (
                             <p className="substack-status" role="alert">

@@ -7,6 +7,9 @@ import Events from "./pages/Event.jsx";
 import NewsletterCard from "./components/Newsletter_card.jsx";
 import Newsletter from "./pages/Newsletter.jsx";
 import Core from "./pages/Core.jsx";
+import Spotlight from "./pages/Spotlight.jsx";
+import Founder from "./pages/Founder.jsx";
+import SeasonalLayer from "./components/seasonal/SeasonalLayer.jsx";
 
 export default function App() {
   const [theme, setTheme] = useState(
@@ -18,6 +21,10 @@ export default function App() {
     window.location.pathname.replace(/\/+$/, "") === "/events";
   const isCorePage =
     window.location.pathname.replace(/\/+$/, "") === "/core";
+  const isSpotlightPage =
+    window.location.pathname.replace(/\/+$/, "") === "/spotlight";
+  const isFounderPage =
+    window.location.pathname.replace(/\/+$/, "") === "/founder";
 
   useEffect(() => {
     document.body.dataset.theme = theme;
@@ -33,6 +40,7 @@ export default function App() {
   if (isNewsletterPage) {
     return (
       <>
+        <SeasonalLayer />
         <Header theme={theme} onToggleTheme={toggleTheme} />
         <Newsletter theme={theme} />
       </>
@@ -42,6 +50,7 @@ export default function App() {
   if (isEventsPage) {
     return (
       <>
+        <SeasonalLayer />
         <Header theme={theme} onToggleTheme={toggleTheme} />
         <Events theme={theme} />
       </>
@@ -51,22 +60,42 @@ export default function App() {
   if (isCorePage) {
     return (
       <>
+        <SeasonalLayer />
         <Header theme={theme} onToggleTheme={toggleTheme} />
         <Core theme={theme} />
       </>
     );
   }
 
+  if (isSpotlightPage) {
+    return (
+      <>
+        <SeasonalLayer />
+        <Header theme={theme} onToggleTheme={toggleTheme} />
+        <Spotlight theme={theme} />
+      </>
+    );
+  }
+
+  if (isFounderPage) {
+    return (
+      <>
+        <SeasonalLayer />
+        <Header theme={theme} onToggleTheme={toggleTheme} />
+        <Founder theme={theme} />
+      </>
+    );
+  }
+
   return (
     <>
+      <SeasonalLayer />
       <Header theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero theme={theme} />
       </main>
       <About theme={theme} />
-      <div className="newsletter-card-section">
-        <NewsletterCard theme={theme} />
-      </div>
+      <NewsletterCard theme={theme} />
       <Substack theme={theme} />
     </>
   );

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import CoreMember, Event, Founder, Newsletter
+from .models import CoreMember, Event, Founder, Newsletter, Spotlight
 
 
 @admin.register(Newsletter)
@@ -15,7 +15,7 @@ class NewsletterAdmin(admin.ModelAdmin):
 class FounderAdmin(admin.ModelAdmin):
     list_display = ("name", "role", "order", "is_active", "updated_at")
     list_filter = ("is_active",)
-    search_fields = ("name", "role", "quote")
+    search_fields = ("name", "role")
     ordering = ("order", "name")
 
 
@@ -40,10 +40,18 @@ class EventAdmin(admin.ModelAdmin):
         "title",
         "status",
         "category",
-        "start_at",
+        "start_date",
         "is_published",
         "updated_at",
     )
     list_filter = ("status", "category", "is_published")
     search_fields = ("title", "description", "location")
-    ordering = ("order", "start_at")
+    ordering = ("order", "start_date")
+
+
+@admin.register(Spotlight)
+class SpotlightAdmin(admin.ModelAdmin):
+    list_display = ("name", "order", "is_published", "updated_at")
+    list_filter = ("is_published",)
+    search_fields = ("name", "achievement")
+    ordering = ("order", "created_at")

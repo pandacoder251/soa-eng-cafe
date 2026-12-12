@@ -1,8 +1,8 @@
 # SOA English Café
 
 A responsive React website for SOA English Café, built with Vite. The site
-includes a theme-aware header, hero video, About section, Substack subscription
-card, and social footer.
+includes theme-aware pages for the hero, About, Core team, Events, newsletter
+archive, Substack subscription, and social footer.
 
 ## Requirements
 
@@ -30,7 +30,7 @@ soa-eng-cafe/
 │   ├── src/
 │   │   ├── assets/              # Imported images and media
 │   │   ├── components/          # Header, Hero, About, Substack, and cards
-│   │   ├── pages/               # Newsletter archive page
+│   │   ├── pages/               # Core, Events, and Newsletter pages
 │   │   ├── style/               # Component styles
 │   │   ├── utils/               # Substack configuration
 │   │   ├── App.jsx              # Main application component
@@ -76,6 +76,12 @@ The development server supports hot reload.
 
 The newsletter page reads published PDFs from the Django API and displays the
 selected issue in an embedded ebook-style PDF viewer.
+
+The Core page displays backend-managed member cards. On hover, the member
+details fade away to reveal the full photograph.
+
+The Events page is a separate `/events` route. Its featured card selects a live
+event first, then an upcoming event, then a recent event.
 
 ## Django backend setup
 
@@ -135,11 +141,24 @@ every 30 seconds, so admin updates appear without rebuilding the frontend.
 | `GET /api/newsletters/<id>/read/` | Inline, iframe-readable PDF |
 | `GET /api/founders/` | Active founder profiles |
 | `GET /api/core-members/` | Active core member profiles |
+| `GET /api/events/` | Published live, upcoming, and recent events |
+| `GET /api/spotlights/` | Published spotlight achievements with photos |
+| `GET /api/seasonal/` | Current backend season |
+| `GET /api/site-content/` | Combined public content and current season |
 
-Newsletter records require a title, PDF, and issue date. Crew and founder
-records require a name, role, quote, and photograph.
+Newsletter records require a title, PDF, and issue date. Founder records require a name, role, and photograph.
 
 Core member records require a name, role, quote, photograph, and session.
+Event records require a title, description, category, status, start date,
+location, order, and publish state. Events are sorted by ascending order,
+then by date.
+
+Spotlight records require a name, achievement, photo, order, and publish state.
+They are displayed by ascending order, then by creation time.
+
+The combined `site-content` endpoint returns all public collections in one
+response. The seasonal layer uses this endpoint to display winter, autumn,
+summer, or spring effects based on the backend date.
 
 The newsletter list includes a `read_url` for the inline PDF endpoint. The
 frontend uses this URL in its embedded PDF viewer.
@@ -202,6 +221,13 @@ VITE_API_URL=https://your-backend.example/api
 
 Restart the Vite development server after changing this value.
 
+### Backend security environment
+
+Copy `backend/.env.example` values into your deployment environment. Set
+`DJANGO_DEBUG=False`, provide a long random `DJANGO_SECRET_KEY`, and configure
+exact allowed hosts and CORS origins. Production settings enable HTTPS,
+HSTS, secure cookies, strict CORS, and API throttling.
+
 ### Substack
 
 The subscription embed is configured in:
@@ -246,6 +272,16 @@ Hero videos are loaded from `frontend/public`:
 - `dark_theme_hero.mp4`
 
 Imported theme artwork lives in `frontend/src/assets`.
+
+### Routes
+
+| Route | Page |
+|---|---|
+| `/` | Homepage |
+| `/core` | Core team profiles |
+| `/events` | Live, upcoming, and recent events |
+| `/newsletter` | Newsletter archive and PDF reader |
+| `/spotlight` | Published spotlight achievements |
 
 ## Build and deployment
 

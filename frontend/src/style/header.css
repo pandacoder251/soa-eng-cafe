@@ -98,7 +98,7 @@
 }
 
 body[data-theme="light"] {
-  --header-bg: rgba(156, 137, 124, 0.96);
+  --header-bg: rgba(198, 198, 197, 0.587);
   --header-border: rgba(255, 255, 255, 0.3);
   --text-color: #1d1d1d;
   --control-bg: rgba(255, 255, 255, 0.25);
@@ -107,7 +107,7 @@ body[data-theme="light"] {
 }
 
 body[data-theme="dark"] {
-  --header-bg: rgba(0, 0, 0, 0.94);
+  --header-bg: rgba(0, 0, 0, 0.66);
   --header-border: rgba(255, 255, 255, 0.14);
   --text-color: #ffffff;
   --control-bg: rgba(255, 255, 255, 0.09);

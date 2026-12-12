@@ -23,7 +23,6 @@ class Newsletter(models.Model):
 class Founder(models.Model):
     name = models.CharField(max_length=120)
     role = models.CharField(max_length=120)
-    quote = models.TextField()
     photo = models.ImageField(upload_to="profiles/")
     order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
@@ -79,7 +78,7 @@ class Event(models.Model):
         choices=Status.choices,
         default=Status.UPCOMING,
     )
-    start_at = models.DateTimeField()
+    start_date = models.DateField(null=True, blank=True)
     location = models.CharField(max_length=200, default="SOA English Café")
     is_published = models.BooleanField(default=True)
     order = models.PositiveIntegerField(default=0)
@@ -87,7 +86,23 @@ class Event(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["order", "start_at"]
+        ordering = ["order", "start_date"]
 
     def __str__(self):
         return f"{self.title} ({self.status})"
+
+
+class Spotlight(models.Model):
+    name = models.CharField(max_length=120)
+    achievement = models.TextField()
+    photo = models.ImageField(upload_to="spotlights/")
+    order = models.PositiveIntegerField(default=0)
+    is_published = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["order", "created_at"]
+
+    def __str__(self):
+        return self.name

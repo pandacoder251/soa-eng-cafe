@@ -4,15 +4,19 @@ from pathlib import Path
 
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.views import APIView
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
-from .models import CoreMember, Event, Founder, Newsletter
+from .models import CoreMember, Event, Founder, Newsletter, Spotlight
 from .serializers import (
     CoreMemberSerializer,
     FounderSerializer,
     EventSerializer,
     NewsletterSerializer,
+    SpotlightSerializer,
 )
+from .season import get_current_season
 
 
 class NewsletterViewSet(ReadOnlyModelViewSet):
@@ -57,3 +61,55 @@ class EventViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self):
         return Event.objects.filter(is_published=True)
+
+
+class SpotlightViewSet(ReadOnlyModelViewSet):
+    serializer_class = SpotlightSerializer
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        return Spotlight.objects.filter(is_published=True)
+
+
+class SeasonalView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        return Response({"season": get_current_season()})
+
+
+class SiteContentView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        context = {"request": request}
+        return Response(
+            {
+                "seasonal": {"season": get_current_season()},
+                "newsletters": NewsletterSerializer(
+                    Newsletter.objects.filter(is_published=True),
+                    many=True,
+                    context=context,
+                ).data,
+                "founders": FounderSerializer(
+                    Founder.objects.filter(is_active=True),
+                    many=True,
+                    context=context,
+                ).data,
+                "core_members": CoreMemberSerializer(
+                    CoreMember.objects.filter(is_active=True),
+                    many=True,
+                    context=context,
+                ).data,
+                "events": EventSerializer(
+                    Event.objects.filter(is_published=True),
+                    many=True,
+                    context=context,
+                ).data,
+                "spotlights": SpotlightSerializer(
+                    Spotlight.objects.filter(is_published=True),
+                    many=True,
+                    context=context,
+                ).data,
+            }
+        )

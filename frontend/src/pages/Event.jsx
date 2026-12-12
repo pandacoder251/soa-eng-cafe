@@ -20,6 +20,10 @@ const categoryLabels = {
 };
 
 function formatDate(dateString) {
+  if (!dateString) {
+    return "Date TBA";
+  }
+
   return new Date(dateString).toLocaleDateString(undefined, {
     year: "numeric",
     month: "long",
@@ -27,11 +31,26 @@ function formatDate(dateString) {
   });
 }
 
-function formatTime(dateString) {
-  return new Date(dateString).toLocaleTimeString(undefined, {
-    hour: "numeric",
-    minute: "2-digit",
-  });
+function formatDay(dateString) {
+  if (!dateString) {
+    return "—";
+  }
+
+  return new Date(`${dateString}T00:00:00`).toLocaleDateString(
+    undefined,
+    { day: "2-digit" },
+  );
+}
+
+function formatMonth(dateString) {
+  if (!dateString) {
+    return "TBA";
+  }
+
+  return new Date(`${dateString}T00:00:00`).toLocaleDateString(
+    undefined,
+    { month: "short" },
+  );
 }
 
 function EventStatus({ event }) {
@@ -115,36 +134,6 @@ export default function Events({ theme }) {
           </div>
         </div>
 
-        <aside className="events-page__next-event">
-          <div className="events-page__next-event-date">
-            <span>
-              {featuredEvent ? (
-                <EventStatus event={featuredEvent} />
-              ) : (
-                "EVENTS"
-              )}
-            </span>
-            <strong>
-              {featuredEvent
-                ? new Date(featuredEvent.start_at).toLocaleDateString(
-                    undefined,
-                    { day: "2-digit" },
-                  )
-                : "—"}
-            </strong>
-          </div>
-
-          <div className="events-page__next-event-copy">
-            <span>{featuredEvent?.title || "No event published"}</span>
-            <p>{featuredEvent?.location || "SOA English Café"}</p>
-            <small>
-              <span className="events-page__clock" aria-hidden="true" />
-              {featuredEvent
-                ? `${formatDate(featuredEvent.start_at)} • ${formatTime(featuredEvent.start_at)}`
-                : "Check back for updates"}
-            </small>
-          </div>
-        </aside>
       </header>
 
       <div className="events-page__schedule-shell" id="agenda">
@@ -190,8 +179,6 @@ export default function Events({ theme }) {
 
           <div className="events-page__items">
             {visibleEvents.map((event) => {
-              const eventDate = new Date(event.start_at);
-
               return (
                 <article
                   key={event.id}
@@ -201,14 +188,10 @@ export default function Events({ theme }) {
                   <div className="events-page__date-block">
                     <div className="events-page__date-box">
                       <span>
-                        {eventDate.toLocaleDateString(undefined, {
-                          month: "short",
-                        })}
+                        {formatMonth(event.start_date)}
                       </span>
                       <strong>
-                        {eventDate.toLocaleDateString(undefined, {
-                          day: "2-digit",
-                        })}
+                        {formatDay(event.start_date)}
                       </strong>
                     </div>
 
@@ -232,15 +215,6 @@ export default function Events({ theme }) {
                     </div>
                   </div>
 
-                  <div className="events-page__meta">
-                    <div className="events-page__time-pill">
-                      <span
-                        className="events-page__clock"
-                        aria-hidden="true"
-                      />
-                      <span>{formatTime(event.start_at)}</span>
-                    </div>
-                  </div>
                 </article>
               );
             })}

@@ -62,6 +62,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 420ms ease;
 }
 
 .core-member-card__content {
@@ -78,6 +81,27 @@
     rgba(0, 0, 0, 0) 100%
   );
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  transition:
+    opacity 300ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 300ms ease;
+}
+
+.core-member-card:hover img {
+  transform: scale(1.04);
+  filter: none;
+}
+
+.core-member-card:hover .core-member-card__content {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+.core-member-card:focus-within .core-member-card__content {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
 }
 
 .core-member-card__session {
@@ -99,8 +123,9 @@
 }
 
 .core-member-card__role {
+   text-transform: capitalize;
   margin-top: 0.35rem;
-  color: #ffffff;
+  color: #ab0000;
   font-size: 0.88rem;
   font-weight: 700;
 }

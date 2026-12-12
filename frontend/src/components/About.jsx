@@ -124,29 +124,6 @@ function About({ theme }) {
             </p>
           </article>
         </div>
-
-        <div className="about-team" aria-live="polite">
-          {profileLoading && (
-            <p className="about-profile-status">Loading profiles...</p>
-          )}
-          {profileError && (
-            <p className="about-profile-status" role="alert">
-              {profileError}
-            </p>
-          )}
-
-          {founders.length > 0 && (
-            <section className="about-team-section">
-              <h2>Founder</h2>
-              <div className="about-profile-grid">
-                {founders.map((founder) => (
-                  <ProfileCard key={founder.id} profile={founder} />
-                ))}
-              </div>
-            </section>
-          )}
-
-        </div>
       </div>
     </section>
   );
