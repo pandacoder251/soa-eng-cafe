@@ -52,7 +52,11 @@ class CoreMemberViewSet(ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
 
     def get_queryset(self):
-        return CoreMember.objects.filter(is_active=True)
+        queryset = CoreMember.objects.filter(is_active=True)
+        category = self.request.query_params.get("category")
+        if category:
+            queryset = queryset.filter(category=category)
+        return queryset
 
 
 class EventViewSet(ReadOnlyModelViewSet):
