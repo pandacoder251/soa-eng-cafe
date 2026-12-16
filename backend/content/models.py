@@ -37,8 +37,18 @@ class Founder(models.Model):
 
 
 class CoreMember(models.Model):
+    class Category(models.TextChoices):
+        SECRETARIAT = "secretariat", "Secretariat"
+        TECH = "tech", "Tech Team"
+        OTHER = "other", "Other"
+
     name = models.CharField(max_length=120)
     role = models.CharField(max_length=120)
+    category = models.CharField(
+        max_length=20,
+        choices=Category.choices,
+        default=Category.OTHER,
+    )
     quote = models.TextField()
     photo = models.ImageField(upload_to="profiles/")
     session = models.CharField(max_length=50)

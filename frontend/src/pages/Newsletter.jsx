@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useApiCollection } from "../utils/api.js";
 import "../style/newsletter.css";
 
@@ -13,17 +13,28 @@ export default function Newsletter({ theme }) {
     loading,
   } = useApiCollection("/newsletters/");
 
-  const selectedNewsletter = useMemo(() => {
-    const issueParam = Number(
-      new URLSearchParams(window.location.search).get("issue"),
-    );
+  const [selectedNewsletterId, setSelectedNewsletterId] = useState(() =>
+    Number(new URLSearchParams(window.location.search).get("issue")),
+  );
 
+  const selectedNewsletter = useMemo(() => {
     return (
       newsletters.find(
-        (newsletter) => newsletter.id === issueParam,
+        (newsletter) => newsletter.id === selectedNewsletterId,
       ) ?? newsletters[0]
     );
-  }, [newsletters]);
+  }, [newsletters, selectedNewsletterId]);
+
+  function changeNewsletter(offset) {
+    const selectedIndex = newsletters.findIndex(
+      (newsletter) => newsletter.id === selectedNewsletter.id,
+    );
+    const nextIndex =
+      (selectedIndex + offset + newsletters.length) %
+      newsletters.length;
+
+    setSelectedNewsletterId(newsletters[nextIndex].id);
+  }
 
   return (
     <section
@@ -63,7 +74,24 @@ export default function Newsletter({ theme }) {
           <article className="newsletter-reader">
             <header className="newsletter-reader-header">
               <h2>{selectedNewsletter.title}</h2>
-               
+              <div className="newsletter-reader-navigation">
+                <button
+                  className="newsletter-reader-arrow"
+                  type="button"
+                  onClick={() => changeNewsletter(-1)}
+                  aria-label="Previous newsletter"
+                >
+                  ‹
+                </button>
+                <button
+                  className="newsletter-reader-arrow"
+                  type="button"
+                  onClick={() => changeNewsletter(1)}
+                  aria-label="Next newsletter"
+                >
+                  ›
+                </button>
+              </div>
             </header>
 
             <div className="newsletter-book">
