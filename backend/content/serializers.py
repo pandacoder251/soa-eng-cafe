@@ -73,6 +73,7 @@ class CoreMemberSerializer(ProfileSerializer):
             "id",
             "name",
             "role",
+            "category",
             "quote",
             "photo_url",
             "session",

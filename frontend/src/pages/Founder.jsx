@@ -29,7 +29,13 @@ export default function Founder({ theme = "light" }) {
         aria-hidden="true"
       />
 
-      <h1 id="founder-heading">Founders</h1>
+      <div className="founder-page__heading">
+        <h1 id="founder-heading">Founders</h1>
+
+        <p className="founder-page__eyebrow">
+          The People Behind the Platform
+        </p>
+      </div>
 
       <div className="founder-page__content">
         {loading && (
