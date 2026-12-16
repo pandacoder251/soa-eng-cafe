@@ -24,12 +24,13 @@ class CoreMemberAdmin(admin.ModelAdmin):
     list_display = (
         "name",
         "role",
+        "category",
         "session",
         "order",
         "is_active",
         "updated_at",
     )
-    list_filter = ("session", "is_active")
+    list_filter = ("category", "session", "is_active")
     search_fields = ("name", "role", "quote", "session")
     ordering = ("order", "name")
 
