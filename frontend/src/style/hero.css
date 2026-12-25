@@ -1,6 +1,8 @@
 .hero {
   width: 100%;
+  min-height: 56.25vw;
   overflow: hidden;
+  background: #17130f;
 }
 
 .hero video {
@@ -8,4 +10,10 @@
   width: 100%;
   height: auto;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.hero--ready video {
+  opacity: 1;
 }

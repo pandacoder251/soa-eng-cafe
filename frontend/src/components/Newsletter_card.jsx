@@ -16,12 +16,13 @@ function formatIssueDate(issueDate) {
 }
 
 function MagazineCard({ newsletter, position, theme }) {
+  const [touchFlipped, setTouchFlipped] = useState(false);
   const isCenter = position === 0;
   const href = newsletter
     ? `/newsletter?issue=${newsletter.id}`
     : "/newsletter";
  
-  const content = (
+  const front = (
     <>
       {newsletter?.thumbnail_url && (
         <div className="newsletter-card-preview">
@@ -31,28 +32,37 @@ function MagazineCard({ newsletter, position, theme }) {
           />
         </div>
       )}
-      <span className="newsletter-card-copy">
-        <strong className="newsletter-card-title">
-          {newsletter?.title || "Latest Newsletter"}
-        </strong>
-        {newsletter?.issue_date && (
-          <span className="newsletter-card-date">
-            {formatIssueDate(newsletter.issue_date)}
-          </span>
-        )}
-        <span className="newsletter-card-action">Read More</span>
-      </span>
     </>
+  );
+
+  const back = (
+    <div className="newsletter-card-back">
+      <strong className="newsletter-card-back__read">{newsletter?.title || "Title"}</strong>
+      <div className="newsletter-card-back__details">
+        <p>{newsletter?.issue_date ? formatIssueDate(newsletter.issue_date) : "Date upcoming"}</p>
+        <strong>Open newsletter →</strong>
+      </div>
+    </div>
   );
 
   return isCenter ? (
     <a
-      className="newsletter-card newsletter-card-link"
       href={href}
       data-theme={theme}
       aria-label={`Read ${newsletter?.title || "the latest newsletter"}`}
+      className={`newsletter-card newsletter-card-link newsletter-card-flip${touchFlipped ? " newsletter-card-flip--touch" : ""}`}
+      onTouchStart={() => setTouchFlipped((flipped) => !flipped)}
+      onClick={(event) => {
+        if (touchFlipped) {
+          event.preventDefault();
+          setTouchFlipped(false);
+        }
+      }}
     >
-      {content}
+      <div className="newsletter-card-flip__inner">
+        <div className="newsletter-card-flip__front">{front}</div>
+        <div className="newsletter-card-flip__back">{back}</div>
+      </div>
     </a>
   ) : (
     <div
@@ -62,7 +72,7 @@ function MagazineCard({ newsletter, position, theme }) {
       data-theme={theme}
       aria-hidden="true"
     >
-      {content}
+      {front}
     </div>
   );
 }

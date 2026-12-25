@@ -79,7 +79,8 @@
 
 .spotlight-card {
   position: relative;
-  min-height: 330px;
+  aspect-ratio: 1 / 1.414;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid var(--spotlight-border);
   border-radius: 12px;

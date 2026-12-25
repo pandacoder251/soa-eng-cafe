@@ -38,7 +38,8 @@
 
 .core-member-card {
   position: relative;
-  min-height: 470px;
+  aspect-ratio: 1 / 1.414;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid var(--core-card-border);
   border-radius: 18px;
@@ -309,6 +310,7 @@ body[data-theme="dark"] {
   }
 
   .core-member-card {
-    min-height: 430px;
+    aspect-ratio: 1 / 1.414;
+    min-height: 0;
   }
 }

@@ -79,9 +79,11 @@ function PodcastCard({ podcast }) {
           }}
         />
       </div>
-      <span>Podcast</span>
-      <h2>{podcast.title}</h2>
-      <strong>Open playlist →</strong>
+      <div className="podcast-card__content">
+        <span className="podcast-card__category">Podcast</span>
+        <h2>{podcast.title}</h2>
+        <strong>Open playlist →</strong>
+      </div>
     </a>
   );
 }
@@ -238,6 +240,14 @@ export default function Events({ theme }) {
                   className="events-page__item"
                   data-status={event.status}
                 >
+                  {event.photo_url && (
+                    <img
+                      className="events-page__item-image"
+                      src={event.photo_url}
+                      alt=""
+                      loading="lazy"
+                    />
+                  )}
                   <div className="events-page__date-block">
                     <div className="events-page__date-box">
                       <span>
