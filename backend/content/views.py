@@ -1,4 +1,4 @@
-from django.db.models import Prefetch
+from django.db.models.functions import Lower
 from django.http import FileResponse
 from django.views.decorators.clickjacking import xframe_options_exempt
 from pathlib import Path
@@ -14,17 +14,16 @@ from .models import (
     Event,
     Founder,
     Newsletter,
+    Podcast,
     Spotlight,
-    TeamCategory,
-    TeamMember,
 )
 from .serializers import (
     CoreMemberSerializer,
     FounderSerializer,
     EventSerializer,
     NewsletterSerializer,
+    PodcastSerializer,
     SpotlightSerializer,
-    TeamCategorySerializer,
 )
 from .season import get_current_season
 
@@ -77,6 +76,14 @@ class EventViewSet(ReadOnlyModelViewSet):
         return Event.objects.filter(is_published=True)
 
 
+class PodcastViewSet(ReadOnlyModelViewSet):
+    serializer_class = PodcastSerializer
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        return Podcast.objects.filter(is_active=True).order_by("order", "id")
+
+
 class SpotlightViewSet(ReadOnlyModelViewSet):
     serializer_class = SpotlightSerializer
     permission_classes = [AllowAny]
@@ -89,16 +96,32 @@ class TeamView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request):
-        active_members = TeamMember.objects.filter(is_active=True).order_by(
-            "display_order", "id"
-        )
-        categories = (
-            TeamCategory.objects.filter(members__is_active=True)
-            .distinct()
-            .prefetch_related(Prefetch("members", queryset=active_members, to_attr="active_members"))
-            .order_by("display_order", "id")
-        )
-        return Response(TeamCategorySerializer(categories, many=True).data)
+        categories = [
+            ("secretariat", "Secretariat", 0),
+            ("tech", "Tech Team", 1),
+            ("content team", "Content Team", 2),
+        ]
+        data = []
+        for category, label, display_order in categories:
+            members = CoreMember.objects.filter(
+                is_active=True,
+                category=category,
+            )
+            if category == "content team":
+                members = members.order_by(Lower("name"))
+            else:
+                members = members.order_by("order", "name")
+            data.append({
+                "id": category,
+                "name": label,
+                "display_order": display_order,
+                "members": CoreMemberSerializer(
+                    members,
+                    many=True,
+                    context={"request": request},
+                ).data,
+            })
+        return Response(data)
 
 
 class SeasonalView(APIView):

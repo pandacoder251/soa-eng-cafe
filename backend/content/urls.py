@@ -6,6 +6,7 @@ from .views import (
     EventViewSet,
     FounderViewSet,
     NewsletterViewSet,
+    PodcastViewSet,
     SeasonalView,
     SiteContentView,
     SpotlightViewSet,
@@ -14,6 +15,7 @@ from .views import (
 
 router = DefaultRouter()
 router.register("newsletters", NewsletterViewSet, basename="newsletter")
+router.register("podcasts", PodcastViewSet, basename="podcast")
 router.register("founders", FounderViewSet, basename="founder")
 router.register("core-members", CoreMemberViewSet, basename="core-member")
 router.register("events", EventViewSet, basename="event")

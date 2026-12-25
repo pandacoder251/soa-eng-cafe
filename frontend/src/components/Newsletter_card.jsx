@@ -23,15 +23,24 @@ function MagazineCard({ newsletter, position, theme }) {
  
   const content = (
     <>
-     
+      {newsletter?.thumbnail_url && (
+        <div className="newsletter-card-preview">
+          <img
+            src={newsletter.thumbnail_url}
+            alt={`First page preview of ${newsletter.title}`}
+          />
+        </div>
+      )}
       <span className="newsletter-card-copy">
-        
         <strong className="newsletter-card-title">
           {newsletter?.title || "Latest Newsletter"}
         </strong>
-        <span className="newsletter-card-action">
-          Read More
-        </span>
+        {newsletter?.issue_date && (
+          <span className="newsletter-card-date">
+            {formatIssueDate(newsletter.issue_date)}
+          </span>
+        )}
+        <span className="newsletter-card-action">Read More</span>
       </span>
     </>
   );

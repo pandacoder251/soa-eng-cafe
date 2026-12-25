@@ -232,7 +232,9 @@ Administrators can publish and manage website content without modifying frontend
 |---|---|
 | Newsletters | Title, PDF file, issue date |
 | Founders | Name, role, photograph |
-| Core Members | Name, role, quote, photograph, session |
+| Core Members | Legacy Core Member records managed under Core members |
+| Team Categories | Name and display order |
+| Team Members | Name, role, category, quote, quote author, profile photo, display order, active state |
 | Events | Title, description, category, status, start date, location, order, publish state |
 | Spotlights | Name, achievement, photograph, order, publish state |
 
@@ -270,7 +272,9 @@ frontend/src/utils/api.js
 
 The API client handles collection requests and periodically refreshes published content.
 
-The frontend polls the backend every **30 seconds**, allowing administrators to publish updates through Django Admin without requiring a new frontend deployment.
+The frontend polls the backend every **30 seconds**, allowing administrators to publish updates through Django Admin without requiring a new frontend deployment. Core team categories and members are managed in Django Admin; the `/api/team/` endpoint is the frontend's source of truth.
+
+Admin changes are shared by all users of the same deployed backend. Deployment platforms must persist `backend/db.sqlite3` and `backend/media/` (or configure shared/database and object Media storage) so profile records and uploaded photos survive restarts and are visible to every frontend client. A fork with a fresh database receives migration seed data, but subsequent Admin edits belong to that fork's database and Media storage.
 
 The newsletter API includes a `read_url` field that provides an inline PDF endpoint for the embedded newsletter reader.
 

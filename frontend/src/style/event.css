@@ -214,6 +214,34 @@
   background: var(--events-accent);
 }
 
+.podcast-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.podcast-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--events-text);
+  border: 1px solid var(--events-border);
+  border-radius: 10px;
+  background: var(--events-item);
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(20px) saturate(125%);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.podcast-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--events-accent);
+}
+
+.podcast-card span,
+.podcast-card strong { color: var(--events-accent); }
+
+.podcast-card h2 { margin: 0.65rem 0 1.25rem; }
+
 .events-page__items {
   display: grid;
   gap: 1rem;
