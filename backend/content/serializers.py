@@ -6,15 +6,15 @@ from .models import (
     Event,
     Founder,
     Newsletter,
+    Podcast,
     Spotlight,
-    TeamCategory,
-    TeamMember,
 )
 
 
 class NewsletterSerializer(serializers.ModelSerializer):
     pdf_url = serializers.SerializerMethodField()
     read_url = serializers.SerializerMethodField()
+    thumbnail_url = serializers.SerializerMethodField()
 
     class Meta:
         model = Newsletter
@@ -23,6 +23,7 @@ class NewsletterSerializer(serializers.ModelSerializer):
             "title",
             "pdf_url",
             "read_url",
+            "thumbnail_url",
             "issue_date",
             "created_at",
             "updated_at",
@@ -41,6 +42,21 @@ class NewsletterSerializer(serializers.ModelSerializer):
             return path
         return request.build_absolute_uri(path)
 
+    def get_thumbnail_url(self, obj):
+        if not obj.thumbnail:
+            try:
+                from .pdf_thumbnail import generate_newsletter_thumbnail
+
+                generate_newsletter_thumbnail(obj)
+            except Exception:
+                return None
+        if not obj.thumbnail:
+            return None
+        request = self.context.get("request")
+        if request is None:
+            return obj.thumbnail.url
+        return request.build_absolute_uri(obj.thumbnail.url)
+
 
 class ProfileSerializer(serializers.ModelSerializer):
     photo_url = serializers.SerializerMethodField()
@@ -56,6 +72,8 @@ class ProfileSerializer(serializers.ModelSerializer):
         ]
 
     def get_photo_url(self, obj):
+        if not obj.photo:
+            return None
         request = self.context.get("request")
         if request is None:
             return obj.photo.url
@@ -89,20 +107,6 @@ class CoreMemberSerializer(ProfileSerializer):
         ]
 
 
-class TeamMemberSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = TeamMember
-        fields = ["id", "name", "role", "quote", "quote_author", "display_order"]
-
-
-class TeamCategorySerializer(serializers.ModelSerializer):
-    members = TeamMemberSerializer(many=True, read_only=True, source="active_members")
-
-    class Meta:
-        model = TeamCategory
-        fields = ["id", "name", "display_order", "members"]
-
-
 class EventSerializer(serializers.ModelSerializer):
     class Meta:
         model = Event
@@ -118,6 +122,12 @@ class EventSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
+
+
+class PodcastSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Podcast
+        fields = ["id", "title", "playlist_url", "order", "is_active"]
 
 
 class SpotlightSerializer(serializers.ModelSerializer):

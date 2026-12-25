@@ -4,51 +4,15 @@ import coreLight from "../assets/core_light.png";
 import { useApiCollection } from "../utils/api.js";
 import "../style/core.css";
 
-const assetModules = import.meta.glob("../assets/*", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-
-const normalizeAssetName = (value) =>
-  value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "");
-
-const imageAssets = Object.fromEntries(
-  Object.entries(assetModules)
-    .filter(([path]) => /\.(jpe?g|png|webp)$/i.test(path))
-    .map(([path, url]) => {
-      const filename = path.split("/").pop().replace(/\.[^.]+$/, "");
-      return [normalizeAssetName(filename), url];
-    }),
-);
-
-const blankProfile =
-  imageAssets[normalizeAssetName("blank_profile")];
-
-function getMemberPhoto(name) {
-  const normalizedName = normalizeAssetName(name);
-  const exact = imageAssets[normalizedName];
-  if (exact) return exact;
-
-  const match = Object.entries(imageAssets).find(
-    ([assetName]) =>
-      assetName.startsWith(normalizedName) ||
-      normalizedName.startsWith(assetName),
-  );
-  return match?.[1] || blankProfile;
-}
-
 function CoreMemberCard({ member, categoryName }) {
   return (
     <article className="core-member-card">
-      <img
-        src={getMemberPhoto(member.name)}
-        alt={`${member.name}, ${member.role}`}
-      />
+      {member.photo_url && (
+        <img
+          src={member.photo_url}
+          alt={`${member.name}, ${member.role}`}
+        />
+      )}
       <div className="core-member-card__content">
         <span className="core-member-card__session">
           {categoryName}
@@ -88,12 +52,18 @@ export default function Core({ theme = "light" }) {
       : categories.filter(
           (category) => String(category.id) === activeFilter,
         );
-  const visibleMembers = visibleCategories.flatMap((category) =>
-    category.members.map((member) => ({
+  const visibleMembers = visibleCategories.flatMap((category) => {
+    const members = [...category.members];
+    if (category.name === "Content Team") {
+      members.sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
+      );
+    }
+    return members.map((member) => ({
       ...member,
       categoryName: category.name,
-    })),
-  );
+    }));
+  });
 
   return (
     <section

@@ -74,6 +74,11 @@ export default function Events({ theme }) {
     error,
     loading,
   } = useApiCollection("/events/");
+  const {
+    data: podcasts,
+    error: podcastsError,
+    loading: podcastsLoading,
+  } = useApiCollection("/podcasts/");
 
   const featuredEvent = useMemo(() => {
     return (
@@ -159,25 +164,52 @@ export default function Events({ theme }) {
             </div>
           </div>
 
-          {loading && (
+          {loading && activeFilter !== "podcasts" && (
             <p className="events-page__status" aria-live="polite">
               Loading events...
             </p>
           )}
 
-          {error && (
+          {error && activeFilter !== "podcasts" && (
             <p className="events-page__status" role="alert">
               Events are temporarily unavailable.
             </p>
           )}
 
-          {!loading && !error && visibleEvents.length === 0 && (
+          {!loading && !error && activeFilter !== "podcasts" && visibleEvents.length === 0 && (
             <p className="events-page__status">
               No published events match this filter.
             </p>
           )}
 
-          <div className="events-page__items">
+          {activeFilter === "podcasts" && podcastsLoading && (
+            <p className="events-page__status" aria-live="polite">Loading podcasts...</p>
+          )}
+          {activeFilter === "podcasts" && podcastsError && (
+            <p className="events-page__status" role="alert">Podcasts are temporarily unavailable.</p>
+          )}
+          {activeFilter === "podcasts" && !podcastsLoading && !podcastsError && podcasts.length === 0 && (
+            <p className="events-page__status">No published podcasts available.</p>
+          )}
+          {activeFilter === "podcasts" && !podcastsLoading && !podcastsError && (
+            <div className="podcast-list">
+              {podcasts.map((podcast) => (
+                <a
+                  className="podcast-card"
+                  key={podcast.id}
+                  href={podcast.playlist_url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>Podcast</span>
+                  <h2>{podcast.title}</h2>
+                  <strong>Open playlist →</strong>
+                </a>
+              ))}
+            </div>
+          )}
+
+          {activeFilter !== "podcasts" && <div className="events-page__items">
             {visibleEvents.map((event) => {
               return (
                 <article
@@ -218,7 +250,7 @@ export default function Events({ theme }) {
                 </article>
               );
             })}
-          </div>
+          </div>}
         </div>
       </div>
     </section>
