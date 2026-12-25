@@ -1,3 +1,4 @@
+from django.db.models import Prefetch
 from django.http import FileResponse
 from django.views.decorators.clickjacking import xframe_options_exempt
 from pathlib import Path
@@ -8,13 +9,22 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
-from .models import CoreMember, Event, Founder, Newsletter, Spotlight
+from .models import (
+    CoreMember,
+    Event,
+    Founder,
+    Newsletter,
+    Spotlight,
+    TeamCategory,
+    TeamMember,
+)
 from .serializers import (
     CoreMemberSerializer,
     FounderSerializer,
     EventSerializer,
     NewsletterSerializer,
     SpotlightSerializer,
+    TeamCategorySerializer,
 )
 from .season import get_current_season
 
@@ -73,6 +83,22 @@ class SpotlightViewSet(ReadOnlyModelViewSet):
 
     def get_queryset(self):
         return Spotlight.objects.filter(is_published=True)
+
+
+class TeamView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        active_members = TeamMember.objects.filter(is_active=True).order_by(
+            "display_order", "id"
+        )
+        categories = (
+            TeamCategory.objects.filter(members__is_active=True)
+            .distinct()
+            .prefetch_related(Prefetch("members", queryset=active_members, to_attr="active_members"))
+            .order_by("display_order", "id")
+        )
+        return Response(TeamCategorySerializer(categories, many=True).data)
 
 
 class SeasonalView(APIView):

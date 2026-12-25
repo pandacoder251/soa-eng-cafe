@@ -2,6 +2,43 @@ from django.core.validators import FileExtensionValidator
 from django.db import models
 
 
+class TeamCategory(models.Model):
+    name = models.CharField(max_length=120, unique=True)
+    display_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["display_order", "id"]
+
+    def __str__(self):
+        return self.name
+
+
+class TeamMember(models.Model):
+    name = models.CharField(max_length=120)
+    role = models.CharField(max_length=120)
+    category = models.ForeignKey(
+        TeamCategory,
+        on_delete=models.CASCADE,
+        related_name="members",
+    )
+    quote = models.TextField(blank=True)
+    quote_author = models.CharField(max_length=200, blank=True)
+    display_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["category__display_order", "display_order", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["category", "name"],
+                name="unique_team_member_per_category",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.name} — {self.role}"
+
+
 class Newsletter(models.Model):
     title = models.CharField(max_length=200)
     pdf_file = models.FileField(

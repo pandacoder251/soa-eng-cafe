@@ -4,44 +4,63 @@ import coreLight from "../assets/core_light.png";
 import { useApiCollection } from "../utils/api.js";
 import "../style/core.css";
 
-const FILTERS = [
-  { id: "all", label: "All" },
-  { id: "secretariat", label: "Secretariat" },
-  { id: "tech", label: "Tech Team" },
-  { id: "other", label: "Core Members" },
-];
+const assetModules = import.meta.glob("../assets/*", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
 
-const SECRETARIAT_ROLES = [
-  "Coordinator",
-  "Content Executive Lead",
-  "Public Relations Executive Lead",
-  "Technical Lead",
-  "Public Relations Lead",
-  "Content Lead",
-  "Creative Associate",
-  "Campus Representative",
-];
+const normalizeAssetName = (value) =>
+  value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
 
-const CATEGORY_ORDER = {
-  secretariat: 0,
-  tech: 1,
-  other: 2,
-};
+const imageAssets = Object.fromEntries(
+  Object.entries(assetModules)
+    .filter(([path]) => /\.(jpe?g|png|webp)$/i.test(path))
+    .map(([path, url]) => {
+      const filename = path.split("/").pop().replace(/\.[^.]+$/, "");
+      return [normalizeAssetName(filename), url];
+    }),
+);
 
-function CoreMemberCard({ member }) {
+const blankProfile =
+  imageAssets[normalizeAssetName("blank_profile")];
+
+function getMemberPhoto(name) {
+  const normalizedName = normalizeAssetName(name);
+  const exact = imageAssets[normalizedName];
+  if (exact) return exact;
+
+  const match = Object.entries(imageAssets).find(
+    ([assetName]) =>
+      assetName.startsWith(normalizedName) ||
+      normalizedName.startsWith(assetName),
+  );
+  return match?.[1] || blankProfile;
+}
+
+function CoreMemberCard({ member, categoryName }) {
   return (
     <article className="core-member-card">
       <img
-        src={member.photo_url}
+        src={getMemberPhoto(member.name)}
         alt={`${member.name}, ${member.role}`}
       />
       <div className="core-member-card__content">
         <span className="core-member-card__session">
-          {member.session}
+          {categoryName}
         </span>
         <h2>{member.name}</h2>
         <p className="core-member-card__role">{member.role}</p>
-        <blockquote>{member.quote}</blockquote>
+        {member.quote && (
+          <blockquote>
+            {member.quote}
+            {member.quote_author && <cite> — {member.quote_author}</cite>}
+          </blockquote>
+        )}
       </div>
     </article>
   );
@@ -52,46 +71,29 @@ export default function Core({ theme = "light" }) {
   const backgroundImage =
     theme === "dark" ? coreDark : coreLight;
   const {
-    data: members,
+    data: categories,
     error,
     loading,
-  } = useApiCollection(
+  } = useApiCollection("/team/");
+  const filters = [
+    { id: "all", label: "All" },
+    ...categories.map((category) => ({
+      id: String(category.id),
+      label: category.name,
+    })),
+  ];
+  const visibleCategories =
     activeFilter === "all"
-      ? "/core-members/"
-      : `/core-members/?category=${activeFilter}`,
+      ? categories
+      : categories.filter(
+          (category) => String(category.id) === activeFilter,
+        );
+  const visibleMembers = visibleCategories.flatMap((category) =>
+    category.members.map((member) => ({
+      ...member,
+      categoryName: category.name,
+    })),
   );
-  const sortedMembers = [...members].sort((first, second) => {
-    if (activeFilter === "all") {
-      const categoryDifference =
-        CATEGORY_ORDER[first.category] - CATEGORY_ORDER[second.category];
-
-      if (categoryDifference !== 0) {
-        return categoryDifference;
-      }
-    }
-
-    if (activeFilter === "secretariat") {
-      const firstRank = SECRETARIAT_ROLES.indexOf(first.role);
-      const secondRank = SECRETARIAT_ROLES.indexOf(second.role);
-      if (firstRank !== secondRank) {
-        return firstRank - secondRank;
-      }
-    }
-
-    if (
-      activeFilter === "all" &&
-      first.category === "secretariat"
-    ) {
-      const firstRank = SECRETARIAT_ROLES.indexOf(first.role);
-      const secondRank = SECRETARIAT_ROLES.indexOf(second.role);
-
-      if (firstRank !== secondRank) {
-        return firstRank - secondRank;
-      }
-    }
-
-    return first.name.localeCompare(second.name);
-  });
 
   return (
     <section
@@ -113,7 +115,7 @@ export default function Core({ theme = "light" }) {
           className="core-member-filters"
           aria-label="Filter core members"
         >
-          {FILTERS.map((filter) => (
+          {filters.map((filter) => (
             <button
               className="core-member-filter"
               type="button"
@@ -137,21 +139,25 @@ export default function Core({ theme = "light" }) {
           )}
           {!loading &&
             !error &&
-            sortedMembers.map((member) => (
-              <CoreMemberCard key={member.id} member={member} />
+            visibleMembers.map((member) => (
+              <CoreMemberCard
+                key={`${member.categoryName}-${member.id}`}
+                member={member}
+                categoryName={member.categoryName}
+              />
             ))}
-          {!loading && !error && members.length === 0 && (
+          {!loading && !error && categories.length === 0 && (
             <div className="core-page__status core-page__status--empty">
-              <strong>No core members published yet</strong>
+              <strong>No team members published yet</strong>
               <span>
-                Add a Core Member in Django admin to display it here.
+                Add a Team Member in Django admin to display it here.
               </span>
             </div>
           )}
           {!loading &&
             !error &&
-            members.length > 0 &&
-            sortedMembers.length === 0 && (
+            categories.length > 0 &&
+            visibleMembers.length === 0 && (
               <div className="core-page__status core-page__status--empty">
                 <strong>No members in this category</strong>
               </div>
