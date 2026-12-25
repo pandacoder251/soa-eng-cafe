@@ -15,9 +15,9 @@ The following diagram illustrates the frontend architecture, backend API, conten
 - **Responsive Interface:** Designed for desktop, tablet, and mobile screens.
 - **Dynamic Theming:** Light and dark themes with theme-specific artwork and styling.
 - **Homepage:** Hero section, club introduction, latest newsletter carousel, and social links.
-- **Core Team:** Dynamic member profiles with interactive hover effects.
+- **Core Team:** Django Admin-managed member profiles with interactive hover effects.
 - **Founders:** Dedicated page showcasing founder profiles and photographs.
-- **Events:** Featured events with live, upcoming, and recent event categories.
+- **Events and Podcasts:** Admin-managed events and YouTube playlists.
 - **Newsletter Archive:** Published newsletter collection with an embedded PDF reader.
 - **Spotlight:** Achievement showcase featuring photographs and recognition.
 - **Seasonal Effects:** Backend-controlled seasonal animations for autumn, winter, spring, and summer.
@@ -187,7 +187,6 @@ source venv/bin/activate
 Install backend dependencies:
 
 ```bash
-cd backend
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
@@ -230,12 +229,11 @@ Administrators can publish and manage website content without modifying frontend
 
 | Content | Management Requirements |
 |---|---|
-| Newsletters | Title, PDF file, issue date |
-| Founders | Name, role, photograph |
-| Core Members | Legacy Core Member records managed under Core members |
-| Team Categories | Name and display order |
-| Team Members | Name, role, category, quote, quote author, profile photo, display order, active state |
-| Events | Title, description, category, status, start date, location, order, publish state |
+| Newsletters | Title, PDF file, issue date, publication state |
+| Founders | Name, photograph, display order, active state |
+| Core Members | Name, role, category, quote, photo, session, display order, active state |
+| Events | Title, description, category, status, date, location, photo, order, publish state |
+| Podcasts | Title, YouTube playlist URL, display order, active state |
 | Spotlights | Name, achievement, photograph, order, publish state |
 
 Uploaded PDFs and profile photographs are stored in:
@@ -255,9 +253,10 @@ The Django REST Framework backend provides read-only public endpoints.
 | GET | `/api/newsletters/` | Retrieves published newsletters |
 | GET | `/api/newsletters/<id>/read/` | Serves newsletter PDFs inline |
 | GET | `/api/founders/` | Retrieves active founder profiles |
-| GET | `/api/core-members/` | Retrieves active legacy core members |
-| GET | `/api/team/` | Retrieves team categories and active roster members in display order |
+| GET | `/api/core-members/` | Retrieves active Core Members |
+| GET | `/api/team/` | Retrieves Core Members grouped by category and display order |
 | GET | `/api/events/` | Retrieves published events |
+| GET | `/api/podcasts/` | Retrieves active podcasts and YouTube playlist URLs |
 | GET | `/api/spotlights/` | Retrieves published achievements |
 | GET | `/api/seasonal/` | Retrieves the current season |
 | GET | `/api/site-content/` | Retrieves combined public content and seasonal information |
@@ -272,7 +271,7 @@ frontend/src/utils/api.js
 
 The API client handles collection requests and periodically refreshes published content.
 
-The frontend polls the backend every **30 seconds**, allowing administrators to publish updates through Django Admin without requiring a new frontend deployment. Core team categories and members are managed in Django Admin; the `/api/team/` endpoint is the frontend's source of truth.
+The frontend polls the backend periodically, allowing administrators to publish updates through Django Admin without requiring a new frontend deployment. Core Members, Founders, Events, Podcasts, Newsletters, and Spotlights are managed in Django Admin; public pages read them through the corresponding API endpoints.
 
 Admin changes are shared by all users of the same deployed backend. Deployment platforms must persist `backend/db.sqlite3` and `backend/media/` (or configure shared/database and object Media storage) so profile records and uploaded photos survive restarts and are visible to every frontend client. A fork with a fresh database receives migration seed data, but subsequent Admin edits belong to that fork's database and Media storage.
 
