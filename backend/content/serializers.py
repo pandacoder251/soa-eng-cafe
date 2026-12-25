@@ -1,7 +1,15 @@
 from rest_framework import serializers
 from django.urls import reverse
 
-from .models import CoreMember, Event, Founder, Newsletter, Spotlight
+from .models import (
+    CoreMember,
+    Event,
+    Founder,
+    Newsletter,
+    Spotlight,
+    TeamCategory,
+    TeamMember,
+)
 
 
 class NewsletterSerializer(serializers.ModelSerializer):
@@ -79,6 +87,20 @@ class CoreMemberSerializer(ProfileSerializer):
             "session",
             "order",
         ]
+
+
+class TeamMemberSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TeamMember
+        fields = ["id", "name", "role", "quote", "quote_author", "display_order"]
+
+
+class TeamCategorySerializer(serializers.ModelSerializer):
+    members = TeamMemberSerializer(many=True, read_only=True, source="active_members")
+
+    class Meta:
+        model = TeamCategory
+        fields = ["id", "name", "display_order", "members"]
 
 
 class EventSerializer(serializers.ModelSerializer):

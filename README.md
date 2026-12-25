@@ -119,12 +119,14 @@ The Node.js requirement is based on the installed Vite version.
 
 ## Installation and Setup
 
-Clone the repository:
+Clone the repository and enter the project directory:
 
 ```bash
-git clone https://github.com/pandacoder251/soa-eng-cafe.git
-cd soa-eng-cafe
+git clone <repository-url>
+cd <project-directory>
 ```
+
+The approved team roster is included in Django migrations and will be seeded automatically by `migrate`.
 
 ### 1. Frontend Setup
 
@@ -185,11 +187,12 @@ source venv/bin/activate
 Install backend dependencies:
 
 ```bash
+cd backend
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Initialize the database:
+Initialize the database. The team data migration runs automatically:
 
 ```bash
 python manage.py migrate
@@ -250,7 +253,8 @@ The Django REST Framework backend provides read-only public endpoints.
 | GET | `/api/newsletters/` | Retrieves published newsletters |
 | GET | `/api/newsletters/<id>/read/` | Serves newsletter PDFs inline |
 | GET | `/api/founders/` | Retrieves active founder profiles |
-| GET | `/api/core-members/` | Retrieves active core members |
+| GET | `/api/core-members/` | Retrieves active legacy core members |
+| GET | `/api/team/` | Retrieves team categories and active roster members in display order |
 | GET | `/api/events/` | Retrieves published events |
 | GET | `/api/spotlights/` | Retrieves published achievements |
 | GET | `/api/seasonal/` | Retrieves the current season |

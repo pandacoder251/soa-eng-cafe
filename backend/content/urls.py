@@ -9,6 +9,7 @@ from .views import (
     SeasonalView,
     SiteContentView,
     SpotlightViewSet,
+    TeamView,
 )
 
 router = DefaultRouter()
@@ -20,6 +21,7 @@ router.register("spotlights", SpotlightViewSet, basename="spotlight")
 
 urlpatterns = [
     *router.urls,
+    path("team/", TeamView.as_view(), name="team"),
     path("seasonal/", SeasonalView.as_view(), name="seasonal"),
     path("site-content/", SiteContentView.as_view(), name="site-content"),
 ]
