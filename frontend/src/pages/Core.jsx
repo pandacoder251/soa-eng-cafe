@@ -2,6 +2,7 @@ import { useState } from "react";
 import coreDark from "../assets/core_dark.png";
 import coreLight from "../assets/core_light.png";
 import { useApiCollection } from "../utils/api.js";
+import { SkeletonCards } from "../components/Skeleton.jsx";
 import "../style/core.css";
 
 function CoreMemberCard({ member, categoryName }) {
@@ -19,12 +20,9 @@ function CoreMemberCard({ member, categoryName }) {
         </span>
         <h2>{member.name}</h2>
         <p className="core-member-card__role">{member.role}</p>
-        {member.quote && (
-          <blockquote>
-            {member.quote}
-            {member.quote_author && <cite> — {member.quote_author}</cite>}
-          </blockquote>
-        )}
+        <blockquote>
+          {member.quote?.trim() || "Upcoming"}
+        </blockquote>
       </div>
     </article>
   );
@@ -99,9 +97,7 @@ export default function Core({ theme = "light" }) {
         </div>
 
         <div className="core-member-grid" aria-live="polite">
-          {loading && (
-            <p className="core-page__status">Loading core members...</p>
-          )}
+          {loading && <SkeletonCards count={6} />}
           {error && (
             <p className="core-page__status" role="alert">
               Core members are temporarily unavailable.

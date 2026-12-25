@@ -1,0 +1,42 @@
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.skeleton {
+  display: block;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.24);
+  animation: skeleton-pulse 1.35s ease-in-out infinite;
+}
+
+.skeleton-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.skeleton-card {
+  min-height: 470px;
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.skeleton-card__image {
+  width: 100%;
+  height: 390px;
+  border-radius: 14px;
+}
+
+.skeleton-card__title {
+  width: 60%;
+  height: 20px;
+  margin-top: 1.25rem;
+}
+
+.skeleton-card__line {
+  width: 82%;
+  height: 12px;
+  margin-top: 0.75rem;
+}

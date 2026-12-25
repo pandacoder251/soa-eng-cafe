@@ -1,8 +1,32 @@
 
+import { useState } from "react";
 import founderLight from "../assets/founder_light.png";
 import founderDark from "../assets/founder_dark.png";
 import { useApiCollection } from "../utils/api.js";
+import { Skeleton, SkeletonCards } from "../components/Skeleton.jsx";
 import "../style/founder.css";
+
+function FounderCard({ founder }) {
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  return (
+    <article className="founder-card">
+      {!imageLoaded && <Skeleton className="founder-card__image-skeleton" />}
+      {founder.photo_url && (
+        <img
+          src={founder.photo_url}
+          alt={`Portrait of ${founder.name}`}
+          loading="lazy"
+          decoding="async"
+          onLoad={() => setImageLoaded(true)}
+        />
+      )}
+      <div className="founder-card__content">
+        <h2>{founder.name}</h2>
+      </div>
+    </article>
+  );
+}
 
 export default function Founder({ theme = "light" }) {
   const {
@@ -38,16 +62,7 @@ export default function Founder({ theme = "light" }) {
       </div>
 
       <div className="founder-page__content">
-        {loading && (
-          <div
-            className="founder-page__status"
-            role="status"
-            aria-live="polite"
-          >
-            <span className="founder-page__loader" />
-            <p>Loading founders...</p>
-          </div>
-        )}
+        {loading && <SkeletonCards count={2} />}
 
         {!loading && error && (
           <div
@@ -68,31 +83,7 @@ export default function Founder({ theme = "light" }) {
         {!loading && !error && hasFounders && (
           <div className="founder-grid">
             {founders.map((founder) => (
-              <article
-                className="founder-card"
-                key={founder.id}
-              >
-                <img
-                  src={founder.photo_url}
-                  alt={`Portrait of ${founder.name}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-
-                <div className="founder-card__content">
-                  <h2>{founder.name}</h2>
-
-                  <p className="founder-card__role">
-                    {founder.role}
-                  </p>
-
-                  {founder.quote && (
-                    <blockquote>
-                      {founder.quote}
-                    </blockquote>
-                  )}
-                </div>
-              </article>
+              <FounderCard founder={founder} key={founder.id} />
             ))}
           </div>
         )}
