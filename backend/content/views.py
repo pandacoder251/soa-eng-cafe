@@ -53,7 +53,7 @@ class FounderViewSet(ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
 
     def get_queryset(self):
-        return Founder.objects.filter(is_active=True)
+        return Founder.objects.filter(is_active=True).order_by("order", "id")
 
 
 class CoreMemberViewSet(ReadOnlyModelViewSet):
