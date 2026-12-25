@@ -1,14 +1,6 @@
 from django.contrib import admin
 
-from .models import (
-    CoreMember,
-    Event,
-    Founder,
-    Newsletter,
-    Spotlight,
-    TeamCategory,
-    TeamMember,
-)
+from .models import CoreMember, Event, Founder, Newsletter, Spotlight
 
 
 @admin.register(Newsletter)
@@ -25,20 +17,6 @@ class FounderAdmin(admin.ModelAdmin):
     list_filter = ("is_active",)
     search_fields = ("name", "role")
     ordering = ("order", "name")
-
-
-@admin.register(TeamCategory)
-class TeamCategoryAdmin(admin.ModelAdmin):
-    list_display = ("name", "display_order")
-    ordering = ("display_order", "id")
-
-
-@admin.register(TeamMember)
-class TeamMemberAdmin(admin.ModelAdmin):
-    list_display = ("name", "role", "category", "display_order", "is_active")
-    list_filter = ("category", "is_active")
-    search_fields = ("name", "role", "quote", "quote_author")
-    ordering = ("category__display_order", "display_order", "name")
 
 
 @admin.register(CoreMember)
