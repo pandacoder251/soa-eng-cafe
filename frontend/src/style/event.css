@@ -20,6 +20,8 @@
   background: var(--events-background-overlay);
 }
 
+/* Ambient effects */
+
 .events-page__ambient {
   position: absolute;
   z-index: -1;
@@ -44,6 +46,8 @@
   background: var(--events-accent-glow);
 }
 
+/* Main layout */
+
 .events-page__hero,
 .events-page__schedule-shell {
   width: min(1120px, 100%);
@@ -56,6 +60,8 @@
   gap: 1.5rem;
   align-items: stretch;
 }
+
+/* Glass panels */
 
 .events-page__hero-card,
 .events-page__next-event,
@@ -73,6 +79,8 @@
   padding: clamp(2rem, 5vw, 4rem);
   border-radius: 14px;
 }
+
+/* Hero */
 
 .events-page__hero-badge {
   display: inline-flex;
@@ -123,6 +131,8 @@
   margin: 0 0 1.25rem 1.25rem;
 }
 
+/* Next event */
+
 .events-page__next-event {
   padding: 2rem;
   display: flex;
@@ -166,18 +176,20 @@
   color: var(--events-muted);
 }
 
+/* Schedule */
+
 .events-page__schedule-shell {
   position: relative;
   margin-top: clamp(3rem, 7vw, 6rem);
 }
-
-
 
 .events-page__schedule-panel {
   position: relative;
   padding: clamp(1.25rem, 4vw, 2.5rem);
   border-radius: 14px;
 }
+
+/* Filters */
 
 .events-page__filters {
   margin-bottom: 1.5rem;
@@ -201,7 +213,10 @@
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
 
 .events-page__filter:hover {
@@ -214,43 +229,63 @@
   background: var(--events-accent);
 }
 
+/* ================================
+   PODCAST CARDS
+================================ */
+
 .podcast-list {
+  margin-top: clamp(3rem, 7vw, 6rem);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
 }
 
 .podcast-card {
-  padding: clamp(1.25rem, 3vw, 2rem);
-  color: var(--events-text);
-  border: 1px solid var(--events-border);
-  border-radius: 10px;
-  background: var(--events-item);
-  text-decoration: none;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(20px) saturate(125%);
-  transition: transform 180ms ease, border-color 180ms ease;
+  position: relative;
+  aspect-ratio: 1 / 1.414;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--core-card-border);
+  border-radius: 18px;
+  background: var(--core-card);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+  font-family: "NYT Franklin", "Times New Roman", serif;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+  cursor: pointer;
 }
 
 .podcast-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--events-accent);
+  transform: translateY(-6px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
 }
 
+/* Thumbnail */
+
 .podcast-card__image {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  margin: -1.25rem -1.25rem 1rem;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border-radius: 10px 10px 0 0;
-  background: rgba(128, 128, 128, 0.18);
 }
 
 .podcast-card__image img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 420ms ease;
+}
+
+.podcast-card:hover .podcast-card__image img {
+  transform: scale(1.04);
+  filter: none;
 }
 
 .podcast-card__skeleton {
@@ -259,22 +294,121 @@
   z-index: 1;
 }
 
-.podcast-card span,
-.podcast-card strong { color: var(--events-accent); }
+/* Bottom gradient */
 
-.podcast-card h2 { margin: 0.65rem 0 1.25rem; }
+.podcast-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 65%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.98) 0%,
+    rgba(0, 0, 0, 0.94) 52%,
+    rgba(0, 0, 0, 0.68) 78%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Podcast content */
+
+.podcast-card__content {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  padding: 4.5rem 1.35rem 1.35rem;
+  text-align: right;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.podcast-card__category {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.52);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.podcast-card h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.05;
+}
+
+.podcast-card strong {
+  display: block;
+  margin-top: 0.9rem;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* Keyboard accessibility */
+
+.podcast-card:focus-visible {
+  outline: 3px solid var(--core-accent);
+  outline-offset: 4px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 820px) {
+  .podcast-list {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .podcast-list {
+    grid-template-columns: 1fr;
+  }
+
+  .podcast-card {
+    aspect-ratio: 1 / 1.414;
+    min-height: 0;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .podcast-card,
+  .podcast-card__image img {
+    transition: none;
+  }
+
+  .podcast-card:hover {
+    transform: none;
+  }
+}
+
+/* Regular Event cards: original horizontal layout */
 
 .events-page__items {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 1rem;
 }
 
 .events-page__item {
+  position: relative;
+  min-height: unset;
   padding: clamp(1.25rem, 3vw, 2rem);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1.5rem;
+  overflow: hidden;
   border: 1px solid var(--events-border);
   border-radius: 10px;
   background: var(--events-item);
@@ -287,6 +421,23 @@
     transform 180ms ease,
     border-color 180ms ease,
     box-shadow 180ms ease;
+}
+
+/* Regular events do not use portrait image overlays */
+
+.events-page__item-image {
+  display: none;
+}
+
+.events-page__item::after {
+  content: none;
+}
+
+.events-page__item .events-page__date-block {
+  position: static;
+  inset: auto;
+  padding: 0;
+  color: var(--events-text);
 }
 
 .events-page__item:hover {
@@ -312,6 +463,8 @@
 .events-page__item[data-status="recent"] .events-page__weekday {
   font-size: 0.82rem;
 }
+
+/* Event date */
 
 .events-page__date-block {
   display: flex;
@@ -345,6 +498,8 @@
   align-self: stretch;
   background: var(--events-border);
 }
+
+/* Event details */
 
 .events-page__details {
   min-width: 0;
@@ -383,6 +538,8 @@
   line-height: 1.55;
 }
 
+/* Event metadata */
+
 .events-page__meta {
   flex-shrink: 0;
 }
@@ -400,6 +557,8 @@
   font-weight: 700;
 }
 
+/* Status */
+
 .events-page__status {
   margin: 1.5rem 0;
   color: var(--events-muted);
@@ -413,6 +572,8 @@
   border: 2px solid currentColor;
   border-radius: 50%;
 }
+
+/* Light theme */
 
 body[data-theme="light"] {
   --events-bg: #f1ebe5;
@@ -428,12 +589,15 @@ body[data-theme="light"] {
   --events-grid: rgba(41, 37, 31, 0.045);
   --events-button-text: #ffffff;
   --events-glow: rgba(167, 25, 36, 0.08);
+
   --events-background-overlay: linear-gradient(
     90deg,
     rgba(241, 235, 229, 0.42),
     rgba(241, 235, 229, 0.72)
   );
 }
+
+/* Dark theme */
 
 body[data-theme="dark"] {
   --events-bg: #1f1c18;
@@ -449,12 +613,15 @@ body[data-theme="dark"] {
   --events-grid: rgba(255, 255, 255, 0.045);
   --events-button-text: #ffffff;
   --events-glow: rgba(239, 89, 99, 0.08);
+
   --events-background-overlay: linear-gradient(
     90deg,
     rgba(31, 28, 24, 0.42),
     rgba(31, 28, 24, 0.72)
   );
 }
+
+/* Tablet */
 
 @media (max-width: 820px) {
   .events-page {
@@ -479,7 +646,13 @@ body[data-theme="dark"] {
   .events-page__meta {
     margin-left: 98px;
   }
+
+  .podcast-list {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
 }
+
+/* Mobile */
 
 @media (max-width: 520px) {
   .events-page {
@@ -500,7 +673,7 @@ body[data-theme="dark"] {
 
   .events-page__next-event {
     flex-direction: column;
-    align-items: start;
+    align-items: flex-start;
   }
 
   .events-page__date-block {
@@ -523,5 +696,20 @@ body[data-theme="dark"] {
     margin-left: 82px;
   }
 
- 
+  .podcast-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .events-page *,
+  .events-page *::before,
+  .events-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

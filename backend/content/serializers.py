@@ -112,6 +112,16 @@ class CoreMemberSerializer(ProfileSerializer):
 
 
 class EventSerializer(serializers.ModelSerializer):
+    photo_url = serializers.SerializerMethodField()
+
+    def get_photo_url(self, obj):
+        if not obj.photo:
+            return None
+        request = self.context.get("request")
+        if request is None:
+            return obj.photo.url
+        return request.build_absolute_uri(obj.photo.url)
+
     class Meta:
         model = Event
         fields = [
@@ -122,6 +132,7 @@ class EventSerializer(serializers.ModelSerializer):
             "status",
             "start_date",
             "location",
+            "photo_url",
             "order",
             "created_at",
             "updated_at",

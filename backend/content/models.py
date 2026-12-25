@@ -100,6 +100,7 @@ class Event(models.Model):
 
     title = models.CharField(max_length=200)
     description = models.TextField()
+    photo = models.ImageField(upload_to="events/", blank=True)
     category = models.CharField(
         max_length=20,
         choices=Category.choices,
