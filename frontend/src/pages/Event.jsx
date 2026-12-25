@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import { useApiCollection } from "../utils/api.js";
 import eventDark from "../assets/event_dark.png";
 import eventLight from "../assets/event_light.png";
+import podcastFallback from "../assets/newsletter_card_light.png";
+import { Skeleton, SkeletonCards } from "../components/Skeleton.jsx";
 import "../style/event.css";
 
 const filters = [
@@ -50,6 +52,37 @@ function formatMonth(dateString) {
   return new Date(`${dateString}T00:00:00`).toLocaleDateString(
     undefined,
     { month: "short" },
+  );
+}
+
+function PodcastCard({ podcast }) {
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  return (
+    <a
+      className="podcast-card"
+      href={podcast.playlist_url}
+      target="_blank"
+      rel="noreferrer"
+    >
+      <div className="podcast-card__image">
+        {!imageLoaded && <Skeleton className="podcast-card__skeleton" />}
+        <img
+          src={podcast.thumbnail_url || podcastFallback}
+          alt={`${podcast.title} playlist thumbnail`}
+          loading="lazy"
+          onLoad={() => setImageLoaded(true)}
+          onError={(event) => {
+            if (event.currentTarget.src !== podcastFallback) {
+              event.currentTarget.src = podcastFallback;
+            }
+          }}
+        />
+      </div>
+      <span>Podcast</span>
+      <h2>{podcast.title}</h2>
+      <strong>Open playlist →</strong>
+    </a>
   );
 }
 
@@ -165,9 +198,7 @@ export default function Events({ theme }) {
           </div>
 
           {loading && activeFilter !== "podcasts" && (
-            <p className="events-page__status" aria-live="polite">
-              Loading events...
-            </p>
+            <SkeletonCards count={3} />
           )}
 
           {error && activeFilter !== "podcasts" && (
@@ -183,7 +214,7 @@ export default function Events({ theme }) {
           )}
 
           {activeFilter === "podcasts" && podcastsLoading && (
-            <p className="events-page__status" aria-live="polite">Loading podcasts...</p>
+            <SkeletonCards count={3} className="podcast-list" />
           )}
           {activeFilter === "podcasts" && podcastsError && (
             <p className="events-page__status" role="alert">Podcasts are temporarily unavailable.</p>
@@ -194,17 +225,7 @@ export default function Events({ theme }) {
           {activeFilter === "podcasts" && !podcastsLoading && !podcastsError && (
             <div className="podcast-list">
               {podcasts.map((podcast) => (
-                <a
-                  className="podcast-card"
-                  key={podcast.id}
-                  href={podcast.playlist_url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span>Podcast</span>
-                  <h2>{podcast.title}</h2>
-                  <strong>Open playlist →</strong>
-                </a>
+                <PodcastCard podcast={podcast} key={podcast.id} />
               ))}
             </div>
           )}

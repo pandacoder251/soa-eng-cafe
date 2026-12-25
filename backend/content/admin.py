@@ -37,9 +37,9 @@ class NewsletterAdmin(admin.ModelAdmin):
 
 @admin.register(Founder)
 class FounderAdmin(admin.ModelAdmin):
-    list_display = ("name", "role", "order", "is_active", "updated_at")
+    list_display = ("name", "order", "is_active", "updated_at")
     list_filter = ("is_active",)
-    search_fields = ("name", "role")
+    search_fields = ("name",)
     ordering = ("order", "name")
 
 

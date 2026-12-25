@@ -1,6 +1,7 @@
 import spotlightDark from "../assets/spotlight_dark.png";
 import spotlightLight from "../assets/spotlight_light.png";
 import { useApiCollection } from "../utils/api.js";
+import { SkeletonCards } from "../components/Skeleton.jsx";
 import "../style/sportlight.css";
 
 export default function Spotlight({ theme = "light" }) {
@@ -24,11 +25,7 @@ export default function Spotlight({ theme = "light" }) {
       <div className="spotlight-page__content">
         <h1 id="spotlight-heading">Spotlight</h1>
 
-        {loading && (
-          <span className="spotlight-page__status">
-            Loading spotlight...
-          </span>
-        )}
+        {loading && <SkeletonCards count={3} />}
         {error && (
           <span className="spotlight-page__status" role="alert">
             Spotlight is unavailable.
@@ -36,24 +33,35 @@ export default function Spotlight({ theme = "light" }) {
         )}
 
         {!loading && !error && spotlights.length === 0 && (
-          <span className="spotlight-page__status">
-            No spotlight has been published.
-          </span>
+          <div className="spotlight-grid">
+            <article className="spotlight-card spotlight-card--upcoming">
+              <div className="spotlight-card__content">
+                <h2>Upcoming</h2>
+              </div>
+            </article>
+          </div>
         )}
 
         <div className="spotlight-grid">
-          {spotlights.map((item) => (
-            <article className="spotlight-card" key={item.id}>
-              <img
-                src={item.photo_url}
-                alt={`${item.name}, ${item.achievement}`}
-              />
-              <div className="spotlight-card__content">
-                <h2>{item.name}</h2>
-                <p>{item.achievement}</p>
-              </div>
-            </article>
-          ))}
+          {spotlights.map((item) => {
+            const unavailable = !item.photo_url || (!item.name?.trim() && !item.achievement?.trim());
+            if (unavailable) {
+              return (
+                <article className="spotlight-card spotlight-card--upcoming" key={item.id}>
+                  <div className="spotlight-card__content"><h2>Upcoming</h2></div>
+                </article>
+              );
+            }
+            return (
+              <article className="spotlight-card" key={item.id}>
+                <img src={item.photo_url} alt={`${item.name}, ${item.achievement}`} />
+                <div className="spotlight-card__content">
+                  <h2>{item.name}</h2>
+                  <p>{item.achievement}</p>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

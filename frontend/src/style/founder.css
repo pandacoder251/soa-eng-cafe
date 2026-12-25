@@ -121,24 +121,24 @@
   margin-top: 1.5rem;
 
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 /* Founder card */
 .founder-card {
   position: relative;
   min-width: 0;
-  min-height: 390px;
+  min-height: 470px;
   overflow: hidden;
 
   border: 1px solid var(--founder-border);
-  border-radius: 12px;
+  border-radius: 18px;
 
   background: var(--founder-card);
 
   box-shadow:
-    0 18px 48px rgba(0, 0, 0, 0.16),
+    0 24px 70px rgba(0, 0, 0, 0.24),
     inset 0 1px 0 var(--founder-highlight);
 
   backdrop-filter: blur(24px) saturate(125%);
@@ -156,6 +156,12 @@
 }
 
 /* Founder image */
+.founder-card__image-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
 .founder-card img {
   position: absolute;
   inset: 0;

@@ -538,6 +538,21 @@ body[data-theme="dark"] {
    STATUS
 ================================ */
 
+.newsletter-reader--skeleton {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+}
+
+.newsletter-skeleton__title {
+  width: 38%;
+  height: 28px;
+  margin-bottom: 1.25rem;
+}
+
+.newsletter-skeleton__book {
+  height: min(78svh, 820px);
+}
+
 .newsletter-status {
   width: min(1120px, 100%);
   margin: 2rem auto;

@@ -95,6 +95,20 @@
     border-color 240ms ease;
 }
 
+.spotlight-card--upcoming {
+  display: grid;
+  place-items: center;
+  background: var(--spotlight-card);
+}
+
+.spotlight-card--upcoming .spotlight-card__content {
+  position: static;
+  padding: 1.5rem;
+  text-align: center;
+  background: none;
+  text-shadow: none;
+}
+
 .spotlight-card:hover {
   transform: translateY(-5px);
   border-color: var(--spotlight-accent);

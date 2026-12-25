@@ -1,3 +1,8 @@
+import json
+import re
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+
 from rest_framework import serializers
 from django.urls import reverse
 
@@ -86,7 +91,6 @@ class FounderSerializer(ProfileSerializer):
         fields = [
             "id",
             "name",
-            "role",
             "photo_url",
             "order",
         ]
@@ -125,9 +129,33 @@ class EventSerializer(serializers.ModelSerializer):
 
 
 class PodcastSerializer(serializers.ModelSerializer):
+    thumbnail_url = serializers.SerializerMethodField()
+
     class Meta:
         model = Podcast
-        fields = ["id", "title", "playlist_url", "order", "is_active"]
+        fields = ["id", "title", "playlist_url", "thumbnail_url", "order", "is_active"]
+
+    def get_thumbnail_url(self, obj):
+        try:
+            oembed_url = "https://www.youtube.com/oembed?format=json&url=" + quote(obj.playlist_url, safe="")
+            request = Request(oembed_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urlopen(request, timeout=4) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            if data.get("thumbnail_url"):
+                return data["thumbnail_url"]
+        except Exception:
+            pass
+
+        try:
+            request = Request(obj.playlist_url, headers={"User-Agent": "Mozilla/5.0"})
+            with urlopen(request, timeout=4) as response:
+                html = response.read(350000).decode("utf-8", "ignore")
+            match = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html, re.I)
+            if match:
+                return match.group(1).replace("&amp;", "&")
+        except Exception:
+            pass
+        return None
 
 
 class SpotlightSerializer(serializers.ModelSerializer):
@@ -146,6 +174,8 @@ class SpotlightSerializer(serializers.ModelSerializer):
         ]
 
     def get_photo_url(self, obj):
+        if not obj.photo:
+            return None
         request = self.context.get("request")
         if request is None:
             return obj.photo.url

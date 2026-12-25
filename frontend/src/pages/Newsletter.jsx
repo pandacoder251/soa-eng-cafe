@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useApiCollection } from "../utils/api.js";
+import { Skeleton } from "../components/Skeleton.jsx";
 import "../style/newsletter.css";
 
 function getPdfViewerUrl(pdfUrl) {
@@ -14,7 +15,7 @@ export default function Newsletter({ theme }) {
   } = useApiCollection("/newsletters/");
 
   const [selectedNewsletterId, setSelectedNewsletterId] = useState(() =>
-    Number(new URLSearchParams(window.location.search).get("issue")),
+    Number(new URLSearchParams(window.location.search).get("publication")),
   );
 
   const selectedNewsletter = useMemo(() => {
@@ -52,9 +53,10 @@ export default function Newsletter({ theme }) {
       </header>
 
       {loading && (
-        <p className="newsletter-status" aria-live="polite">
-          Loading newsletter issues...
-        </p>
+        <div className="newsletter-reader newsletter-reader--skeleton" aria-hidden="true">
+          <Skeleton className="newsletter-skeleton__title" />
+          <Skeleton className="newsletter-skeleton__book" />
+        </div>
       )}
 
       {error && (
