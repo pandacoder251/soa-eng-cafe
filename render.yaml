@@ -1,42 +1,73 @@
+
 services:
   - type: web
     name: soa-eng-cafe-api
     runtime: python
     plan: starter
     region: singapore
+
     buildCommand: pip install -r backend/requirements.txt && python backend/manage.py collectstatic --noinput
+
     startCommand: cd backend && python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+
     disk:
       name: soa-media
       mountPath: /var/data
       sizeGB: 1
+
     envVars:
+      # Database
       - key: DATABASE_URL
         sync: false
+
+      # Django
       - key: DJANGO_SECRET_KEY
         generateValue: true
+
       - key: DJANGO_DEBUG
         value: "False"
+
       - key: DJANGO_ALLOWED_HOSTS
         value: ".onrender.com"
+
       - key: DJANGO_MEDIA_ROOT
         value: /var/data/media
+
+      # Supabase Storage
+      - key: USE_SUPABASE_STORAGE
+        value: "true"
+
+      - key: SUPABASE_S3_ACCESS_KEY
+        sync: false
+
+      - key: SUPABASE_S3_SECRET_KEY
+        sync: false
+
+      # CORS and CSRF
       - key: CORS_ALLOWED_ORIGINS
         sync: false
+
       - key: CSRF_TRUSTED_ORIGINS
         sync: false
+
+      # Email
       - key: DJANGO_EMAIL_BACKEND
         value: django.core.mail.backends.smtp.EmailBackend
+
       - key: EMAIL_HOST
         sync: false
+
       - key: EMAIL_PORT
         value: "587"
+
       - key: EMAIL_HOST_USER
         sync: false
+
       - key: EMAIL_HOST_PASSWORD
         sync: false
+
       - key: EMAIL_USE_TLS
         value: "True"
+
       - key: EMAIL_USE_SSL
         value: "False"
-
