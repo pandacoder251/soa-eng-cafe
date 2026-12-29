@@ -48,7 +48,14 @@ body[data-theme="dark"] {
 
 body.protected-content img,
 body.protected-content video,
-body.protected-content canvas {
+body.protected-content audio,
+body.protected-content iframe,
+body.protected-content object,
+body.protected-content embed,
+body.protected-content canvas,
+body.protected-content svg {
+  -webkit-user-select: none;
+  user-select: none;
   -webkit-user-drag: none;
   user-drag: none;
 }
