@@ -16,6 +16,11 @@ class ContentApiTests(APITestCase):
             MEDIA_ROOT=self.media_directory.name,
         )
         self.media_override.enable()
+        CoreMember.objects.all().delete()
+        Event.objects.all().delete()
+        Founder.objects.all().delete()
+        Newsletter.objects.all().delete()
+        Spotlight.objects.all().delete()
 
     def tearDown(self):
         self.media_override.disable()
@@ -81,7 +86,6 @@ class ContentApiTests(APITestCase):
         )
         Founder.objects.create(
             name="Founder",
-            role="Founder",
             photo=SimpleUploadedFile(
                 "founder.jpg",
                 b"test image",

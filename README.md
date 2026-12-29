@@ -426,30 +426,35 @@ npm run preview
 
 ### Frontend
 
-Build the React application:
+Vercel deployment:
 
 ```bash
 cd frontend
 npm run build
 ```
 
-Deploy the contents of `frontend/dist/` to a static hosting provider.
+Import the repository into Vercel, set the project root to `frontend`, and configure:
 
-Set `VITE_API_URL` to the deployed Django API URL before building.
+- `VITE_API_URL=https://your-render-service.onrender.com/api`
+- Build command: `npm run build`
+- Output directory: `dist`
+
+The included `vercel.json` provides SPA rewrites and security headers.
 
 ### Backend
 
-Deploy the Django application to a Python-compatible hosting environment.
+Render deployment:
 
-Before deployment:
+1. Create a new Blueprint from the repository root.
+2. Render reads `render.yaml`.
+3. Set `CORS_ALLOWED_ORIGINS` to the exact Vercel origin.
+4. Set `CSRF_TRUSTED_ORIGINS` to the exact Vercel origin.
+5. Set SMTP environment variables in Render.
+6. Deploy the Blueprint.
 
-1. Set `DJANGO_DEBUG=False`.
-2. Configure a secure Django secret key.
-3. Configure `ALLOWED_HOSTS`.
-4. Configure exact CORS origins.
-5. Apply database migrations.
-6. Configure persistent media storage.
-7. Enable HTTPS and secure production settings.
+The Blueprint provisions PostgreSQL, a starter web service, a persistent media disk, and a generated Django secret key. The web start command applies migrations before Gunicorn starts.
+
+For a production domain, replace `.onrender.com` in `DJANGO_ALLOWED_HOSTS` with the exact Render/custom domain.
 
 The frontend and backend can be hosted independently.
 

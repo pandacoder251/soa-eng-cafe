@@ -3,3 +3,7 @@ django-cors-headers==4.9.0
 djangorestframework==3.18.3
 Pillow==13.0.0
 PyMuPDF==2.3
+dj-database-url>=3.0,<4
+gunicorn>=23,<24
+psycopg[binary]>=3.2,<4
+whitenoise>=6.8,<7
