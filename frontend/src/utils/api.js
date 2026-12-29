@@ -6,7 +6,7 @@ const isVercelProduction =
 const API_BASE_URL = (
     import.meta.env.VITE_API_URL ||
     (isVercelProduction
-        ? "https://soa-eng-cafe.onrender.com/api"
+        ? "https://soa-eng-cafe-api.onrender.com/api"
         : "http://localhost:8000/api")
 ).replace(/\/+$/, "");
 
