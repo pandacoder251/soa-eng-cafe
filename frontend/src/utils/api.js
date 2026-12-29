@@ -8,10 +8,9 @@ const configuredApiUrl = import.meta.env.VITE_API_URL?.replace(
     "https://soa-eng-cafe-api.onrender.com",
 );
 const API_BASE_URL = (
-    configuredApiUrl ||
-    (isVercelProduction
-        ? "https://soa-eng-cafe-api.onrender.com/api"
-        : "http://localhost:8000/api")
+    isVercelProduction
+        ? "/api"
+        : configuredApiUrl || "http://localhost:8000/api"
 ).replace(/\/+$/, "");
 
 export function getApiUrl(path) {
