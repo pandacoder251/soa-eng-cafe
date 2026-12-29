@@ -48,7 +48,7 @@ ALLOWED_HOSTS = list({
             "DJANGO_ALLOWED_HOSTS",
             "localhost,127.0.0.1",
         )
-        + ",localhost,127.0.0.1,soa-eng-cafe.onrender.com,.onrender.com"
+        + ",localhost,127.0.0.1,soa-eng-cafe.onrender.com,.onrender.com,.vercel.app"
     ).split(",")
     if host.strip()
 })
@@ -110,8 +110,14 @@ database_url = (
     or os.environ.get("POSTGRES_PRISMA_URL")
     or ""
 )
+use_postgres = (
+    os.environ.get("USE_POSTGRES", "").lower()
+    in {"1", "true", "yes"}
+)
 
-if database_url.startswith(("postgres://", "postgresql://")):
+if database_url.startswith(("postgres://", "postgresql://")) and (
+    not DEBUG or use_postgres
+):
     DATABASES = {
         "default": dj_database_url.config(
             default=database_url,
