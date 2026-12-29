@@ -31,6 +31,44 @@ export default function App() {
     localStorage.setItem("soa-theme", theme);
   }, [theme]);
 
+  useEffect(() => {
+    const preventDownload = (event) => {
+      event.preventDefault();
+    };
+    const preventShortcut = (event) => {
+      const commandKey = event.ctrlKey || event.metaKey;
+      const blocked =
+        event.key === "F12" ||
+        (commandKey &&
+          ["s", "p", "u", "c", "a"].includes(
+            event.key.toLowerCase(),
+          )) ||
+        (commandKey &&
+          event.shiftKey &&
+          ["i", "j", "c"].includes(event.key.toLowerCase()));
+
+      if (blocked) {
+        event.preventDefault();
+      }
+    };
+
+    document.body.classList.add("protected-content");
+    document.addEventListener("contextmenu", preventDownload);
+    document.addEventListener("dragstart", preventDownload);
+    document.addEventListener("selectstart", preventDownload);
+    document.addEventListener("copy", preventDownload);
+    document.addEventListener("keydown", preventShortcut);
+
+    return () => {
+      document.body.classList.remove("protected-content");
+      document.removeEventListener("contextmenu", preventDownload);
+      document.removeEventListener("dragstart", preventDownload);
+      document.removeEventListener("selectstart", preventDownload);
+      document.removeEventListener("copy", preventDownload);
+      document.removeEventListener("keydown", preventShortcut);
+    };
+  }, []);
+
   const toggleTheme = () => {
     setTheme((currentTheme) =>
       currentTheme === "light" ? "dark" : "light",

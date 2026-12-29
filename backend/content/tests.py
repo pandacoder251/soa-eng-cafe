@@ -48,7 +48,7 @@ class ContentApiTests(APITestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.data), 1)
         self.assertEqual(response.data[0]["title"], "Published issue")
-        self.assertTrue(response.data[0]["pdf_url"].endswith(".pdf"))
+        self.assertNotIn("pdf_url", response.data[0])
         self.assertIn("/read/", response.data[0]["read_url"])
 
     def test_newsletter_read_endpoint_is_inline_and_frameable(self):
@@ -69,6 +69,8 @@ class ContentApiTests(APITestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["Content-Type"], "application/pdf")
         self.assertIn("inline", response["Content-Disposition"])
+        self.assertEqual(response["Cache-Control"], "no-store, private")
+        self.assertEqual(response["X-Content-Type-Options"], "nosniff")
         self.assertNotIn("X-Frame-Options", response)
 
     def test_profile_api_returns_only_active_founders(self):

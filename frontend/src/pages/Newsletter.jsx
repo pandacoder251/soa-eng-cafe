@@ -102,6 +102,7 @@ export default function Newsletter({ theme }) {
                 src={getPdfViewerUrl(selectedNewsletter.read_url)}
                 title={`${selectedNewsletter.title} PDF`}
                 loading="lazy"
+                sandbox="allow-scripts allow-same-origin"
               />
             </div>
           </article>

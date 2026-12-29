@@ -17,7 +17,6 @@ from .models import (
 
 
 class NewsletterSerializer(serializers.ModelSerializer):
-    pdf_url = serializers.SerializerMethodField()
     read_url = serializers.SerializerMethodField()
     thumbnail_url = serializers.SerializerMethodField()
 
@@ -26,19 +25,12 @@ class NewsletterSerializer(serializers.ModelSerializer):
         fields = [
             "id",
             "title",
-            "pdf_url",
             "read_url",
             "thumbnail_url",
             "issue_date",
             "created_at",
             "updated_at",
         ]
-
-    def get_pdf_url(self, obj):
-        request = self.context.get("request")
-        if request is None:
-            return obj.pdf_file.url
-        return request.build_absolute_uri(obj.pdf_file.url)
 
     def get_read_url(self, obj):
         request = self.context.get("request")

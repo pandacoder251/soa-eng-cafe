@@ -40,12 +40,15 @@ class NewsletterViewSet(ReadOnlyModelViewSet):
     def read(self, request, pk=None):
         newsletter = self.get_object()
         newsletter.pdf_file.open("rb")
-        return FileResponse(
+        response = FileResponse(
             newsletter.pdf_file.file,
             as_attachment=False,
             filename=Path(newsletter.pdf_file.name).name,
             content_type="application/pdf",
         )
+        response["Cache-Control"] = "no-store, private"
+        response["X-Content-Type-Options"] = "nosniff"
+        return response
 
 
 class FounderViewSet(ReadOnlyModelViewSet):

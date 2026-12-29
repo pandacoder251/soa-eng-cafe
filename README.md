@@ -27,15 +27,29 @@ The following diagram illustrates the frontend architecture, backend API, conten
 
 ## Tech Stack
 
+```drawio width=800
+<mxfile>
+  <diagram id="SkXwZKnP0Lwh4qFfKfid" name="Page-1">
+    <mxGraphModel>
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+```
+
 | Layer | Technologies |
 |---|---|
-| Frontend | React, Vite, JavaScript |
+| Frontend | React 19, Vite 8, JavaScript |
 | Styling | CSS3, Responsive CSS, CSS Variables |
-| Icons | Lucide React |
-| Backend | Python, Django |
-| API | Django REST Framework |
+| Icons | Lucide React 1.90 |
+| Backend | Python, Django 6.1 |
+| API | Django REST Framework 3.18 |
 | Database | SQLite (default Django configuration) |
-| Media Handling | Pillow |
+| Media Handling | Pillow 13, PyMuPDF 2.3 |
+| CORS | django-cors-headers 4.9 |
 | Integration | Substack Embed |
 | Development Tools | Git, GitHub, VS Code |
 
@@ -494,9 +508,3 @@ Upgrade Node.js to version 20.19+ or 22.12+.
 ## License
 
 Refer to the repository's license file for usage and distribution terms.
-
----
-
-**SOA English Café**
-
-A digital space for communication, creativity, collaboration, and community.
