@@ -41,14 +41,17 @@ if not SECRET_KEY:
             "DJANGO_SECRET_KEY is required when DJANGO_DEBUG is false."
         )
 
-ALLOWED_HOSTS = [
+ALLOWED_HOSTS = list({
     host.strip()
-    for host in os.environ.get(
-        "DJANGO_ALLOWED_HOSTS",
-        "localhost,127.0.0.1,soa-eng-cafe.onrender.com,.onrender.com",
+    for host in (
+        os.environ.get(
+            "DJANGO_ALLOWED_HOSTS",
+            "localhost,127.0.0.1",
+        )
+        + ",localhost,127.0.0.1,soa-eng-cafe.onrender.com,.onrender.com"
     ).split(",")
     if host.strip()
-]
+})
 
 
 # Application definition
