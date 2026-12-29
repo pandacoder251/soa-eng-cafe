@@ -47,7 +47,7 @@ The following diagram illustrates the frontend architecture, backend API, conten
 | Icons | Lucide React 1.90 |
 | Backend | Python, Django 6.1 |
 | API | Django REST Framework 3.18 |
-| Database | SQLite (default Django configuration) |
+| Database | PostgreSQL via `DATABASE_URL` |
 | Media Handling | Pillow 13, PyMuPDF 2.3 |
 | CORS | django-cors-headers 4.9 |
 | Integration | Substack Embed |
@@ -118,6 +118,7 @@ Make sure the following are installed:
 - Node.js **20.19+** or **22.12+**
 - npm
 - Python 3.10+
+- PostgreSQL 16+ for local development
 - Git
 - A modern web browser
 
@@ -205,11 +206,47 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Initialize the database. The team data migration runs automatically:
+PostgreSQL is required. SQLite is no longer supported by the Django settings.
+
+For a local PostgreSQL installation:
+
+1. Install PostgreSQL and remember the password for the `postgres` user.
+2. Create a database named `soa_eng_cafe`.
+3. Copy `backend/.env.example` to `backend/.env`.
+4. Replace `CHANGE_ME` in `DATABASE_URL` with the PostgreSQL password.
+
+The local URL format is:
+
+```text
+postgresql://postgres:YOUR_PASSWORD@localhost:5432/soa_eng_cafe
+```
+
+If the password contains URL-special characters such as `@`, `#`, `/`, or `:`, URL-encode those characters.
+
+Docker is an alternative for developers who already have Docker:
+
+```bash
+docker run --name soa-eng-cafe-postgres \
+  -e POSTGRES_PASSWORD=change_me \
+  -e POSTGRES_DB=soa_eng_cafe \
+  -p 55432:5432 \
+  -v soa-eng-cafe-postgres-data:/var/lib/postgresql/data \
+  -d postgres:16-alpine
+```
+
+For that container, use:
+
+```text
+postgresql://postgres:change_me@localhost:55432/soa_eng_cafe
+```
+
+Initialize PostgreSQL. The team data migration runs automatically:
 
 ```bash
 python manage.py migrate
 ```
+
+The Django settings require `DATABASE_URL` and reject SQLite URLs. A missing or SQLite `DATABASE_URL` raises a startup error.
 
 Create an administrator account:
 
@@ -287,7 +324,7 @@ The API client handles collection requests and periodically refreshes published 
 
 The frontend polls the backend periodically, allowing administrators to publish updates through Django Admin without requiring a new frontend deployment. Core Members, Founders, Events, Podcasts, Newsletters, and Spotlights are managed in Django Admin; public pages read them through the corresponding API endpoints.
 
-Admin changes are shared by all users of the same deployed backend. Deployment platforms must persist `backend/db.sqlite3` and `backend/media/` (or configure shared/database and object Media storage) so profile records and uploaded photos survive restarts and are visible to every frontend client. A fork with a fresh database receives migration seed data, but subsequent Admin edits belong to that fork's database and Media storage.
+Admin changes are shared by all users of the same deployed backend. PostgreSQL stores profile records and other application data; media files still require persistent storage or object storage. A fork with a fresh database receives migration seed data, but subsequent Admin edits belong to that fork's database and media storage.
 
 The newsletter API includes a `read_url` field that provides an inline PDF endpoint for the embedded newsletter reader.
 
@@ -385,6 +422,7 @@ Use the provided `backend/.env.example` as the configuration template.
 
 Configure the following in your deployment environment:
 
+- `DATABASE_URL` pointing to PostgreSQL
 - `DJANGO_DEBUG=False`
 - A secure, randomly generated `DJANGO_SECRET_KEY`
 - Appropriate allowed hosts
@@ -452,11 +490,69 @@ Render deployment:
 5. Set SMTP environment variables in Render.
 6. Deploy the Blueprint.
 
-The Blueprint provisions PostgreSQL, a starter web service, a persistent media disk, and a generated Django secret key. The web start command applies migrations before Gunicorn starts.
+The Blueprint provisions PostgreSQL, a starter web service, a persistent media disk, and a generated Django secret key. The web start command applies migrations before Gunicorn starts. `DATABASE_URL` is injected from the PostgreSQL database service.
+
+The exact Vercel origin for this project is:
+
+```text
+https://soa-eng-cafe.vercel.app
+```
+
+If a custom frontend domain is added, add that exact origin to both CORS and trusted CSRF origins.
 
 For a production domain, replace `.onrender.com` in `DJANGO_ALLOWED_HOSTS` with the exact Render/custom domain.
 
 The frontend and backend can be hosted independently.
+
+### Migrating Existing SQLite Data
+
+The repository previously used `backend/db.sqlite3`. Existing records can be exported from SQLite and loaded into PostgreSQL:
+
+Create a temporary `backend/config/settings_sqlite_export.py` file containing:
+
+```python
+from .settings import *
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
+    }
+}
+```
+
+This temporary settings module imports the normal Django settings, then replaces the database connection with the old SQLite file. It requires `DATABASE_URL` to be present because the normal settings module validates it before the SQLite override is applied.
+
+Run the export:
+
+```bash
+cd backend
+DJANGO_SETTINGS_MODULE=config.settings_sqlite_export python manage.py dumpdata \
+  --natural-foreign --natural-primary \
+  --exclude contenttypes --exclude auth.permission > ../sqlite_data.json
+```
+
+Delete the temporary settings module after the export. The normal application configuration remains PostgreSQL-only.
+
+Before loading a fixture into a new PostgreSQL database:
+
+```bash
+python manage.py migrate
+python manage.py flush --no-input
+python manage.py loaddata ../sqlite_data.json
+```
+
+If the fixture contains admin log entries that reference removed models, export `contenttypes` and `auth.permission` support rows first and load them before the application fixture:
+
+```bash
+DJANGO_SETTINGS_MODULE=config.settings_sqlite_export python manage.py dumpdata \
+  contenttypes auth.permission --natural-foreign --natural-primary \
+  > ../sqlite_support.json
+python manage.py loaddata ../sqlite_support.json
+python manage.py loaddata ../sqlite_data.json
+```
+
+The fixture contains database records and password hashes. Do not commit it or upload it to a public location.
 
 ## Troubleshooting
 

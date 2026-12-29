@@ -3,6 +3,7 @@ services:
     name: soa-eng-cafe-api
     runtime: python
     plan: starter
+    region: singapore
     buildCommand: pip install -r backend/requirements.txt && python backend/manage.py collectstatic --noinput
     startCommand: cd backend && python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
     disk:
@@ -44,3 +45,4 @@ services:
 databases:
   - name: soa-eng-cafe-db
     plan: basic-256mb
+    region: singapore

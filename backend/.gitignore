@@ -1,7 +1,17 @@
+# Python
 venv/
 __pycache__/
 *.py[cod]
+
+# Django
 db.sqlite3
 media/
 staticfiles/
+
+# Environment variables
 .env
+
+# Database backups and migration fixtures
+*.sqlite3
+*.dump
+production-fixture.json

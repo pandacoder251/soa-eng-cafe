@@ -13,9 +13,11 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 import dj_database_url
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
@@ -98,9 +100,18 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+database_url = os.environ.get("DATABASE_URL")
+if not database_url or not database_url.startswith(
+    ("postgres://", "postgresql://")
+):
+    raise RuntimeError(
+        "DATABASE_URL is required and must use a postgres:// or "
+        "postgresql:// URL."
+    )
+
 DATABASES = {
     "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        default=database_url,
         conn_max_age=600,
         conn_health_checks=True,
     )
@@ -213,6 +224,8 @@ email_backend = os.environ.get(
 )
 mailer = {"BACKEND": email_backend}
 
+
+"""
 if email_backend == "django.core.mail.backends.smtp.EmailBackend":
     smtp_host = os.environ.get("EMAIL_HOST")
     if not DEBUG and not smtp_host:
@@ -230,6 +243,11 @@ if email_backend == "django.core.mail.backends.smtp.EmailBackend":
     mailer["OPTIONS"] = smtp_options
 
 MAILERS = {"default": mailer}
+"""
+# Email
+# SOA English Café does not currently require email functionality.
+
+EMAIL_BACKEND = "django.core.mail.backends.dummy.EmailBackend"
 
 STORAGES = {
     "default": {
