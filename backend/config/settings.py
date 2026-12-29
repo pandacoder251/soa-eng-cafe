@@ -261,3 +261,38 @@ STORAGES = {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
+###
+
+USE_SUPABASE_STORAGE = (
+    os.environ.get("USE_SUPABASE_STORAGE", "false").lower()
+    in {"1", "true", "yes"}
+)
+
+if USE_SUPABASE_STORAGE:
+    STORAGES = {
+        "default": {
+            "BACKEND": "storages.backends.s3.S3Storage",
+            "OPTIONS": {
+                "access_key": os.environ.get("SUPABASE_S3_ACCESS_KEY"),
+                "secret_key": os.environ.get("SUPABASE_S3_SECRET_KEY"),
+                "bucket_name": "soa-eng-cafe-media",
+                "endpoint_url": "https://qqqlnchuqdiujcoyxljd.storage.supabase.co/storage/v1/s3",
+                "region_name": "eu-west-1",
+                "default_acl": None,
+                "querystring_auth": False,
+                "file_overwrite": False,
+            },
+        },
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+    }
+else:
+    STORAGES = {
+        "default": {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+    }
