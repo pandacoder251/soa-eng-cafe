@@ -4,11 +4,37 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color:#f1ebe5;
   color: #0c0805;
   font-family: "NYT Cheltenham";
   transition: background-color 0.3s, color 0.3s;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+main,
+section,
+article,
+header,
+footer {
+  min-width: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  max-width: 100%;
 }
 
 body[data-theme="light"] {
@@ -18,4 +44,41 @@ body[data-theme="light"] {
 body[data-theme="dark"] {
   background-color: #2b261e;
   color: #ffffff;
+}
+
+.core-page,
+.events-page,
+.founder-page,
+.spotlight-page,
+.newsletter-card-section,
+.substack-section {
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .core-page,
+  .events-page,
+  .founder-page,
+  .spotlight-page,
+  .newsletter-card-section {
+    background-attachment: scroll !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .core-page,
+  .events-page,
+  .founder-page,
+  .spotlight-page,
+  .newsletter-card-section,
+  .substack-section {
+    background-position: center !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
