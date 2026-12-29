@@ -281,9 +281,7 @@ body[data-theme="dark"] {
   outline-offset: 4px;
 }
 
-/* ================================
-   PDF FIRST-PAGE PREVIEW
-================================ */
+/* ================================PDF FIRST-PAGE PREVIEW================================ */
 
 .newsletter-card-preview {
   position: absolute;
@@ -311,9 +309,7 @@ body[data-theme="dark"] {
   filter: none;
 }
 
-/* ================================
-   CARD CONTENT OVERLAY
-================================ */
+/* ================================CARD CONTENT OVERLAY================================ */
 
 .newsletter-card-copy {
   position: absolute;

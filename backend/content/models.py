@@ -7,7 +7,7 @@ class CoreMember(models.Model):
     class Category(models.TextChoices):
         SECRETARIAT = "secretariat", "Secretariat"
         TECH = "tech", "Tech Team"
-        OTHER = "content team", "Content Team"
+        OTHER = "content team", "Core Member"
 
     name = models.CharField(max_length=120)
     role = models.CharField(max_length=120)

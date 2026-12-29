@@ -99,7 +99,7 @@ class TeamView(APIView):
         categories = [
             ("secretariat", "Secretariat", 0),
             ("tech", "Tech Team", 1),
-            ("content team", "Content Team", 2),
+            ("content team", "Core Member", 2),
         ]
         data = []
         for category, label, display_order in categories:

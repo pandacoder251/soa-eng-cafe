@@ -154,6 +154,16 @@ class ContentApiTests(APITestCase):
         self.assertEqual(response.data[0]["session"], "2026-2027")
         self.assertTrue(response.data[0]["photo_url"].endswith(".jpg"))
 
+    def test_team_api_labels_content_team_category_as_core_member(self):
+        response = self.client.get(reverse("team"))
+
+        self.assertEqual(response.status_code, 200)
+        content_team = next(
+            category for category in response.data
+            if category["id"] == "content team"
+        )
+        self.assertEqual(content_team["name"], "Core Member")
+
     def test_site_content_and_seasonal_endpoints(self):
         response = self.client.get(reverse("site-content"))
         seasonal_response = self.client.get(reverse("seasonal"))

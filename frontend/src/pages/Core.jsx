@@ -52,7 +52,7 @@ export default function Core({ theme = "light" }) {
         );
   const visibleMembers = visibleCategories.flatMap((category) => {
     const members = [...category.members];
-    if (category.name === "Content Team") {
+    if (category.name === "Core Member") {
       members.sort((a, b) =>
         a.name.localeCompare(b.name, undefined, { sensitivity: "base" }),
       );
