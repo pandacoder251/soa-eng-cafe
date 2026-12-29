@@ -46,22 +46,11 @@ body[data-theme="dark"] {
   color: #ffffff;
 }
 
-body.protected-content {
-  -webkit-user-select: none;
-  user-select: none;
-}
-
 body.protected-content img,
 body.protected-content video,
 body.protected-content canvas {
   -webkit-user-drag: none;
   user-drag: none;
-  pointer-events: none;
-}
-
-body.protected-content a img,
-body.protected-content button img {
-  pointer-events: none;
 }
 
 .core-page,

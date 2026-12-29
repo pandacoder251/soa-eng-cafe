@@ -32,17 +32,36 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    const preventDownload = (event) => {
-      event.preventDefault();
+    const isProtectedTarget = (target) => {
+      if (!(target instanceof Element)) {
+        return false;
+      }
+
+      if (
+        target.closest("img, video, audio, iframe, object, embed")
+      ) {
+        return true;
+      }
+
+      const anchor = target.closest("a[href]");
+      if (!anchor) {
+        return false;
+      }
+
+      const href = (anchor.getAttribute("href") || "").toLowerCase();
+      return href.includes(".pdf") || href.includes("/media/");
+    };
+    const preventProtectedDownload = (event) => {
+      if (isProtectedTarget(event.target)) {
+        event.preventDefault();
+      }
     };
     const preventShortcut = (event) => {
       const commandKey = event.ctrlKey || event.metaKey;
       const blocked =
         event.key === "F12" ||
         (commandKey &&
-          ["s", "p", "u", "c", "a"].includes(
-            event.key.toLowerCase(),
-          )) ||
+          ["s", "p", "u"].includes(event.key.toLowerCase())) ||
         (commandKey &&
           event.shiftKey &&
           ["i", "j", "c"].includes(event.key.toLowerCase()));
@@ -53,18 +72,20 @@ export default function App() {
     };
 
     document.body.classList.add("protected-content");
-    document.addEventListener("contextmenu", preventDownload);
-    document.addEventListener("dragstart", preventDownload);
-    document.addEventListener("selectstart", preventDownload);
-    document.addEventListener("copy", preventDownload);
+    document.addEventListener("contextmenu", preventProtectedDownload);
+    document.addEventListener("dragstart", preventProtectedDownload);
     document.addEventListener("keydown", preventShortcut);
 
     return () => {
       document.body.classList.remove("protected-content");
-      document.removeEventListener("contextmenu", preventDownload);
-      document.removeEventListener("dragstart", preventDownload);
-      document.removeEventListener("selectstart", preventDownload);
-      document.removeEventListener("copy", preventDownload);
+      document.removeEventListener(
+        "contextmenu",
+        preventProtectedDownload,
+      );
+      document.removeEventListener(
+        "dragstart",
+        preventProtectedDownload,
+      );
       document.removeEventListener("keydown", preventShortcut);
     };
   }, []);
