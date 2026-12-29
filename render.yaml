@@ -8,7 +8,7 @@ services:
 
     buildCommand: pip install -r backend/requirements.txt && python backend/manage.py collectstatic --noinput
 
-    startCommand: cd backend && python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    startCommand: cd backend && python manage.py migrate && python manage.py sync_media && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
 
     disk:
       name: soa-media
@@ -55,7 +55,8 @@ services:
         value: django.core.mail.backends.smtp.EmailBackend
 
       - key: EMAIL_HOST
-        sync: false
+        sync: falsegit diff -- render.yaml
+        
 
       - key: EMAIL_PORT
         value: "587"

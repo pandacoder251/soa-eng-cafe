@@ -1,11 +1,12 @@
 import re
-import shutil
 from pathlib import Path
 
 from django.conf import settings
+from django.core.files import File
+from django.core.files.storage import default_storage
 from django.core.management.base import BaseCommand
 
-from content.models import CoreMember, Newsletter, Spotlight
+from content.models import CoreMember, Founder, Newsletter, Spotlight
 
 
 NEWSLETTER_THUMBNAILS = {
@@ -38,8 +39,8 @@ def match_file(name, files):
 
 class Command(BaseCommand):
     help = (
-        "Copy repository media to the configured media root and synchronize "
-        "profile, spotlight, and newsletter database paths."
+        "Upload repository media to configured storage and synchronize "
+        "founder, profile, spotlight, and newsletter database paths."
     )
 
     def add_arguments(self, parser):
@@ -52,7 +53,6 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         dry_run = options["dry_run"]
         source_root = Path(settings.BASE_DIR) / "media"
-        media_root = Path(settings.MEDIA_ROOT)
         source_files = {
             str(path.relative_to(source_root)).replace("\\", "/")
             for path in source_root.rglob("*")
@@ -62,15 +62,17 @@ class Command(BaseCommand):
         copied = 0
         for relative_path in sorted(source_files):
             source = source_root / relative_path
-            destination = media_root / relative_path
-            if destination.exists():
+            if default_storage.exists(relative_path):
                 continue
             if dry_run:
                 self.stdout.write(f"WOULD COPY {relative_path}")
             else:
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source, destination)
-                self.stdout.write(f"COPIED {relative_path}")
+                with source.open("rb") as source_file:
+                    saved_name = default_storage.save(
+                        relative_path,
+                        File(source_file),
+                    )
+                self.stdout.write(f"COPIED {saved_name}")
             copied += 1
 
         profile_files = {
@@ -103,6 +105,23 @@ class Command(BaseCommand):
                     CoreMember.objects.filter(pk=member.pk).update(photo=target)
                     self.stdout.write(
                         f"UPDATED CoreMember {member.pk} photo -> {target}"
+                    )
+                updated += 1
+
+        for founder in Founder.objects.all():
+            current = founder.photo.name if founder.photo else ""
+            target = current if current in profile_files else match_file(
+                founder.name, profile_files
+            )
+            if target and current != target:
+                if dry_run:
+                    self.stdout.write(
+                        f"WOULD UPDATE Founder {founder.pk} photo -> {target}"
+                    )
+                else:
+                    Founder.objects.filter(pk=founder.pk).update(photo=target)
+                    self.stdout.write(
+                        f"UPDATED Founder {founder.pk} photo -> {target}"
                     )
                 updated += 1
 
