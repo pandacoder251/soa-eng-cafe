@@ -2,11 +2,59 @@ import tempfile
 from datetime import date
 
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import override_settings
+from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
 from rest_framework.test import APITestCase
 
+from .management.commands.sync_media import match_profile_file
 from .models import CoreMember, Event, Founder, Newsletter, Spotlight
+
+
+class ProfileMediaMatchingTests(SimpleTestCase):
+    def test_placeholder_is_replaced_with_unique_member_photo(self):
+        files = {
+            "profiles/blank_profile.png",
+            "profiles/Ansh_Gupta.jpg",
+        }
+
+        self.assertEqual(
+            match_profile_file(
+                "Ansh Gupta",
+                "profiles/blank_profile.png",
+                files,
+            ),
+            "profiles/Ansh_Gupta.jpg",
+        )
+
+    def test_existing_non_placeholder_photo_is_preserved(self):
+        files = {
+            "profiles/blank_profile.png",
+            "profiles/Ansh_Gupta.jpg",
+        }
+
+        self.assertEqual(
+            match_profile_file(
+                "Another Name",
+                "profiles/Ansh_Gupta.jpg",
+                files,
+            ),
+            "profiles/Ansh_Gupta.jpg",
+        )
+
+    def test_ambiguous_or_missing_photo_is_not_guessed(self):
+        files = {
+            "profiles/blank_profile.png",
+            "profiles/Ansh_Gupta.jpg",
+            "profiles/Ansh_Gupta_copy.jpg",
+        }
+
+        self.assertIsNone(
+            match_profile_file(
+                "Ansh Gupta",
+                "profiles/blank_profile.png",
+                files,
+            )
+        )
 
 
 class ContentApiTests(APITestCase):

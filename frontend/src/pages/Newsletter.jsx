@@ -14,9 +14,10 @@ export default function Newsletter({ theme }) {
     loading,
   } = useApiCollection("/newsletters/");
 
-  const [selectedNewsletterId, setSelectedNewsletterId] = useState(() =>
-    Number(new URLSearchParams(window.location.search).get("publication")),
-  );
+  const [selectedNewsletterId, setSelectedNewsletterId] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return Number(params.get("issue") || params.get("publication"));
+  });
 
   const selectedNewsletter = useMemo(() => {
     return (
@@ -101,8 +102,6 @@ export default function Newsletter({ theme }) {
                 key={selectedNewsletter.id}
                 src={getPdfViewerUrl(selectedNewsletter.read_url)}
                 title={`${selectedNewsletter.title} PDF`}
-                loading="lazy"
-                sandbox="allow-scripts allow-same-origin"
               />
             </div>
           </article>
