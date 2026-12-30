@@ -11,11 +11,7 @@ services:
     startCommand: cd backend && python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
 
     envVars:
-      # Runtime
-      - key: PYTHON_VERSION
-        value: 3.12.11
-
-      # Database
+      # Supabase PostgreSQL
       - key: DATABASE_URL
         sync: false
 
@@ -48,6 +44,12 @@ services:
       - key: SUPABASE_S3_SECRET_KEY
         sync: false
 
+      - key: SUPABASE_S3_ENDPOINT
+        sync: false
+
+      - key: SUPABASE_S3_REGION
+        sync: false
+
       # CORS and CSRF
       - key: CORS_ALLOWED_ORIGINS
         sync: false
@@ -61,7 +63,6 @@ services:
 
       - key: EMAIL_HOST
         sync: false
-        
 
       - key: EMAIL_PORT
         value: "587"
