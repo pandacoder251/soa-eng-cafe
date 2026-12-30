@@ -168,10 +168,10 @@ All endpoints are read-only (`GET`) and allow anonymous access subject to DRF th
 
 ### Backend (Render — [`render.yaml`](render.yaml))
 
-- Runtime: Python (`starter` plan, `singapore` region)
+- Runtime: Python `3.12.11` (`free` plan, `singapore` region)
 - Build command: `pip install -r backend/requirements.txt && python backend/manage.py collectstatic --noinput`
-- Start command: `cd backend && python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120`
-- Persistent disk: `soa-media` mounted at `/var/data` (`1 GB`) or Supabase S3 storage (`USE_SUPABASE_STORAGE=true`)
+- Start command: `cd backend && python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`
+- Media storage: Supabase S3 storage (`USE_SUPABASE_STORAGE=true`, configured via `SUPABASE_S3_BUCKET`, `SUPABASE_S3_ENDPOINT`, `SUPABASE_S3_REGION`, `SUPABASE_S3_ACCESS_KEY`, `SUPABASE_S3_SECRET_KEY`)
 
 ---
 

@@ -3,17 +3,12 @@ services:
   - type: web
     name: soa-eng-cafe-api
     runtime: python
-    plan: starter
+    plan: free
     region: singapore
 
     buildCommand: pip install -r backend/requirements.txt && python backend/manage.py collectstatic --noinput
 
-    startCommand: cd backend && python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
-
-    disk:
-      name: soa-media
-      mountPath: /var/data
-      sizeGB: 1
+    startCommand: cd backend && python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
 
     envVars:
       # Runtime
@@ -33,9 +28,6 @@ services:
 
       - key: DJANGO_ALLOWED_HOSTS
         value: ".onrender.com"
-
-      - key: DJANGO_MEDIA_ROOT
-        value: /var/data/media
 
       # Supabase Storage
       - key: USE_SUPABASE_STORAGE
