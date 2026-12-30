@@ -1,0 +1,180 @@
+[
+{
+  "model": "content.founder",
+  "pk": 1,
+  "fields": {
+    "name": "Abhijeet Behura",
+    "photo": "profiles/Abhijeet_Behura.jpg",
+    "order": 1,
+    "is_active": true,
+    "created_at": "2026-12-25T08:23:58.011Z",
+    "updated_at": "2026-12-25T08:23:58.011Z"
+  }
+},
+{
+  "model": "content.founder",
+  "pk": 2,
+  "fields": {
+    "name": "Arpit Mishra",
+    "photo": "profiles/arpit_mishra.jpg",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-25T08:24:22.733Z",
+    "updated_at": "2026-12-25T10:21:55.916Z"
+  }
+},
+{
+  "model": "content.founder",
+  "pk": 3,
+  "fields": {
+    "name": "Ananya Roy Karmakar",
+    "photo": "profiles/Ananya_Roy_K_6gvb6vb.jpg",
+    "order": 2,
+    "is_active": true,
+    "created_at": "2026-12-25T09:05:13.798Z",
+    "updated_at": "2026-12-25T10:21:29.495Z"
+  }
+},
+{
+  "model": "content.founder",
+  "pk": 4,
+  "fields": {
+    "name": "Pousali Dolai",
+    "photo": "profiles/pousali_fJcmG3Q.jpg",
+    "order": 3,
+    "is_active": true,
+    "created_at": "2026-12-25T09:05:34.992Z",
+    "updated_at": "2026-12-25T10:21:46.164Z"
+  }
+},
+{
+  "model": "content.newsletter",
+  "pk": 1,
+  "fields": {
+    "title": "Elevate Bulletins'24",
+    "pdf_file": "newsletters/Elevate_Bulletins24.pdf",
+    "thumbnail": "newsletters/thumbnails/newsletter-1-first-page.png",
+    "issue_date": "2026-12-25",
+    "is_published": true,
+    "created_at": "2026-12-25T06:05:50.859Z",
+    "updated_at": "2026-12-25T06:05:50.859Z"
+  }
+},
+{
+  "model": "content.newsletter",
+  "pk": 2,
+  "fields": {
+    "title": "Youthesta",
+    "pdf_file": "newsletters/Youthesta_.pdf",
+    "thumbnail": "newsletters/thumbnails/newsletter-2-first-page.png",
+    "issue_date": "2026-12-25",
+    "is_published": true,
+    "created_at": "2026-12-25T06:06:56.882Z",
+    "updated_at": "2026-12-25T06:06:56.882Z"
+  }
+},
+{
+  "model": "content.newsletter",
+  "pk": 3,
+  "fields": {
+    "title": "NssVietnam",
+    "pdf_file": "newsletters/NssVietnam.pdf",
+    "thumbnail": "newsletters/thumbnails/newsletter-3-first-page.png",
+    "issue_date": "2026-12-25",
+    "is_published": true,
+    "created_at": "2026-12-25T06:07:29.950Z",
+    "updated_at": "2026-12-25T06:07:29.950Z"
+  }
+},
+{
+  "model": "content.newsletter",
+  "pk": 4,
+  "fields": {
+    "title": "PROXIMA BULLETINS 24-",
+    "pdf_file": "newsletters/PROXIMA_BULLETINS_24-.pdf",
+    "thumbnail": "newsletters/thumbnails/newsletter-4-first-page.png",
+    "issue_date": "2026-12-25",
+    "is_published": true,
+    "created_at": "2026-12-25T06:09:31.333Z",
+    "updated_at": "2026-12-25T06:09:31.333Z"
+  }
+},
+{
+  "model": "content.newsletter",
+  "pk": 5,
+  "fields": {
+    "title": "TSK YearBook",
+    "pdf_file": "newsletters/TSK_YearBook.pdf",
+    "thumbnail": "newsletters/thumbnails/newsletter-5-first-page.png",
+    "issue_date": "2026-12-25",
+    "is_published": true,
+    "created_at": "2026-12-25T06:11:00.659Z",
+    "updated_at": "2026-12-25T06:11:00.659Z"
+  }
+},
+{
+  "model": "content.newsletter",
+  "pk": 6,
+  "fields": {
+    "title": "ITERMUN Newsletter 2025",
+    "pdf_file": "newsletters/ITERMUN_Newsletter_2025.pdf",
+    "thumbnail": "newsletters/thumbnails/newsletter-6-first-page.png",
+    "issue_date": "2026-12-25",
+    "is_published": true,
+    "created_at": "2026-12-25T06:11:29.891Z",
+    "updated_at": "2026-12-25T06:11:29.892Z"
+  }
+},
+{
+  "model": "content.newsletter",
+  "pk": 8,
+  "fields": {
+    "title": "NewsLetter JAAGO",
+    "pdf_file": "newsletters/NewsLetter_JAAGO.pdf",
+    "thumbnail": "newsletters/thumbnails/newsletter-8-first-page.png",
+    "issue_date": "2026-12-25",
+    "is_published": true,
+    "created_at": "2026-12-25T06:12:37.222Z",
+    "updated_at": "2026-12-25T06:12:37.222Z"
+  }
+},
+{
+  "model": "content.newsletter",
+  "pk": 11,
+  "fields": {
+    "title": "Youthesta",
+    "pdf_file": "newsletters/Youthesta__bfNrV0b.pdf",
+    "thumbnail": "newsletters/thumbnails/newsletter-11-first-page.png",
+    "issue_date": "2026-12-25",
+    "is_published": true,
+    "created_at": "2026-12-25T06:14:16.158Z",
+    "updated_at": "2026-12-25T06:14:16.158Z"
+  }
+},
+{
+  "model": "content.newsletter",
+  "pk": 12,
+  "fields": {
+    "title": "SUSTAINHEALTH 2k26 Newsletter",
+    "pdf_file": "newsletters/SUSTAINHEALTH_2k26_Newsletter_2MwJsIL.pdf",
+    "thumbnail": "newsletters/thumbnails/newsletter-12-first-page.png",
+    "issue_date": "2026-12-25",
+    "is_published": true,
+    "created_at": "2026-12-25T06:15:53.035Z",
+    "updated_at": "2026-12-25T06:15:53.035Z"
+  }
+},
+{
+  "model": "content.newsletter",
+  "pk": 13,
+  "fields": {
+    "title": "Proxima Insights 2025",
+    "pdf_file": "newsletters/Proxima_Insights_2025.pdf",
+    "thumbnail": "newsletters/thumbnails/newsletter-13-first-page.png",
+    "issue_date": "2026-12-25",
+    "is_published": true,
+    "created_at": "2026-12-25T06:16:08.879Z",
+    "updated_at": "2026-12-25T06:16:08.879Z"
+  }
+}
+]

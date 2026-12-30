@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
@@ -15,6 +16,7 @@ export default function App() {
   const [theme, setTheme] = useState(
     () => localStorage.getItem("soa-theme") || "light",
   );
+
   const isNewsletterPage =
     window.location.pathname.replace(/\/+$/, "") === "/newsletter";
   const isEventsPage =
@@ -53,47 +55,16 @@ export default function App() {
       const href = (anchor.getAttribute("href") || "").toLowerCase();
       return href.includes(".pdf") || href.includes("/media/");
     };
+
     const preventProtectedDownload = (event) => {
       if (isProtectedTarget(event.target)) {
         event.preventDefault();
       }
     };
-    const selectionContainsMedia = () => {
-      const selection = window.getSelection();
-      if (!selection || selection.rangeCount === 0) {
-        return false;
-      }
 
-      const media = document.querySelectorAll(
-        "img, video, audio, iframe, object, embed, canvas, svg",
-      );
-      for (let index = 0; index < selection.rangeCount; index += 1) {
-        const range = selection.getRangeAt(index);
-        for (const element of media) {
-          if (range.intersectsNode(element)) {
-            return true;
-          }
-        }
-      }
-      return false;
-    };
-    const preventProtectedCopy = (event) => {
-      const activeElement = document.activeElement;
-      const selection = window.getSelection();
-      const hasSelection =
-        selection && !selection.isCollapsed && selection.rangeCount > 0;
-      const activeMedia =
-        activeElement instanceof Element &&
-        activeElement.closest(
-          "img, video, audio, iframe, object, embed, canvas, svg",
-        );
-
-      if ((activeMedia && !hasSelection) || selectionContainsMedia()) {
-        event.preventDefault();
-      }
-    };
     const preventShortcut = (event) => {
       const commandKey = event.ctrlKey || event.metaKey;
+
       const blocked =
         event.key === "F12" ||
         (commandKey &&
@@ -108,13 +79,14 @@ export default function App() {
     };
 
     document.body.classList.add("protected-content");
+
     document.addEventListener("contextmenu", preventProtectedDownload);
     document.addEventListener("dragstart", preventProtectedDownload);
-    document.addEventListener("copy", preventProtectedCopy);
     document.addEventListener("keydown", preventShortcut);
 
     return () => {
       document.body.classList.remove("protected-content");
+
       document.removeEventListener(
         "contextmenu",
         preventProtectedDownload,
@@ -123,7 +95,6 @@ export default function App() {
         "dragstart",
         preventProtectedDownload,
       );
-      document.removeEventListener("copy", preventProtectedCopy);
       document.removeEventListener("keydown", preventShortcut);
     };
   }, []);

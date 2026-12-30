@@ -1,0 +1,1243 @@
+[
+{
+  "model": "content.coremember",
+  "pk": 1,
+  "fields": {
+    "name": "Ansh Gupta",
+    "role": "Coordinator",
+    "category": "secretariat",
+    "quote": "Would I rather be feared or loved? Easy — both. I want people to be afraid of how much they love me.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:37.429Z",
+    "updated_at": "2026-12-29T21:49:37.429Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 2,
+  "fields": {
+    "name": "Omshree Dash",
+    "role": "Coordinator",
+    "category": "secretariat",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 1,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:37.533Z",
+    "updated_at": "2026-12-29T21:49:37.533Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 3,
+  "fields": {
+    "name": "Ananya Roy Karmakar",
+    "role": "Tech Lead",
+    "category": "secretariat",
+    "quote": "Whatever you do, at the crossroads, keep going forward.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 2,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:37.636Z",
+    "updated_at": "2026-12-29T21:49:37.636Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 4,
+  "fields": {
+    "name": "Abhijeet Dash",
+    "role": "Public Relations Executive",
+    "category": "secretariat",
+    "quote": "Live on your own terms 🌸",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 3,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:37.739Z",
+    "updated_at": "2026-12-29T21:49:37.739Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 5,
+  "fields": {
+    "name": "Akankshya Jena",
+    "role": "Content Executive",
+    "category": "secretariat",
+    "quote": "Whatever happens, let it go, bro. We rock and roll 🤘 Viva la Vida 🍉✨️",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 4,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:37.841Z",
+    "updated_at": "2026-12-29T21:49:37.841Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 6,
+  "fields": {
+    "name": "Samikshya Jena",
+    "role": "Public Relations Executive",
+    "category": "secretariat",
+    "quote": "If your goals don't disrupt your current life cycle, they are too small.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 5,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:37.944Z",
+    "updated_at": "2026-12-29T21:49:37.944Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 7,
+  "fields": {
+    "name": "Pousali Dolai",
+    "role": "Creative Associate • Tech Team (Frontend)",
+    "category": "secretariat",
+    "quote": "The world won't be kinder until you are towards yourself.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 6,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:38.047Z",
+    "updated_at": "2026-12-29T21:49:38.047Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 8,
+  "fields": {
+    "name": "Tanisha Chatterjee",
+    "role": "Content Lead (Graphic Designing)",
+    "category": "secretariat",
+    "quote": "Before I learned to design with colors, my mother designed my world with love.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 7,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:38.150Z",
+    "updated_at": "2026-12-29T21:49:38.150Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 9,
+  "fields": {
+    "name": "Shobhini Upadhyay",
+    "role": "Public Relations Lead",
+    "category": "secretariat",
+    "quote": "I once heard: you is kind, you is smart, you is important. And it's never the destination, it's just the journey and the people that matter. If you think you reached your destination — nope, the final destination is death. So never stop. And I love you all.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 8,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:38.258Z",
+    "updated_at": "2026-12-29T21:49:38.258Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 10,
+  "fields": {
+    "name": "Prapti Prayashi Sahoo",
+    "role": "Public Relations Lead",
+    "category": "secretariat",
+    "quote": "Some silences are not empty; they are replete with thoughts that language cannot adequately articulate.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 9,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:38.361Z",
+    "updated_at": "2026-12-29T21:49:38.361Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 11,
+  "fields": {
+    "name": "Pranjal Choudhury",
+    "role": "Frontend Developer",
+    "category": "tech",
+    "quote": "As you sow, so shall you reap.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:38.464Z",
+    "updated_at": "2026-12-29T21:49:38.464Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 12,
+  "fields": {
+    "name": "Shubham Kumar",
+    "role": "Frontend Developer",
+    "category": "tech",
+    "quote": "The things we do, do things to us.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 1,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:38.566Z",
+    "updated_at": "2026-12-29T21:49:38.566Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 13,
+  "fields": {
+    "name": "Ayush Sharma",
+    "role": "Ex-Contributor",
+    "category": "tech",
+    "quote": "Special thanks from the SEC Tech Team to our former member.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 2,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:38.669Z",
+    "updated_at": "2026-12-29T21:49:38.669Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 14,
+  "fields": {
+    "name": "Sriya Sahoo",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "Remember, you're the one who can fill the world with sunshine.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:38.772Z",
+    "updated_at": "2026-12-29T21:49:38.772Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 15,
+  "fields": {
+    "name": "Aishee Mukhopadhyay",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "Look like an innocent flower, but be the serpent under it.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 1,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:38.875Z",
+    "updated_at": "2026-12-29T21:49:38.875Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 16,
+  "fields": {
+    "name": "Aratrika Chaudhury",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "Stars shine the brightest on the darkest nights.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 2,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:38.977Z",
+    "updated_at": "2026-12-29T21:49:38.978Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 17,
+  "fields": {
+    "name": "Ayush Anshuman",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "We were born to inherit the stars.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 3,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:39.082Z",
+    "updated_at": "2026-12-29T21:49:39.082Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 18,
+  "fields": {
+    "name": "Gracy Singh",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "Every sunrise is life's gentle reminder that no setback is final, and every day offers another chance to become better than yesterday.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 4,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:39.185Z",
+    "updated_at": "2026-12-29T21:49:39.185Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 19,
+  "fields": {
+    "name": "Ishika Bhowmik",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "You are what you love.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 5,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:39.287Z",
+    "updated_at": "2026-12-29T21:49:39.287Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 20,
+  "fields": {
+    "name": "Navneet Sahu",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "यत् भावो – तत् भवति।",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 6,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:39.390Z",
+    "updated_at": "2026-12-29T21:49:39.390Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 21,
+  "fields": {
+    "name": "P. Sai Laxmi",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "Be yourself, everyone else is already taken.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 7,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:39.492Z",
+    "updated_at": "2026-12-29T21:49:39.492Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 22,
+  "fields": {
+    "name": "Puspanjali Nayak",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "If there is a will, there is a way.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 8,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:39.595Z",
+    "updated_at": "2026-12-29T21:49:39.595Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 23,
+  "fields": {
+    "name": "Reet Fogla",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "Stay humble enough to learn, patient enough to grow, and determined enough to succeed. Either it's now or never.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 9,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:39.700Z",
+    "updated_at": "2026-12-29T21:49:39.700Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 24,
+  "fields": {
+    "name": "Sovam Das Mohapatra",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "If you're not at the table, you're on the menu.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 10,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:39.803Z",
+    "updated_at": "2026-12-29T21:49:39.803Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 25,
+  "fields": {
+    "name": "Sunil Kumar Pradhan",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "If you see something is wrong and you choose to keep quiet, you are a criminal.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 11,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:39.906Z",
+    "updated_at": "2026-12-29T21:49:39.906Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 26,
+  "fields": {
+    "name": "tanzeela",
+    "role": "Video Editor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 12,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:40.009Z",
+    "updated_at": "2026-12-29T21:49:40.009Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 27,
+  "fields": {
+    "name": "Roshni",
+    "role": "Content Team Member",
+    "category": "content team",
+    "quote": "Consistency is the key!!",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 13,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:40.113Z",
+    "updated_at": "2026-12-29T21:49:40.113Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 28,
+  "fields": {
+    "name": "Arnnab Pattnaik",
+    "role": "Anchor • Graphic Designer",
+    "category": "content team",
+    "quote": "You are not what you think you are. You are not what others think you are. You are what you think others think you are.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 14,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:40.216Z",
+    "updated_at": "2026-12-29T21:49:40.216Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 29,
+  "fields": {
+    "name": "Onxy",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "You’re as rare as it comes, a beautiful soul with a heart as precious as gold.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 15,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:40.319Z",
+    "updated_at": "2026-12-29T21:49:40.319Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 30,
+  "fields": {
+    "name": "Amogh Anand",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "Wherever you go, no matter what the weather, always bring your own sunshine.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 16,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:40.423Z",
+    "updated_at": "2026-12-29T21:49:40.423Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 31,
+  "fields": {
+    "name": "Harshit Gupta",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "The greatest thing in the world is to know how to belong to oneself.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 17,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:40.526Z",
+    "updated_at": "2026-12-29T21:49:40.526Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 32,
+  "fields": {
+    "name": "Owais Ahmed",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "Fall in love with life, and every evening will feel special.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 18,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:40.629Z",
+    "updated_at": "2026-12-29T21:49:40.629Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 33,
+  "fields": {
+    "name": "Arani Roy",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "I'm not a humanitarian, I'm a hell-raiser.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 19,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:40.732Z",
+    "updated_at": "2026-12-29T21:49:40.732Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 34,
+  "fields": {
+    "name": "Siddhita Maji",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "Be soft like the sea, wild like the volcano and powerful like nature itself.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 20,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:40.836Z",
+    "updated_at": "2026-12-29T21:49:40.836Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 35,
+  "fields": {
+    "name": "Adyasha Bhatta",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "Excellence at soul.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 21,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:40.939Z",
+    "updated_at": "2026-12-29T21:49:40.939Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 36,
+  "fields": {
+    "name": "Manaswi",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "We've got both light and darkness within us; what matters is the part we choose to act on. That's who we really are.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 22,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:41.044Z",
+    "updated_at": "2026-12-29T21:49:41.044Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 37,
+  "fields": {
+    "name": "Pranjal Verma",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "How can I accept a limited definable self, when I feel, in me, all possibilities?",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 23,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:41.147Z",
+    "updated_at": "2026-12-29T21:49:41.147Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 38,
+  "fields": {
+    "name": "Tamanna Patra",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "The problem of pain is that I cannot feel my father’s, and he cannot feel mine. This, I suppose, is also the essential mercy of pain.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 24,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:41.250Z",
+    "updated_at": "2026-12-29T21:49:41.250Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 39,
+  "fields": {
+    "name": "Niyati Choubey",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "Carpe diem.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 25,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:41.353Z",
+    "updated_at": "2026-12-29T21:49:41.353Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 40,
+  "fields": {
+    "name": "Harshita Jyoti Deshmukh",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "Seek the light ere thou cast a shadow; weigh truth above the sudden whim.",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 26,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:41.456Z",
+    "updated_at": "2026-12-29T21:49:41.456Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 41,
+  "fields": {
+    "name": "Rudra Rout",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:45.813Z",
+    "updated_at": "2026-12-29T21:49:45.813Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 42,
+  "fields": {
+    "name": "Priyadarshini Nayak",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:46.331Z",
+    "updated_at": "2026-12-29T21:49:46.331Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 43,
+  "fields": {
+    "name": "Ananya Jaiswal",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:46.486Z",
+    "updated_at": "2026-12-29T21:49:46.486Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 44,
+  "fields": {
+    "name": "Ananya Sahoo",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:46.641Z",
+    "updated_at": "2026-12-29T21:49:46.641Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 45,
+  "fields": {
+    "name": "Akankshya Samanta",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:46.900Z",
+    "updated_at": "2026-12-29T21:49:46.900Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 46,
+  "fields": {
+    "name": "Subhashish Padhy",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:47.055Z",
+    "updated_at": "2026-12-29T21:49:47.055Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 47,
+  "fields": {
+    "name": "Malwika Singh",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:47.210Z",
+    "updated_at": "2026-12-29T21:49:47.210Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 48,
+  "fields": {
+    "name": "Kumar Shourya Raj",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:47.365Z",
+    "updated_at": "2026-12-29T21:49:47.365Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 49,
+  "fields": {
+    "name": "Anubhav Sarkar",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:47.624Z",
+    "updated_at": "2026-12-29T21:49:47.624Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 50,
+  "fields": {
+    "name": "Mrunmayee",
+    "role": "Anchor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:47.779Z",
+    "updated_at": "2026-12-29T21:49:47.779Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 51,
+  "fields": {
+    "name": "A Anjali",
+    "role": "Graphic Designer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:48.089Z",
+    "updated_at": "2026-12-29T21:49:48.089Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 52,
+  "fields": {
+    "name": "Subhi",
+    "role": "Graphic Designer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:48.244Z",
+    "updated_at": "2026-12-29T21:49:48.244Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 53,
+  "fields": {
+    "name": "Adyasha Pathi",
+    "role": "Graphic Designer • Video Editor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:48.399Z",
+    "updated_at": "2026-12-29T21:49:48.399Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 54,
+  "fields": {
+    "name": "Susobhana Mohanty",
+    "role": "Graphic Designer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:48.554Z",
+    "updated_at": "2026-12-29T21:49:48.554Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 55,
+  "fields": {
+    "name": "Prateek Ranjan Sahoo",
+    "role": "Content Writer • Video Editor",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:49.226Z",
+    "updated_at": "2026-12-29T21:49:49.226Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 56,
+  "fields": {
+    "name": "Akriti Mishra",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:49.381Z",
+    "updated_at": "2026-12-29T21:49:49.381Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 57,
+  "fields": {
+    "name": "Mohita",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:49.536Z",
+    "updated_at": "2026-12-29T21:49:49.536Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 58,
+  "fields": {
+    "name": "Tanisha Panda",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:49.691Z",
+    "updated_at": "2026-12-29T21:49:49.691Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 59,
+  "fields": {
+    "name": "Vanisha Charan Pahadi",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:49.955Z",
+    "updated_at": "2026-12-29T21:49:49.955Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 60,
+  "fields": {
+    "name": "Devika Rajan",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:50.110Z",
+    "updated_at": "2026-12-29T21:49:50.110Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 61,
+  "fields": {
+    "name": "Unnati Gupta",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:50.265Z",
+    "updated_at": "2026-12-29T21:49:50.265Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 62,
+  "fields": {
+    "name": "Sushree Sangeeta Mohanty",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:50.421Z",
+    "updated_at": "2026-12-29T21:49:50.421Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 63,
+  "fields": {
+    "name": "Nikhil Mishra",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:50.680Z",
+    "updated_at": "2026-12-29T21:49:50.680Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 64,
+  "fields": {
+    "name": "Gargi Das",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:50.835Z",
+    "updated_at": "2026-12-29T21:49:50.835Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 65,
+  "fields": {
+    "name": "Canny Queen",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:50.990Z",
+    "updated_at": "2026-12-29T21:49:50.990Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 66,
+  "fields": {
+    "name": "Sonia Das",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:51.146Z",
+    "updated_at": "2026-12-29T21:49:51.146Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 67,
+  "fields": {
+    "name": "Anannya Mohanty",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:51.302Z",
+    "updated_at": "2026-12-29T21:49:51.302Z"
+  }
+},
+{
+  "model": "content.coremember",
+  "pk": 68,
+  "fields": {
+    "name": "Monali Ray",
+    "role": "Content Writer",
+    "category": "content team",
+    "quote": "",
+    "photo": "profiles/blank_profile.png",
+    "session": "2026-2027",
+    "order": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T21:49:51.457Z",
+    "updated_at": "2026-12-29T21:49:51.457Z"
+  }
+},
+{
+  "model": "content.event",
+  "pk": 1,
+  "fields": {
+    "title": "Urgent Call | Episode 04: We Worship What We Destroy",
+    "description": "",
+    "photo": "",
+    "category": "internals",
+    "status": "recent",
+    "start_date": null,
+    "location": "SOA English Café",
+    "is_published": true,
+    "order": 0,
+    "created_at": "2026-12-29T21:49:43.600Z",
+    "updated_at": "2026-12-29T21:49:43.600Z"
+  }
+},
+{
+  "model": "content.event",
+  "pk": 2,
+  "fields": {
+    "title": "Censored: The People Parliament",
+    "description": "",
+    "photo": "",
+    "category": "special",
+    "status": "recent",
+    "start_date": null,
+    "location": "SOA English Café",
+    "is_published": true,
+    "order": 1,
+    "created_at": "2026-12-29T21:49:43.806Z",
+    "updated_at": "2026-12-29T21:49:43.806Z"
+  }
+},
+{
+  "model": "content.event",
+  "pk": 3,
+  "fields": {
+    "title": "Soft Skills Program 2026",
+    "description": "",
+    "photo": "",
+    "category": "special",
+    "status": "recent",
+    "start_date": null,
+    "location": "SOA English Café",
+    "is_published": true,
+    "order": 2,
+    "created_at": "2026-12-29T21:49:44.010Z",
+    "updated_at": "2026-12-29T21:49:44.010Z"
+  }
+},
+{
+  "model": "content.event",
+  "pk": 4,
+  "fields": {
+    "title": "The Urgent Call – Affrontation: The Lost Art of Mockery (03)",
+    "description": "",
+    "photo": "",
+    "category": "internals",
+    "status": "recent",
+    "start_date": null,
+    "location": "SOA English Café",
+    "is_published": true,
+    "order": 3,
+    "created_at": "2026-12-29T21:49:44.216Z",
+    "updated_at": "2026-12-29T21:49:44.216Z"
+  }
+},
+{
+  "model": "content.event",
+  "pk": 5,
+  "fields": {
+    "title": "The Urgent Call – Breaking Beauty Stereotypes (02)",
+    "description": "",
+    "photo": "",
+    "category": "internals",
+    "status": "recent",
+    "start_date": null,
+    "location": "SOA English Café",
+    "is_published": true,
+    "order": 4,
+    "created_at": "2026-12-29T21:49:44.420Z",
+    "updated_at": "2026-12-29T21:49:44.420Z"
+  }
+},
+{
+  "model": "content.event",
+  "pk": 6,
+  "fields": {
+    "title": "The Urgent Call: Men's Mental Health (01)",
+    "description": "",
+    "photo": "",
+    "category": "internals",
+    "status": "recent",
+    "start_date": null,
+    "location": "SOA English Café",
+    "is_published": true,
+    "order": 5,
+    "created_at": "2026-12-29T21:49:44.624Z",
+    "updated_at": "2026-12-29T21:49:44.624Z"
+  }
+},
+{
+  "model": "content.event",
+  "pk": 7,
+  "fields": {
+    "title": "Beyond The Degree – Preeti Kumari",
+    "description": "",
+    "photo": "",
+    "category": "flagged",
+    "status": "recent",
+    "start_date": null,
+    "location": "SOA English Café",
+    "is_published": true,
+    "order": 6,
+    "created_at": "2026-12-29T21:49:44.829Z",
+    "updated_at": "2026-12-29T21:49:44.829Z"
+  }
+},
+{
+  "model": "content.event",
+  "pk": 8,
+  "fields": {
+    "title": "Beyond The Degree – Sachin Pandey",
+    "description": "",
+    "photo": "",
+    "category": "flagged",
+    "status": "recent",
+    "start_date": null,
+    "location": "SOA English Café",
+    "is_published": true,
+    "order": 7,
+    "created_at": "2026-12-29T21:49:45.033Z",
+    "updated_at": "2026-12-29T21:49:45.033Z"
+  }
+},
+{
+  "model": "content.event",
+  "pk": 9,
+  "fields": {
+    "title": "Beyond The Degree – Sinky Priya",
+    "description": "",
+    "photo": "",
+    "category": "flagged",
+    "status": "recent",
+    "start_date": null,
+    "location": "SOA English Café",
+    "is_published": true,
+    "order": 8,
+    "created_at": "2026-12-29T21:49:45.237Z",
+    "updated_at": "2026-12-29T21:49:45.237Z"
+  }
+}
+]
