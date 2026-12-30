@@ -1,16 +1,8 @@
 import { useEffect, useState } from "react";
 
-const isVercelProduction =
-    typeof window !== "undefined" &&
-    window.location.hostname === "soa-eng-cafe.vercel.app";
-const configuredApiUrl = import.meta.env.VITE_API_URL?.replace(
-    /https?:\/\/soa-eng-cafe\.onrender\.com(?=\/|$)/i,
-    "https://soa-eng-cafe-api.onrender.com",
-);
 const API_BASE_URL = (
-    isVercelProduction
-        ? "/api"
-        : configuredApiUrl || "http://localhost:8000/api"
+    import.meta.env.VITE_API_URL ||
+    "https://soa-eng-cafe-api.onrender.com/api"
 ).replace(/\/+$/, "");
 
 export function getApiUrl(path) {
