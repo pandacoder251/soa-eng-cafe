@@ -280,9 +280,15 @@ if USE_SUPABASE_STORAGE:
         "OPTIONS": {
             "access_key": os.environ.get("SUPABASE_S3_ACCESS_KEY"),
             "secret_key": os.environ.get("SUPABASE_S3_SECRET_KEY"),
-            "bucket_name": "media",
-            "endpoint_url": "https://uzqkxgblnuexgocrwvbo.storage.supabase.co/storage/v1/s3",
-            "region_name": "ap-southeast-1",
+            "bucket_name": os.environ.get("SUPABASE_S3_BUCKET", "media"),
+            "endpoint_url": os.environ.get(
+                "SUPABASE_S3_ENDPOINT",
+                "https://uzqkxgblnuexgocrwvbo.storage.supabase.co/storage/v1/s3",
+            ),
+            "region_name": os.environ.get(
+                "SUPABASE_S3_REGION",
+                "ap-southeast-1",
+            ),
             "addressing_style": "path",
             "signature_version": "s3v4",
             "default_acl": None,
