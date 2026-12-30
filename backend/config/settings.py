@@ -172,23 +172,23 @@ MEDIA_ROOT = Path(
 )
 
 CORS_ALLOWED_ORIGINS = [
-    origin.strip()
+    origin.strip().rstrip("/")
     for origin in os.environ.get(
         "CORS_ALLOWED_ORIGINS",
         "http://localhost:5173,http://127.0.0.1:5173",
     ).split(",")
-    if origin.strip()
+    if origin.strip().rstrip("/")
 ]
 
 CORS_ALLOW_CREDENTIALS = False
 
 CSRF_TRUSTED_ORIGINS = [
-    origin.strip()
+    origin.strip().rstrip("/")
     for origin in os.environ.get(
         "CSRF_TRUSTED_ORIGINS",
         "http://localhost:5173,http://127.0.0.1:5173",
     ).split(",")
-    if origin.strip()
+    if origin.strip().rstrip("/")
 ]
 
 REST_FRAMEWORK = {
