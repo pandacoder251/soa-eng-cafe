@@ -37,6 +37,15 @@ def match_file(name, files):
     return candidates[0] if len(candidates) == 1 else None
 
 
+def match_profile_file(name, current, files):
+    if (
+        current in files
+        and not Path(current).stem.lower().startswith("blank_profile")
+    ):
+        return current
+    return match_file(name, files)
+
+
 class Command(BaseCommand):
     help = (
         "Upload repository media to configured storage and synchronize "
@@ -93,8 +102,8 @@ class Command(BaseCommand):
         updated = 0
         for member in CoreMember.objects.all():
             current = member.photo.name if member.photo else ""
-            target = current if current in profile_files else match_file(
-                member.name, profile_files
+            target = match_profile_file(
+                member.name, current, profile_files
             )
             if target and current != target:
                 if dry_run:
@@ -110,8 +119,8 @@ class Command(BaseCommand):
 
         for founder in Founder.objects.all():
             current = founder.photo.name if founder.photo else ""
-            target = current if current in profile_files else match_file(
-                founder.name, profile_files
+            target = match_profile_file(
+                founder.name, current, profile_files
             )
             if target and current != target:
                 if dry_run:
