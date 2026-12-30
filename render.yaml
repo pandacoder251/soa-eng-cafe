@@ -16,7 +16,7 @@ services:
       sizeGB: 1
 
     envVars:
-      # Database
+      # Supabase PostgreSQL
       - key: DATABASE_URL
         sync: false
 
@@ -43,6 +43,12 @@ services:
       - key: SUPABASE_S3_SECRET_KEY
         sync: false
 
+      - key: SUPABASE_S3_ENDPOINT
+        sync: false
+
+      - key: SUPABASE_S3_REGION
+        sync: false
+
       # CORS and CSRF
       - key: CORS_ALLOWED_ORIGINS
         sync: false
@@ -55,8 +61,7 @@ services:
         value: django.core.mail.backends.smtp.EmailBackend
 
       - key: EMAIL_HOST
-        sync: falsegit diff -- render.yaml
-        
+        sync: false
 
       - key: EMAIL_PORT
         value: "587"
