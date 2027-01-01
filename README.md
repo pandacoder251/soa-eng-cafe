@@ -206,7 +206,8 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-PostgreSQL is required. SQLite is no longer supported by the Django settings.
+Local development uses the existing `backend/db.sqlite3` database by default.
+Set `USE_POSTGRES=true` to use PostgreSQL instead.
 
 For a local PostgreSQL installation:
 
@@ -246,7 +247,8 @@ Initialize PostgreSQL. The team data migration runs automatically:
 python manage.py migrate
 ```
 
-The Django settings require `DATABASE_URL` and reject SQLite URLs. A missing or SQLite `DATABASE_URL` raises a startup error.
+When `USE_POSTGRES=true`, the Django settings require a valid PostgreSQL
+`DATABASE_URL`. Without that setting, local development uses SQLite.
 
 Create an administrator account:
 

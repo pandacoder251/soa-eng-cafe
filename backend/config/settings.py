@@ -110,23 +110,34 @@ database_url = (
     or os.environ.get("POSTGRES_PRISMA_URL")
     or ""
 )
-use_postgres = (
-    os.environ.get("USE_POSTGRES", "").lower()
-    in {"1", "true", "yes"}
-)
-
-if not database_url.startswith(("postgres://", "postgresql://")):
-    raise RuntimeError(
-        "A valid PostgreSQL DATABASE_URL is required."
+use_postgres_setting = os.environ.get("USE_POSTGRES")
+if use_postgres_setting is None:
+    use_postgres = not DEBUG and database_url.startswith(
+        ("postgres://", "postgresql://")
     )
+else:
+    use_postgres = use_postgres_setting.lower() in {"1", "true", "yes"}
 
-DATABASES = {
-    "default": dj_database_url.config(
-        default=database_url,
-        conn_max_age=0 if os.environ.get("VERCEL") else 600,
-        conn_health_checks=True,
-    )
-}
+if use_postgres:
+    if not database_url.startswith(("postgres://", "postgresql://")):
+        raise RuntimeError(
+            "A valid PostgreSQL DATABASE_URL is required when "
+            "USE_POSTGRES is enabled."
+        )
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=database_url,
+            conn_max_age=0 if os.environ.get("VERCEL") else 600,
+            conn_health_checks=True,
+        )
+    }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # Password validation
