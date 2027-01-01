@@ -138,7 +138,7 @@ All endpoints are read-only (`GET`) and allow anonymous access subject to DRF th
 
 | Variable       | Required    | Default / Example                                                                                                                                |
 | -------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `VITE_API_URL` | Recommended | Defaults in `frontend/src/utils/api.js` to `https://soa-eng-cafe-api.onrender.com/api`; set to `http://localhost:8000/api` for local development |
+| `VITE_API_URL` | Recommended | Defaults in `frontend/src/utils/api.js` to `https://soa-eng-cafe.onrender.com/api`; set to `http://localhost:8000/api` for local development |
 
 ### Backend (`backend/.env` or Render env vars)
 

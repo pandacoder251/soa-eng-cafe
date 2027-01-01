@@ -119,7 +119,7 @@ jobs:
           esac
       - name: Wait for backend health and frontend CORS
         env:
-          API_BASE_URL: https://soa-eng-cafe-api-vmfh.onrender.com
+          API_BASE_URL: https://soa-eng-cafe.onrender.com
           FRONTEND_URL: https://soa-eng-cafe-one.vercel.app
         run: |
           for attempt in $(seq 1 60); do

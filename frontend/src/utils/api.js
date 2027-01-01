@@ -4,7 +4,7 @@ const API_BASE_URL = (
     import.meta.env.VITE_API_URL ||
     (import.meta.env.DEV
         ? "/api"
-        : "https://soa-eng-cafe-api-vmfh.onrender.com/api")
+        : "https://soa-eng-cafe.onrender.com/api")
 ).replace(/\/+$/, "");
 
 export function getApiUrl(path) {

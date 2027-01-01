@@ -6,7 +6,7 @@ This guide covers the existing React/Vite frontend, Django API, Supabase Postgre
 
 The source defines a DRF `DefaultRouter`, so `/api/` is a valid API index on a running backend. The actual content routes include `/api/team/`, `/api/newsletters/`, `/api/founders/`, `/api/events/`, and `/api/spotlights/`.
 
-The audited public frontend calls `https://soa-eng-cafe-api-vmfh.onrender.com/api/`. That service responds to API requests, but its response did not allow the production Vercel origin `https://soa-eng-cafe-one.vercel.app`. The requested `https://soa-eng-cafe-api.onrender.com/` hostname returned Render 404 responses during the audit, indicating that hostname is not currently assigned to the working service. Keep the currently working hostname until a replacement is verified.
+The public frontend was calling `https://soa-eng-cafe-api-vmfh.onrender.com/api/`, which responds to API requests but does not allow the production Vercel origin. The Render dashboard's existing Python service is `soa-eng-cafe`, at `https://soa-eng-cafe.onrender.com`; its `/healthz/` reports the database and storage as healthy, and its API allows the production Vercel origin. The old `soa-eng-cafe-api.onrender.com` hostname returns Render 404s. The frontend and health monitors now target the verified service.
 
 The checked-in Render manifest previously duplicated two storage variables and lacked a health check. It now declares `/healthz/`, applies migrations with `--noinput`, and disables Render's automatic Git deploy so deployment can be gated by CI. The Vercel config similarly disables Git-triggered deployment. Configure the GitHub deploy-hook secrets below before relying on automatic deployments.
 
@@ -70,7 +70,7 @@ When storage is disabled, Django uses local `backend/media/`, which is ephemeral
 
 ## Render backend
 
-Use the existing Render service that is actually serving the API. Before syncing `render.yaml`, verify its service name and public URL in the Render dashboard; do not create a duplicate service or database if the existing service is not matched by the Blueprint.
+Use the existing Render service that is actually serving the API. The dashboard currently shows service `soa-eng-cafe` in Ohio, while `render.yaml` proposes `soa-eng-cafe-api` in Singapore. Do not sync the Blueprint until that name/region mismatch is reconciled; avoid creating a duplicate service or database.
 
 The Blueprint expects the repository root as its service root and:
 
@@ -113,7 +113,7 @@ Set this Vercel environment variable for Production (and Preview if used):
 
 | Variable | Value |
 |---|---|
-| `VITE_API_URL` | `https://soa-eng-cafe-api-vmfh.onrender.com/api` |
+| `VITE_API_URL` | `https://soa-eng-cafe.onrender.com/api` |
 
 The `/api` suffix is required because the client appends paths such as `team/` and `newsletters/`. Vite embeds this value at build time; changing it requires a new deployment. Do not configure Django database or Supabase secrets in Vercel.
 
@@ -167,7 +167,7 @@ Commit migration files with the model changes. CI verifies no model changes are 
 
 ### 404 at `/api/` or another API path
 
-Check the hostname first. During the audit, `soa-eng-cafe-api.onrender.com` returned Render 404s, while `soa-eng-cafe-api-vmfh.onrender.com` served the Django API. A Render-level 404 means the hostname is not mapped to the expected service; a Django 404 means the service is reached but the route is unknown. Use the active service hostname and the exact routes listed above.
+Check the hostname first. The verified service is `soa-eng-cafe.onrender.com`; `soa-eng-cafe-api.onrender.com` returns Render 404s, and the previous `soa-eng-cafe-api-vmfh.onrender.com` host does not have the current health endpoint or production CORS configuration. A Render-level 404 means the hostname is not mapped to the expected service; a Django 404 means the service is reached but the route is unknown. Use the active service hostname and the exact routes listed above.
 
 ### 500 from Render
 
