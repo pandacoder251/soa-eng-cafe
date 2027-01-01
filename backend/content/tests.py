@@ -176,7 +176,12 @@ class ContentApiTests(APITestCase):
         )
         url = reverse("newsletter-read", args=[newsletter.pk])
 
-        response = self.client.get(url, HTTP_RANGE="bytes=5-10")
+        with patch.object(
+            newsletter.pdf_file.storage,
+            "open",
+            side_effect=AssertionError("Local media backup should be used."),
+        ):
+            response = self.client.get(url, HTTP_RANGE="bytes=5-10")
 
         self.assertEqual(response.status_code, 206)
         self.assertEqual(
@@ -207,11 +212,6 @@ class ContentApiTests(APITestCase):
         )
 
     def test_profile_api_returns_only_active_founders(self):
-        photo = SimpleUploadedFile(
-            "profile.jpg",
-            b"test image",
-            content_type="image/jpeg",
-        )
         Founder.objects.create(
             name="Founder",
             photo=SimpleUploadedFile(
@@ -222,11 +222,20 @@ class ContentApiTests(APITestCase):
             is_active=True,
         )
 
-        founder_response = self.client.get(reverse("founder-list"))
+        with patch.object(
+            Founder._meta.get_field("photo").storage,
+            "url",
+            return_value="https://storage.example/profiles/founder.jpg",
+        ):
+            founder_response = self.client.get(reverse("founder-list"))
 
         self.assertEqual(founder_response.status_code, 200)
         self.assertEqual(len(founder_response.data), 1)
         self.assertEqual(founder_response.data[0]["name"], "Founder")
+        self.assertEqual(
+            founder_response.data[0]["photo_url"],
+            "http://testserver/media/profiles/founder.jpg",
+        )
 
     def test_event_api_returns_only_published_events(self):
         Event.objects.create(

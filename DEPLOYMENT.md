@@ -187,7 +187,9 @@ Check the Supabase project/host, pooler mode and port, URL-encoded password, SSL
 
 ### Media or Storage errors
 
-Confirm the `media` bucket exists in the same Supabase project, the endpoint and region match that project, all S3 keys are present, and `USE_SUPABASE_STORAGE=true`. If using local filesystem storage instead, remember Render's filesystem is not durable without a persistent disk. A configured health result does not prove bucket permissions; test reading an existing public media URL and a controlled admin upload.
+Confirm the `media` bucket exists in the same Supabase project, the endpoint and region match that project, all S3 keys are present, and `USE_SUPABASE_STORAGE=true`. The API serves a tracked local media copy when one exists and falls back to Supabase Storage for other files; Render's local filesystem is not durable for newly uploaded media. A configured health result does not prove bucket permissions.
+
+If Supabase returns `NoSuchKey`, the repository includes a media repair command. From an authorized Render shell or one-off job with the service's environment, run `python manage.py sync_media --dry-run` from `backend/` and review the proposed uploads and database path changes. Then run `python manage.py sync_media` to upload missing repository media and apply the reviewed path updates. The command does not delete storage objects.
 
 ### Static files missing
 

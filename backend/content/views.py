@@ -6,6 +6,7 @@ from django.http import FileResponse, HttpResponse, StreamingHttpResponse
 from django.utils.http import content_disposition_header
 from django.views.decorators.clickjacking import xframe_options_exempt
 
+from config.media import get_local_media_path
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -64,6 +65,13 @@ def _stream_byte_range(file_obj, length, chunk_size=64 * 1024):
         file_obj.close()
 
 
+def _open_newsletter_pdf(newsletter, local_path):
+    if local_path is not None:
+        return local_path.open("rb")
+    newsletter.pdf_file.open("rb")
+    return newsletter.pdf_file.file
+
+
 class NewsletterViewSet(ReadOnlyModelViewSet):
     serializer_class = NewsletterSerializer
     permission_classes = [AllowAny]
@@ -75,7 +83,12 @@ class NewsletterViewSet(ReadOnlyModelViewSet):
     @xframe_options_exempt
     def read(self, request, pk=None):
         newsletter = self.get_object()
-        file_size = newsletter.pdf_file.size
+        local_pdf = get_local_media_path(newsletter.pdf_file.name)
+        file_size = (
+            local_pdf.stat().st_size
+            if local_pdf is not None
+            else newsletter.pdf_file.size
+        )
         range_header = request.headers.get("Range")
 
         try:
@@ -91,8 +104,7 @@ class NewsletterViewSet(ReadOnlyModelViewSet):
         filename = Path(newsletter.pdf_file.name).name
         if byte_range:
             start, end = byte_range
-            newsletter.pdf_file.open("rb")
-            file_obj = newsletter.pdf_file.file
+            file_obj = _open_newsletter_pdf(newsletter, local_pdf)
             file_obj.seek(start)
             response = StreamingHttpResponse(
                 _stream_byte_range(file_obj, end - start + 1),
@@ -108,9 +120,8 @@ class NewsletterViewSet(ReadOnlyModelViewSet):
                 filename,
             )
         else:
-            newsletter.pdf_file.open("rb")
             response = FileResponse(
-                newsletter.pdf_file.file,
+                _open_newsletter_pdf(newsletter, local_pdf),
                 as_attachment=False,
                 filename=filename,
                 content_type="application/pdf",
