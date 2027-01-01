@@ -289,7 +289,7 @@ body[data-theme="dark"] {
 @media (max-width: 520px) {
   .core-page {
     min-height: 78svh;
-    padding: 4rem 1rem 2.5rem;
+    padding: 5rem 1rem 2.5rem;
     background-position: 16% center;
   }
 
@@ -310,7 +310,24 @@ body[data-theme="dark"] {
   }
 
   .core-member-card {
-    aspect-ratio: 1 / 1.414;
+    aspect-ratio: 4 / 5;
     min-height: 0;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .core-member-card:hover {
+    transform: none;
+  }
+
+  .core-member-card:hover img {
+    transform: none;
+  }
+
+  .core-member-card:hover .core-member-card__content,
+  .core-member-card:focus-within .core-member-card__content {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
   }
 }

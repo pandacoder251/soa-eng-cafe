@@ -228,7 +228,7 @@ body[data-theme="dark"] {
 @media (max-width: 520px) {
   .spotlight-page {
     min-height: 78svh;
-    padding: 4rem 1rem 2.5rem;
+    padding: 5rem 1rem 2.5rem;
     background-position: 18% center;
   }
 
@@ -242,6 +242,23 @@ body[data-theme="dark"] {
   }
 
   .spotlight-card {
-    min-height: 320px;
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .spotlight-card:hover {
+    transform: none;
+  }
+
+  .spotlight-card:hover img {
+    transform: none;
+  }
+
+  .spotlight-card:hover .spotlight-card__content {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
   }
 }
