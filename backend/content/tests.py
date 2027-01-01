@@ -1,7 +1,10 @@
+import json
 import tempfile
 from datetime import date
+from unittest.mock import patch
 
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.db import OperationalError
 from django.test import SimpleTestCase, override_settings
 from django.urls import reverse
 from rest_framework.test import APITestCase
@@ -55,6 +58,39 @@ class ProfileMediaMatchingTests(SimpleTestCase):
                 files,
             )
         )
+
+
+class HealthCheckTests(APITestCase):
+    def test_health_check_reports_database_and_storage_state(self):
+        response = self.client.get(
+            reverse("health"),
+            HTTP_ORIGIN="https://soa-eng-cafe-one.vercel.app",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        payload = json.loads(response.content)
+        self.assertEqual(payload["status"], "ok")
+        self.assertEqual(payload["checks"]["database"], "ok")
+        self.assertEqual(
+            response["Access-Control-Allow-Origin"],
+            "https://soa-eng-cafe-one.vercel.app",
+        )
+
+    @patch(
+        "config.health.connection.cursor",
+        side_effect=OperationalError("private database detail"),
+    )
+    def test_health_check_returns_safe_failure_when_database_is_down(self, _):
+        response = self.client.get(reverse("health"))
+
+        self.assertEqual(response.status_code, 503)
+        payload = json.loads(response.content)
+        self.assertEqual(payload["status"], "unhealthy")
+        self.assertEqual(
+            payload["checks"]["database"],
+            "unavailable",
+        )
+        self.assertNotIn("private database detail", response.content.decode())
 
 
 class ContentApiTests(APITestCase):

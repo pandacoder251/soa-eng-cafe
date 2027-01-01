@@ -1,0 +1,153 @@
+name: CI and deployment
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_DEBUG: "False"
+      DJANGO_SECRET_KEY: "github-actions-django-check-secret-not-for-production-2027-01-01-more"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,.onrender.com"
+      DATABASE_URL: "postgresql://ci:ci@127.0.0.1:5432/ci"
+      USE_POSTGRES: "true"
+      USE_SUPABASE_STORAGE: "false"
+      CORS_ALLOWED_ORIGINS: "https://soa-eng-cafe-one.vercel.app"
+      CSRF_TRUSTED_ORIGINS: "https://soa-eng-cafe-one.vercel.app"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install backend dependencies
+        run: python -m pip install -r backend/requirements.txt
+      - name: Django production checks
+        working-directory: backend
+        run: python manage.py check --deploy
+      - name: Check migration files
+        working-directory: backend
+        run: python manage.py makemigrations --check --dry-run --settings=config.settings_sqlite_export
+      - name: Collect static files
+        working-directory: backend
+        run: python manage.py collectstatic --noinput
+      - name: Apply migrations to isolated CI SQLite
+        working-directory: backend
+        run: python manage.py migrate --noinput --settings=config.settings_sqlite_export
+      - name: Verify migrations are applied
+        working-directory: backend
+        run: python manage.py migrate --check --settings=config.settings_sqlite_export
+      - name: Run Django tests
+        working-directory: backend
+        run: python manage.py test --settings=config.settings_sqlite_export
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [frontend, backend]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Require deploy hook secrets
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          test -n "$RENDER_DEPLOY_HOOK_URL" || {
+            echo "::error::Add the RENDER_DEPLOY_HOOK_URL repository secret."
+            exit 1
+          }
+          test -n "$VERCEL_DEPLOY_HOOK_URL" || {
+            echo "::error::Add the VERCEL_DEPLOY_HOOK_URL repository secret."
+            exit 1
+          }
+      - name: Trigger Render deployment
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --max-time 30 --request POST "$RENDER_DEPLOY_HOOK_URL" 2>/dev/null)" || {
+              echo "::error::Render deploy hook request failed; URL omitted."
+              exit 1
+            }
+          case "$status" in
+            200|202) echo "Render accepted the deploy request ($status)." ;;
+            *) echo "::error::Render deploy hook returned HTTP $status."; exit 1 ;;
+          esac
+      - name: Trigger Vercel deployment
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --max-time 30 --request POST "$VERCEL_DEPLOY_HOOK_URL" 2>/dev/null)" || {
+              echo "::error::Vercel deploy hook request failed; URL omitted."
+              exit 1
+            }
+          case "$status" in
+            200) echo "Vercel accepted the deploy request." ;;
+            *) echo "::error::Vercel deploy hook returned HTTP $status."; exit 1 ;;
+          esac
+      - name: Wait for backend health and frontend CORS
+        env:
+          API_BASE_URL: https://soa-eng-cafe-api-vmfh.onrender.com
+          FRONTEND_URL: https://soa-eng-cafe-one.vercel.app
+        run: |
+          for attempt in $(seq 1 60); do
+            status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+              --max-time 15 "$API_BASE_URL/healthz/" 2>/dev/null)" || status=000
+            if [ "$status" = "200" ]; then
+              break
+            fi
+            sleep 10
+          done
+          if [ "$status" != "200" ]; then
+            echo "::error::Backend health check did not return HTTP 200 (last status $status)."
+            exit 1
+          fi
+
+          headers="$(curl --silent --dump-header - --output /dev/null \
+            --max-time 20 -H "Origin: $FRONTEND_URL" \
+            "$API_BASE_URL/api/team/" 2>/dev/null)" || {
+              echo "::error::Backend API request failed."
+              exit 1
+            }
+          if ! printf '%s' "$headers" | grep -iq \
+            "^access-control-allow-origin: $FRONTEND_URL"; then
+            echo "::error::Backend response does not allow the Vercel origin."
+            exit 1
+          fi
+
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --max-time 20 "$FRONTEND_URL/" 2>/dev/null)" || status=000
+          if [ "$status" != "200" ]; then
+            echo "::error::Frontend did not return HTTP 200 (status $status)."
+            exit 1
+          fi

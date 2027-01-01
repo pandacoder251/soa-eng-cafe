@@ -1,0 +1,44 @@
+name: Deployment health monitor
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check backend health
+        run: |
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --max-time 120 https://soa-eng-cafe-api-vmfh.onrender.com/healthz/ 2>/dev/null)" || status=000
+          if [ "$status" != "200" ]; then
+            echo "::error::Backend health endpoint returned HTTP $status."
+            exit 1
+          fi
+      - name: Check frontend availability
+        run: |
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --max-time 30 https://soa-eng-cafe-one.vercel.app/ 2>/dev/null)" || status=000
+          if [ "$status" != "200" ]; then
+            echo "::error::Frontend returned HTTP $status."
+            exit 1
+          fi
+      - name: Check backend CORS
+        run: |
+          headers="$(curl --silent --dump-header - --output /dev/null \
+            --max-time 30 \
+            -H 'Origin: https://soa-eng-cafe-one.vercel.app' \
+            https://soa-eng-cafe-api-vmfh.onrender.com/api/team/ 2>/dev/null)" || {
+              echo "::error::Backend API request failed."
+              exit 1
+            }
+          if ! printf '%s' "$headers" | grep -iq \
+            '^access-control-allow-origin: https://soa-eng-cafe-one.vercel.app'; then
+            echo "::error::Backend CORS does not allow the frontend origin."
+            exit 1
+          fi

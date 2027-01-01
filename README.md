@@ -117,8 +117,8 @@ Make sure the following are installed:
 
 - Node.js **20.19+** or **22.12+**
 - npm
-- Python 3.10+
-- PostgreSQL 16+ for local development
+- Python 3.12+ (the deployment runtime is pinned in `.python-version`)
+- PostgreSQL 16+ (optional; local development defaults to SQLite)
 - Git
 - A modern web browser
 
@@ -214,7 +214,7 @@ For a local PostgreSQL installation:
 1. Install PostgreSQL and remember the password for the `postgres` user.
 2. Create a database named `soa_eng_cafe`.
 3. Copy `backend/.env.example` to `backend/.env`.
-4. Replace `CHANGE_ME` in `DATABASE_URL` with the PostgreSQL password.
+4. Set `USE_POSTGRES=true` and add a local PostgreSQL `DATABASE_URL`.
 
 The local URL format is:
 
@@ -471,47 +471,7 @@ npm run preview
 
 ## Deployment
 
-### Frontend
-
-Vercel deployment:
-
-```bash
-cd frontend
-npm run build
-```
-
-Import the repository into Vercel, set the project root to `frontend`, and configure:
-
-- `VITE_API_URL=https://your-render-service.onrender.com/api`
-- Build command: `npm run build`
-- Output directory: `dist`
-
-The included `vercel.json` provides SPA rewrites and security headers.
-
-### Backend
-
-Render deployment:
-
-1. Create a new Blueprint from the repository root.
-2. Render reads `render.yaml`.
-3. Set `CORS_ALLOWED_ORIGINS` to the exact Vercel origin.
-4. Set `CSRF_TRUSTED_ORIGINS` to the exact Vercel origin.
-5. Set SMTP environment variables in Render.
-6. Deploy the Blueprint.
-
-The Blueprint provisions PostgreSQL, a starter web service, a persistent media disk, and a generated Django secret key. The web start command applies migrations before Gunicorn starts. `DATABASE_URL` is injected from the PostgreSQL database service.
-
-The exact Vercel origin for this project is:
-
-```text
-https://soa-eng-cafe.vercel.app
-```
-
-If a custom frontend domain is added, add that exact origin to both CORS and trusted CSRF origins.
-
-For a production domain, replace `.onrender.com` in `DJANGO_ALLOWED_HOSTS` with the exact Render/custom domain.
-
-The frontend and backend can be hosted independently.
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for the audited Render, Supabase, Vercel, and GitHub Actions setup. The Render Blueprint configures the web service only; it does not provision a database or media disk. Use the existing Supabase PostgreSQL database and Storage bucket.
 
 ### Migrating Existing SQLite Data
 

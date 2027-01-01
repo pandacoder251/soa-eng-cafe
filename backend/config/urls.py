@@ -8,6 +8,7 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 from django.http import JsonResponse
 
+from .health import health_check
 from .media import serve_protected_media
 
 
@@ -24,6 +25,7 @@ def home(request):
 urlpatterns = [
     # Backend homepage
     path("", home, name="home"),
+    path("healthz/", health_check, name="health"),
 
     # Django admin
     path("admin/", admin.site.urls),

@@ -1,6 +1,7 @@
 .vercel
 .env*
 !backend/.env.production.example
+!frontend/.env.production.example
 node_modules/
 
 # Local database exports contain private records.

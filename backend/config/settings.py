@@ -28,7 +28,7 @@ ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
         "DJANGO_ALLOWED_HOSTS",
-        "localhost,127.0.0.1,soa-eng-cafe-api-vmfh.onrender.com",
+        "localhost,127.0.0.1,.onrender.com",
     ).split(",")
     if host.strip()
 ]
@@ -82,17 +82,31 @@ WSGI_APPLICATION = "config.wsgi.application"
 # ============================================================
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
+USE_POSTGRES = os.environ.get("USE_POSTGRES", "false").lower() in {
+    "1",
+    "true",
+    "yes",
+}
 
 if DATABASE_URL:
+    if USE_POSTGRES and not DATABASE_URL.startswith(
+        ("postgres://", "postgresql://")
+    ):
+        raise RuntimeError(
+            "USE_POSTGRES requires a PostgreSQL DATABASE_URL."
+        )
 
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=600,
             conn_health_checks=True,
-            ssl_require=True,
+            ssl_require=not DEBUG,
         )
     }
+
+elif USE_POSTGRES:
+    raise RuntimeError("DATABASE_URL is required when USE_POSTGRES is enabled.")
 
 elif DEBUG:
 
@@ -170,15 +184,22 @@ MEDIA_ROOT = BASE_DIR / "media"
 # CORS CONFIGURATION
 # ============================================================
 
-CORS_ALLOWED_ORIGINS = [
-    origin.strip().rstrip("/")
-    for origin in os.environ.get(
-        "CORS_ALLOWED_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,"
-        "https://soa-eng-cafe-one.vercel.app,https://soa-eng-cafe.vercel.app",
-    ).split(",")
-    if origin.strip()
-]
+def configured_origins(env_name, default):
+    origins = os.environ.get(env_name, default).split(",")
+    origins.append("https://soa-eng-cafe-one.vercel.app")
+    return list(
+        dict.fromkeys(
+            origin.strip().rstrip("/")
+            for origin in origins
+            if origin.strip()
+        )
+    )
+
+
+CORS_ALLOWED_ORIGINS = configured_origins(
+    "CORS_ALLOWED_ORIGINS",
+    "http://localhost:5173,http://127.0.0.1:5173",
+)
 
 CORS_ALLOW_CREDENTIALS = False
 
@@ -187,15 +208,10 @@ CORS_ALLOW_CREDENTIALS = False
 # CSRF CONFIGURATION
 # ============================================================
 
-CSRF_TRUSTED_ORIGINS = [
-    origin.strip().rstrip("/")
-    for origin in os.environ.get(
-        "CSRF_TRUSTED_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,"
-        "https://soa-eng-cafe-one.vercel.app,https://soa-eng-cafe.vercel.app",
-    ).split(",")
-    if origin.strip()
-]
+CSRF_TRUSTED_ORIGINS = configured_origins(
+    "CSRF_TRUSTED_ORIGINS",
+    "http://localhost:5173,http://127.0.0.1:5173",
+)
 
 
 # ============================================================
@@ -301,8 +317,21 @@ USE_SUPABASE_STORAGE = (
     ).lower() in {"true", "1", "yes"}
 )
 
-
 if USE_SUPABASE_STORAGE:
+    required_storage_settings = (
+        "SUPABASE_S3_ACCESS_KEY",
+        "SUPABASE_S3_SECRET_KEY",
+        "SUPABASE_S3_ENDPOINT",
+        "SUPABASE_S3_REGION",
+    )
+    missing_storage_settings = [
+        key for key in required_storage_settings if not os.environ.get(key)
+    ]
+    if missing_storage_settings:
+        raise RuntimeError(
+            "USE_SUPABASE_STORAGE requires: "
+            + ", ".join(missing_storage_settings)
+        )
 
     STORAGES["default"] = {
         "BACKEND": "storages.backends.s3.S3Storage",
