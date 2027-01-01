@@ -14,5 +14,10 @@ staticfiles/
 
 # Database backups and migration fixtures
 *.sqlite3
+*.sqlite3.backup
 *.dump
+sqlite_data.json
+postgres-data-backup-*.json
 production-fixture.json
+*-pre-*/
+image-db-backup-*
