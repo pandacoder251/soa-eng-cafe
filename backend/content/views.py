@@ -1,7 +1,10 @@
-from django.db.models.functions import Lower
-from django.http import FileResponse
-from django.views.decorators.clickjacking import xframe_options_exempt
+import re
 from pathlib import Path
+
+from django.db.models.functions import Lower
+from django.http import FileResponse, HttpResponse, StreamingHttpResponse
+from django.utils.http import content_disposition_header
+from django.views.decorators.clickjacking import xframe_options_exempt
 
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
@@ -28,6 +31,39 @@ from .serializers import (
 from .season import get_current_season
 
 
+def _parse_byte_range(range_header, file_size):
+    match = re.fullmatch(r"bytes=(\d*)-(\d*)", range_header or "")
+    if not match:
+        return None
+
+    start_text, end_text = match.groups()
+    if not start_text:
+        suffix_length = int(end_text or "0")
+        if suffix_length == 0 or file_size == 0:
+            raise ValueError("Unsatisfiable byte range")
+        return max(file_size - suffix_length, 0), file_size - 1
+
+    start = int(start_text)
+    end = int(end_text) if end_text else file_size - 1
+    if file_size == 0 or start >= file_size or end < start:
+        raise ValueError("Unsatisfiable byte range")
+
+    return start, min(end, file_size - 1)
+
+
+def _stream_byte_range(file_obj, length, chunk_size=64 * 1024):
+    remaining = length
+    try:
+        while remaining:
+            chunk = file_obj.read(min(chunk_size, remaining))
+            if not chunk:
+                break
+            remaining -= len(chunk)
+            yield chunk
+    finally:
+        file_obj.close()
+
+
 class NewsletterViewSet(ReadOnlyModelViewSet):
     serializer_class = NewsletterSerializer
     permission_classes = [AllowAny]
@@ -39,13 +75,48 @@ class NewsletterViewSet(ReadOnlyModelViewSet):
     @xframe_options_exempt
     def read(self, request, pk=None):
         newsletter = self.get_object()
-        newsletter.pdf_file.open("rb")
-        response = FileResponse(
-            newsletter.pdf_file.file,
-            as_attachment=False,
-            filename=Path(newsletter.pdf_file.name).name,
-            content_type="application/pdf",
-        )
+        file_size = newsletter.pdf_file.size
+        range_header = request.headers.get("Range")
+
+        try:
+            byte_range = _parse_byte_range(range_header, file_size)
+        except ValueError:
+            response = HttpResponse(status=416)
+            response["Content-Range"] = f"bytes */{file_size}"
+            response["Accept-Ranges"] = "bytes"
+            response["Cache-Control"] = "no-store, private"
+            response["X-Content-Type-Options"] = "nosniff"
+            return response
+
+        filename = Path(newsletter.pdf_file.name).name
+        if byte_range:
+            start, end = byte_range
+            newsletter.pdf_file.open("rb")
+            file_obj = newsletter.pdf_file.file
+            file_obj.seek(start)
+            response = StreamingHttpResponse(
+                _stream_byte_range(file_obj, end - start + 1),
+                status=206,
+                content_type="application/pdf",
+            )
+            response["Content-Range"] = (
+                f"bytes {start}-{end}/{file_size}"
+            )
+            response["Content-Length"] = str(end - start + 1)
+            response["Content-Disposition"] = content_disposition_header(
+                False,
+                filename,
+            )
+        else:
+            newsletter.pdf_file.open("rb")
+            response = FileResponse(
+                newsletter.pdf_file.file,
+                as_attachment=False,
+                filename=filename,
+                content_type="application/pdf",
+            )
+
+        response["Accept-Ranges"] = "bytes"
         response["Cache-Control"] = "no-store, private"
         response["X-Content-Type-Options"] = "nosniff"
         return response

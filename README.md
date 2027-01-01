@@ -401,7 +401,14 @@ The Substack component also integrates the website's social footer.
 By default, the frontend connects to:
 
 ```text
-http://localhost:8000/api
+/api (proxied by Vite to the local backend at http://127.0.0.1:8000)
+```
+
+If the local backend runs on a different port, set `VITE_API_PROXY_TARGET`
+before starting Vite, for example:
+
+```bash
+VITE_API_PROXY_TARGET=http://127.0.0.1:8001 npm run dev
 ```
 
 To configure another backend URL, create:

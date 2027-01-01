@@ -122,9 +122,53 @@ class ContentApiTests(APITestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["Content-Type"], "application/pdf")
         self.assertIn("inline", response["Content-Disposition"])
+        self.assertEqual(response["Accept-Ranges"], "bytes")
         self.assertEqual(response["Cache-Control"], "no-store, private")
         self.assertEqual(response["X-Content-Type-Options"], "nosniff")
         self.assertNotIn("X-Frame-Options", response)
+
+    def test_newsletter_read_supports_byte_ranges(self):
+        pdf_content = b"%PDF-1.4 range test"
+        newsletter = Newsletter.objects.create(
+            title="Ranged issue",
+            pdf_file=SimpleUploadedFile(
+                "ranged.pdf",
+                pdf_content,
+                content_type="application/pdf",
+            ),
+            issue_date=date(2026, 1, 1),
+        )
+        url = reverse("newsletter-read", args=[newsletter.pk])
+
+        response = self.client.get(url, HTTP_RANGE="bytes=5-10")
+
+        self.assertEqual(response.status_code, 206)
+        self.assertEqual(
+            response["Content-Range"],
+            f"bytes 5-10/{len(pdf_content)}",
+        )
+        self.assertEqual(response["Content-Length"], "6")
+        self.assertEqual(
+            b"".join(response.streaming_content),
+            pdf_content[5:11],
+        )
+
+        suffix_response = self.client.get(url, HTTP_RANGE="bytes=-4")
+        self.assertEqual(suffix_response.status_code, 206)
+        self.assertEqual(
+            b"".join(suffix_response.streaming_content),
+            pdf_content[-4:],
+        )
+
+        unsatisfiable_response = self.client.get(
+            url,
+            HTTP_RANGE=f"bytes={len(pdf_content)}-",
+        )
+        self.assertEqual(unsatisfiable_response.status_code, 416)
+        self.assertEqual(
+            unsatisfiable_response["Content-Range"],
+            f"bytes */{len(pdf_content)}",
+        )
 
     def test_profile_api_returns_only_active_founders(self):
         photo = SimpleUploadedFile(
