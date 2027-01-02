@@ -125,6 +125,8 @@ If the Vercel project currently has its Root Directory set to `frontend`, either
 
 `.github/workflows/ci-deploy.yml` runs frontend installation/build, Django production checks, migration drift and migration-application checks, static collection, and Django tests for pull requests and pushes to `main`. Deploy hooks run only on `main` after both test jobs succeed. The hook URLs are read from repository secrets and are not printed.
 
+Vercel and Render deployments run as independent jobs: a missing Render hook does not block the Vercel deployment, and a missing Vercel hook does not block Render.
+
 Add these repository secrets under GitHub → Settings → Secrets and variables → Actions:
 
 - `RENDER_DEPLOY_HOOK_URL`: deploy hook from the existing working Render API service.

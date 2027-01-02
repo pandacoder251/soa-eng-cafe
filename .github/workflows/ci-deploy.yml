@@ -72,23 +72,18 @@ jobs:
           DJANGO_DEBUG: "True"
         run: python manage.py test --settings=config.settings_sqlite_export
 
-  deploy:
+  deploy_render:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [frontend, backend]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Require deploy hook secrets
+      - name: Require Render deploy hook
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
         run: |
           test -n "$RENDER_DEPLOY_HOOK_URL" || {
             echo "::error::Add the RENDER_DEPLOY_HOOK_URL repository secret."
-            exit 1
-          }
-          test -n "$VERCEL_DEPLOY_HOOK_URL" || {
-            echo "::error::Add the VERCEL_DEPLOY_HOOK_URL repository secret."
             exit 1
           }
       - name: Trigger Render deployment
@@ -103,19 +98,6 @@ jobs:
           case "$status" in
             200|202) echo "Render accepted the deploy request ($status)." ;;
             *) echo "::error::Render deploy hook returned HTTP $status."; exit 1 ;;
-          esac
-      - name: Trigger Vercel deployment
-        env:
-          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
-        run: |
-          status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
-            --max-time 30 --request POST "$VERCEL_DEPLOY_HOOK_URL" 2>/dev/null)" || {
-              echo "::error::Vercel deploy hook request failed; URL omitted."
-              exit 1
-            }
-          case "$status" in
-            200) echo "Vercel accepted the deploy request." ;;
-            *) echo "::error::Vercel deploy hook returned HTTP $status."; exit 1 ;;
           esac
       - name: Wait for backend health and frontend CORS
         env:
@@ -147,9 +129,53 @@ jobs:
             exit 1
           fi
 
+  deploy_vercel:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [frontend, backend]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Require Vercel deploy hook
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          test -n "$VERCEL_DEPLOY_HOOK_URL" || {
+            echo "::error::Add the VERCEL_DEPLOY_HOOK_URL repository secret."
+            exit 1
+          }
+      - name: Trigger Vercel deployment
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
           status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
-            --max-time 20 "$FRONTEND_URL/" 2>/dev/null)" || status=000
-          if [ "$status" != "200" ]; then
-            echo "::error::Frontend did not return HTTP 200 (status $status)."
+            --max-time 30 --request POST "$VERCEL_DEPLOY_HOOK_URL" 2>/dev/null)" || {
+              echo "::error::Vercel deploy hook request failed; URL omitted."
+              exit 1
+            }
+          case "$status" in
+            200) echo "Vercel accepted the deploy request." ;;
+            *) echo "::error::Vercel deploy hook returned HTTP $status."; exit 1 ;;
+          esac
+      - name: Verify frontend deployment
+        env:
+          FRONTEND_URL: https://soa-eng-cafe-one.vercel.app
+        run: |
+          verified=false
+          for attempt in $(seq 1 60); do
+            page="$(curl --silent --fail --max-time 20 "$FRONTEND_URL/")" || page=""
+            bundle_path="$(printf '%s' "$page" | \
+              grep -oE '/assets/index-[^" ]+\.js' | head -n 1)" || bundle_path=""
+            if [ -n "$bundle_path" ]; then
+              bundle="$(curl --silent --fail --max-time 20 \
+                "$FRONTEND_URL$bundle_path")" || bundle=""
+              if printf '%s' "$bundle" | grep -q 'Site Founder'; then
+                verified=true
+                break
+              fi
+            fi
+            sleep 10
+          done
+          if [ "$verified" != "true" ]; then
+            echo "::error::Vercel did not serve the updated Site Founder frontend."
             exit 1
           fi
