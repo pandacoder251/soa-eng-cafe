@@ -90,8 +90,8 @@ Set these Render values:
 | `DJANGO_ALLOWED_HOSTS` | `.onrender.com` (or exact comma-separated Render/custom hosts) |
 | `DATABASE_URL` | Existing Supabase PostgreSQL URL with SSL |
 | `USE_POSTGRES` | `true` |
-| `CORS_ALLOWED_ORIGINS` | `https://soa-eng-cafe-one.vercel.app` plus any other required exact origins |
-| `CSRF_TRUSTED_ORIGINS` | `https://soa-eng-cafe-one.vercel.app` plus any other required exact origins |
+| `CORS_ALLOWED_ORIGINS` | `https://soa-eng-cafe-one.vercel.app` and `https://soa-english-cafe.vercel.app`, plus any other required exact origins |
+| `CSRF_TRUSTED_ORIGINS` | `https://soa-eng-cafe-one.vercel.app` and `https://soa-english-cafe.vercel.app`, plus any other required exact origins |
 | `USE_SUPABASE_STORAGE` | `true` only when all S3 values below are present |
 | `SUPABASE_S3_BUCKET` | `media` |
 | `SUPABASE_S3_ENDPOINT` | Supabase S3-compatible endpoint |
@@ -175,7 +175,7 @@ Open the correct service's latest deploy logs. Check `DATABASE_URL`, `DJANGO_SEC
 
 ### Browser reports CORS failure
 
-The browser's `Origin` must exactly match an entry in `CORS_ALLOWED_ORIGINS`, including scheme and hostname and without a trailing slash. The production site is `https://soa-eng-cafe-one.vercel.app`. Check the live API response for `Access-Control-Allow-Origin`; an HTTP 200 from curl alone does not prove that browser CORS is working.
+The browser's `Origin` must exactly match an entry in `CORS_ALLOWED_ORIGINS`, including scheme and hostname and without a trailing slash. The currently assigned production site is `https://soa-eng-cafe-one.vercel.app`. Add `https://soa-english-cafe.vercel.app` to the Vercel project's Domains settings before using that alternate hostname. Check the live API response for `Access-Control-Allow-Origin`; an HTTP 200 from curl alone does not prove that browser CORS is working.
 
 ### CSRF failure
 

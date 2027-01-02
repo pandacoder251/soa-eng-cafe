@@ -1,11 +1,11 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { useApiCollection } from "../utils/api.js";
 import { Skeleton } from "../components/Skeleton.jsx";
 import "../style/newsletter.css";
 
-function getPdfViewerUrl(pdfUrl) {
-  return `${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`;
-}
+const ProtectedPdfViewer = lazy(
+  () => import("../components/ProtectedPdfViewer.jsx"),
+);
 
 export default function Newsletter({ theme }) {
   const {
@@ -98,13 +98,17 @@ export default function Newsletter({ theme }) {
             </header>
 
             <div className="newsletter-book">
-              <iframe
-                key={selectedNewsletter.id}
-                src={getPdfViewerUrl(selectedNewsletter.read_url)}
-                title={`${selectedNewsletter.title} PDF`}
-                onContextMenu={(event) => event.preventDefault()}
-                onDragStart={(event) => event.preventDefault()}
-              />
+              <Suspense
+                fallback={
+                  <p className="protected-pdf-status">Preparing PDF viewer…</p>
+                }
+              >
+                <ProtectedPdfViewer
+                  key={selectedNewsletter.id}
+                  src={selectedNewsletter.read_url}
+                  title={selectedNewsletter.title}
+                />
+              </Suspense>
             </div>
           </article>
         </div>

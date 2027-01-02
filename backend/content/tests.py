@@ -76,6 +76,18 @@ class HealthCheckTests(APITestCase):
             "https://soa-eng-cafe-one.vercel.app",
         )
 
+    def test_health_check_allows_requested_vercel_hostname(self):
+        response = self.client.get(
+            reverse("health"),
+            HTTP_ORIGIN="https://soa-english-cafe.vercel.app",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response["Access-Control-Allow-Origin"],
+            "https://soa-english-cafe.vercel.app",
+        )
+
     @patch(
         "config.health.connection.cursor",
         side_effect=OperationalError("private database detail"),

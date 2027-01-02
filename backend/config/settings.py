@@ -186,7 +186,12 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 def configured_origins(env_name, default):
     origins = os.environ.get(env_name, default).split(",")
-    origins.append("https://soa-eng-cafe-one.vercel.app")
+    origins.extend(
+        [
+            "https://soa-eng-cafe-one.vercel.app",
+            "https://soa-english-cafe.vercel.app",
+        ]
+    )
     return list(
         dict.fromkeys(
             origin.strip().rstrip("/")
