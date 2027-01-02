@@ -639,9 +639,6 @@ body[data-theme="dark"] {
   max-width: 100%;
   height: auto;
   margin: 0 auto;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-user-drag: none;
 }
 
 .protected-pdf-status,
@@ -652,29 +649,6 @@ body[data-theme="dark"] {
 
 .protected-pdf-error {
   color: var(--newsletter-accent);
-}
-
-.newsletter-print-warning {
-  display: none;
-}
-
-@media print {
-  body * {
-    visibility: hidden !important;
-  }
-
-  .newsletter-print-warning {
-    position: fixed;
-    inset: 0;
-    display: grid !important;
-    place-items: center;
-    padding: 2rem;
-    color: #111;
-    background: #fff;
-    font: 16pt sans-serif;
-    text-align: center;
-    visibility: visible !important;
-  }
 }
 
 /* ================================

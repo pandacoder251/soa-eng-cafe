@@ -80,6 +80,8 @@ class Founder(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        verbose_name = "Site Founder"
+        verbose_name_plural = "Site Founder"
         ordering = ["name"]
 
     def __str__(self):

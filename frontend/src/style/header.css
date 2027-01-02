@@ -98,8 +98,8 @@
 }
 
 body[data-theme="light"] {
-  --header-bg: rgba(198, 198, 197, 0.29);
-  --nav-menu-bg: rgb(198, 198, 197);
+  --header-bg: rgba(198, 198, 197, 0.521);
+  --nav-menu-bg: rgba(198, 198, 197, 0.934);
   --header-border: rgba(255, 255, 255, 0.3);
   --text-color: #1d1d1d;
   --control-bg: rgba(255, 255, 255, 0.283);
@@ -109,7 +109,7 @@ body[data-theme="light"] {
 
 body[data-theme="dark"] {
   --header-bg: rgba(0, 0, 0, 0.29);
-  --nav-menu-bg: #2b261e;
+  --nav-menu-bg: #15110aec;
   --header-border: rgba(255, 255, 255, 0.14);
   --text-color: #ffffff;
   --control-bg: rgba(255, 255, 255, 0.283);

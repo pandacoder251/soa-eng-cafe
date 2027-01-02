@@ -54,7 +54,7 @@ export default function Founder({ theme = "light" }) {
       />
 
       <div className="founder-page__heading">
-        <h1 id="founder-heading">Founders</h1>
+        <h1 id="founder-heading">Site Founder</h1>
 
         <p className="founder-page__eyebrow">
           The People Behind the Platform
@@ -69,14 +69,14 @@ export default function Founder({ theme = "light" }) {
             className="founder-page__status founder-page__status--error"
             role="alert"
           >
-            <p>Unable to load founders at the moment.</p>
+            <p>Unable to load site founder profiles at the moment.</p>
             <span>Please try again later.</span>
           </div>
         )}
 
         {!loading && !error && !hasFounders && (
           <div className="founder-page__status">
-            <p>No founders have been published yet.</p>
+            <p>No site founder profiles have been published yet.</p>
           </div>
         )}
 

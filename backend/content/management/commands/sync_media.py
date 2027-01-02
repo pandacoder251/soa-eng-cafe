@@ -49,7 +49,7 @@ def match_profile_file(name, current, files):
 class Command(BaseCommand):
     help = (
         "Upload repository media to configured storage and synchronize "
-        "founder, profile, spotlight, and newsletter database paths."
+        "site founder, profile, spotlight, and newsletter database paths."
     )
 
     def add_arguments(self, parser):
@@ -125,12 +125,12 @@ class Command(BaseCommand):
             if target and current != target:
                 if dry_run:
                     self.stdout.write(
-                        f"WOULD UPDATE Founder {founder.pk} photo -> {target}"
+                        f"WOULD UPDATE Site Founder {founder.pk} photo -> {target}"
                     )
                 else:
                     Founder.objects.filter(pk=founder.pk).update(photo=target)
                     self.stdout.write(
-                        f"UPDATED Founder {founder.pk} photo -> {target}"
+                        f"UPDATED Site Founder {founder.pk} photo -> {target}"
                     )
                 updated += 1
 

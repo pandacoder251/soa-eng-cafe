@@ -4,7 +4,7 @@ This guide covers the existing React/Vite frontend, Django API, Supabase Postgre
 
 ## Audit findings
 
-The source defines a DRF `DefaultRouter`, so `/api/` is a valid API index on a running backend. The actual content routes include `/api/team/`, `/api/newsletters/`, `/api/founders/`, `/api/events/`, and `/api/spotlights/`.
+The source defines a DRF `DefaultRouter`, so `/api/` is a valid API index on a running backend. The actual content routes include `/api/team/`, `/api/newsletters/`, `/api/founders/` (Site Founder profiles), `/api/events/`, and `/api/spotlights/`.
 
 The public frontend was calling `https://soa-eng-cafe-api-vmfh.onrender.com/api/`, which responds to API requests but does not allow the production Vercel origin. The Render dashboard's existing Python service is `soa-eng-cafe`, at `https://soa-eng-cafe.onrender.com`; its `/healthz/` reports the database and storage as healthy, and its API allows the production Vercel origin. The old `soa-eng-cafe-api.onrender.com` hostname returns Render 404s. The frontend and health monitors now target the verified service.
 

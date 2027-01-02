@@ -137,20 +137,6 @@ export default function ProtectedPdfViewer({ src, title }) {
     };
   }, [src]);
 
-  useEffect(() => {
-    const preventPrintShortcut = (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "p") {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    };
-
-    window.addEventListener("keydown", preventPrintShortcut, true);
-    return () => {
-      window.removeEventListener("keydown", preventPrintShortcut, true);
-    };
-  }, []);
-
   return (
     <>
       <div
@@ -158,8 +144,6 @@ export default function ProtectedPdfViewer({ src, title }) {
         className="protected-pdf-viewer"
         role="region"
         aria-label={`${title} pages`}
-        onContextMenu={(event) => event.preventDefault()}
-        onDragStart={(event) => event.preventDefault()}
       >
         {error && <p className="protected-pdf-error" role="alert">{error}</p>}
         {!error && !pdfDocument && <p className="protected-pdf-status">Loading PDF…</p>}
@@ -173,9 +157,6 @@ export default function ProtectedPdfViewer({ src, title }) {
             />
           ))}
       </div>
-      <p className="newsletter-print-warning">
-        Printing is disabled for this publication.
-      </p>
     </>
   );
 }

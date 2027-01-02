@@ -16,7 +16,7 @@ The following diagram illustrates the frontend architecture, backend API, conten
 - **Dynamic Theming:** Light and dark themes with theme-specific artwork and styling.
 - **Homepage:** Hero section, club introduction, latest newsletter carousel, and social links.
 - **Core Team:** Django Admin-managed member profiles with interactive hover effects.
-- **Founders:** Dedicated page showcasing founder profiles and photographs.
+- **Site Founder:** Dedicated page showcasing Site Founder profiles and photographs.
 - **Events and Podcasts:** Admin-managed events and YouTube playlists.
 - **Newsletter Archive:** Published newsletter collection with an embedded PDF reader.
 - **Spotlight:** Achievement showcase featuring photographs and recognition.
@@ -283,7 +283,7 @@ Administrators can publish and manage website content without modifying frontend
 | Content | Management Requirements |
 |---|---|
 | Newsletters | Title, PDF file, issue date, publication state |
-| Founders | Name, photograph, display order, active state |
+| Site Founder | Name, photograph, display order, active state |
 | Core Members | Name, role, category, quote, photo, session, display order, active state |
 | Events | Title, description, category, status, date, location, photo, order, publish state |
 | Podcasts | Title, YouTube playlist URL, display order, active state |
@@ -305,7 +305,7 @@ The Django REST Framework backend provides read-only public endpoints.
 |---|---|---|
 | GET | `/api/newsletters/` | Retrieves published newsletters |
 | GET | `/api/newsletters/<id>/read/` | Serves newsletter PDFs inline |
-| GET | `/api/founders/` | Retrieves active founder profiles |
+| GET | `/api/founders/` | Retrieves active Site Founder profiles |
 | GET | `/api/core-members/` | Retrieves active Core Members |
 | GET | `/api/team/` | Retrieves Core Members grouped by category and display order |
 | GET | `/api/events/` | Retrieves published events |
@@ -324,7 +324,7 @@ frontend/src/utils/api.js
 
 The API client handles collection requests and periodically refreshes published content.
 
-The frontend refreshes data every five minutes while visible and refreshes when a hidden tab becomes visible, allowing administrators to publish updates through Django Admin without requiring a new frontend deployment. Core Members, Founders, Events, Podcasts, Newsletters, and Spotlights are managed in Django Admin; public pages read them through the corresponding API endpoints.
+The frontend refreshes data every five minutes while visible and refreshes when a hidden tab becomes visible, allowing administrators to publish updates through Django Admin without requiring a new frontend deployment. Core Members, Site Founder profiles, Events, Podcasts, Newsletters, and Spotlights are managed in Django Admin; public pages read them through the corresponding API endpoints.
 
 Admin changes are shared by all users of the same deployed backend. PostgreSQL stores profile records and other application data; media files still require persistent storage or object storage. A fork with a fresh database receives migration seed data, but subsequent Admin edits belong to that fork's database and media storage.
 
@@ -343,7 +343,7 @@ The combined `site-content` endpoint provides the public collections and current
 | `/newsletter` | Newsletter Archive | Published newsletters and PDF reader |
 | `/spotlight` | Spotlight | Published achievements and recognitions |
 
-Founder profiles are currently presented through the Founders page/component.
+Site Founder profiles are currently presented through the Site Founder page/component.
 
 ## Seasonal Effects
 

@@ -21,7 +21,7 @@ def normalize_pdf_path(value):
 
 class Command(BaseCommand):
     help = (
-        "Safely restore missing newsletter, founder, and spotlight records "
+        "Safely restore missing newsletter, site founder, and spotlight records "
         "from the local production fixture."
     )
 
@@ -184,7 +184,7 @@ class Command(BaseCommand):
         )
         if duplicate:
             skipped += 1
-            self.stdout.write(f"SKIP Founder {name}")
+            self.stdout.write(f"SKIP Site Founder {name}")
             return created, skipped, failed
 
         photo_path = self.upload_media(
@@ -194,7 +194,7 @@ class Command(BaseCommand):
         )
         if dry_run:
             created += 1
-            self.stdout.write(f"WOULD CREATE Founder {name}")
+            self.stdout.write(f"WOULD CREATE Site Founder {name}")
             return created, skipped, failed
 
         founder = Founder.objects.create(
@@ -205,7 +205,7 @@ class Command(BaseCommand):
         )
         existing.append(founder)
         created += 1
-        self.stdout.write(f"CREATED Founder {name}")
+        self.stdout.write(f"CREATED Site Founder {name}")
         return created, skipped, failed
 
     def restore_spotlight(

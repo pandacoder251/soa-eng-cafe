@@ -35,7 +35,7 @@ The repository audit did not find a high-confidence, directly exploitable vulner
 - DRF read-only viewsets are used for public content.
 - Admin and authentication remain Django-managed.
 - Newsletter API exposes only published newsletters.
-- Founder/core/event/spotlight APIs filter inactive or unpublished records.
+- Site Founder/core/event/spotlight APIs filter inactive or unpublished records.
 - Uploaded newsletter PDFs are validated as PDF file extensions by the model.
 - PDF responses are inline and frameable for the reader.
 - Security headers include `X-Content-Type-Options`, referrer policy, and cross-origin opener policy.
@@ -117,7 +117,7 @@ To perform the live check, provide:
 
 - Full Django test suite: failed on existing test assumptions and a stale test fixture.
   - Core-member and event API tests expected empty seeded tables but migrations currently seed 69 core members and 11 events.
-  - Founder test passes `role`, but the current `Founder` model has no `role` field.
+  - Site Founder test passes `role`, but the current `Founder` model has no `role` field.
 - Focused newsletter tests: passed.
 - `python manage.py check --deploy` with a strong secret: failed only because `MAILERS["default"]` uses the development-only console email backend.
 - `pip-audit`: unavailable because the module is not installed.
