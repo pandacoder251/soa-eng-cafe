@@ -102,6 +102,8 @@ export default function Newsletter({ theme }) {
                 key={selectedNewsletter.id}
                 src={getPdfViewerUrl(selectedNewsletter.read_url)}
                 title={`${selectedNewsletter.title} PDF`}
+                onContextMenu={(event) => event.preventDefault()}
+                onDragStart={(event) => event.preventDefault()}
               />
             </div>
           </article>

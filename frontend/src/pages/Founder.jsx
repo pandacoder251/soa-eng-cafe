@@ -1,7 +1,7 @@
 
 import { useState } from "react";
-import founderLight from "../assets/founder_light.png";
-import founderDark from "../assets/founder_dark.png";
+import founderLight from "../assets/founder_light.webp";
+import founderDark from "../assets/founder_dark.webp";
 import { useApiCollection } from "../utils/api.js";
 import { Skeleton, SkeletonCards } from "../components/Skeleton.jsx";
 import "../style/founder.css";

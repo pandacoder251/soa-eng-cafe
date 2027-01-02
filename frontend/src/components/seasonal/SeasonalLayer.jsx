@@ -4,8 +4,8 @@ import { useApiObject } from "../../utils/api.js";
 import "./seasonal.css";
 
 function SeasonalLayer() {
-  const { data } = useApiObject("/site-content/");
-  const season = data?.seasonal?.season;
+  const { data } = useApiObject("/seasonal/");
+  const season = data?.season;
 
   return (
     <>

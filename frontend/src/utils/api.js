@@ -41,7 +41,7 @@ export async function fetchApiObject(path, signal) {
     return data;
 }
 
-export function useApiCollection(path, intervalMs = 30000) {
+export function useApiCollection(path, intervalMs = 300000) {
     const [data, setData] = useState([]);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
@@ -79,11 +79,27 @@ export function useApiCollection(path, intervalMs = 30000) {
         };
 
         load();
-        const interval = window.setInterval(load, intervalMs);
+        const refreshWhenVisible = () => {
+            if (!document.hidden) {
+                load();
+            }
+        };
+        const interval = window.setInterval(
+            refreshWhenVisible,
+            intervalMs,
+        );
+        document.addEventListener(
+            "visibilitychange",
+            refreshWhenVisible,
+        );
 
         return () => {
             active = false;
             window.clearInterval(interval);
+            document.removeEventListener(
+                "visibilitychange",
+                refreshWhenVisible,
+            );
             controller?.abort();
         };
     }, [path, intervalMs]);
@@ -91,7 +107,7 @@ export function useApiCollection(path, intervalMs = 30000) {
     return { data, error, loading };
 }
 
-export function useApiObject(path, intervalMs = 30000) {
+export function useApiObject(path, intervalMs = 300000) {
     const [data, setData] = useState({});
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
@@ -129,11 +145,27 @@ export function useApiObject(path, intervalMs = 30000) {
         };
 
         load();
-        const interval = window.setInterval(load, intervalMs);
+        const refreshWhenVisible = () => {
+            if (!document.hidden) {
+                load();
+            }
+        };
+        const interval = window.setInterval(
+            refreshWhenVisible,
+            intervalMs,
+        );
+        document.addEventListener(
+            "visibilitychange",
+            refreshWhenVisible,
+        );
 
         return () => {
             active = false;
             window.clearInterval(interval);
+            document.removeEventListener(
+                "visibilitychange",
+                refreshWhenVisible,
+            );
             controller?.abort();
         };
     }, [path, intervalMs]);

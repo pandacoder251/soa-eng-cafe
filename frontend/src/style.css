@@ -8,6 +8,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (max-width: 820px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+}
+
 body {
   background-color:#f1ebe5;
   color: #0c0805;
@@ -58,6 +64,7 @@ body.protected-content svg {
   user-select: none;
   -webkit-user-drag: none;
   user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 .core-page,

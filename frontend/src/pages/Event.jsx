@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { useApiCollection } from "../utils/api.js";
-import eventDark from "../assets/event_dark.png";
-import eventLight from "../assets/event_light.png";
-import podcastFallback from "../assets/newsletter_card_light.png";
+import eventDark from "../assets/event_dark.webp";
+import eventLight from "../assets/event_light.webp";
+import podcastFallback from "../assets/newsletter_card_light.webp";
 import { Skeleton, SkeletonCards } from "../components/Skeleton.jsx";
 import "../style/event.css";
 

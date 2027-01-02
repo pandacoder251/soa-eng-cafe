@@ -68,7 +68,7 @@ export default function App() {
       const blocked =
         event.key === "F12" ||
         (commandKey &&
-          ["s", "p", "u"].includes(event.key.toLowerCase())) ||
+          ["s", "u"].includes(event.key.toLowerCase())) ||
         (commandKey &&
           event.shiftKey &&
           ["i", "j", "c"].includes(event.key.toLowerCase()));

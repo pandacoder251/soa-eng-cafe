@@ -163,6 +163,40 @@ class ContentApiTests(APITestCase):
         self.assertEqual(response["X-Content-Type-Options"], "nosniff")
         self.assertNotIn("X-Frame-Options", response)
 
+    def test_pdf_cannot_be_served_from_the_direct_media_url(self):
+        newsletter = Newsletter.objects.create(
+            title="Protected issue",
+            pdf_file=SimpleUploadedFile(
+                "protected.pdf",
+                b"%PDF-1.4 test",
+                content_type="application/pdf",
+            ),
+            issue_date=date(2026, 1, 1),
+        )
+
+        response = self.client.get(f"/media/{newsletter.pdf_file.name}")
+
+        self.assertEqual(response.status_code, 404)
+
+    def test_non_pdf_media_remains_available_for_inline_display(self):
+        founder = Founder.objects.create(
+            name="Image profile",
+            photo=SimpleUploadedFile(
+                "profile.png",
+                b"image bytes",
+                content_type="image/png",
+            ),
+        )
+
+        response = self.client.get(f"/media/{founder.photo.name}")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "image/png")
+        self.assertEqual(
+            b"".join(response.streaming_content),
+            b"image bytes",
+        )
+
     def test_newsletter_read_supports_byte_ranges(self):
         pdf_content = b"%PDF-1.4 range test"
         newsletter = Newsletter.objects.create(

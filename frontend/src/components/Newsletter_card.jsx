@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useApiCollection } from "../utils/api.js";
-import newsletterCardDark from "../assets/newsletter_card_dark.png";
-import newsletterCardLight from "../assets/newsletter_card_light.png";
+import newsletterCardDark from "../assets/newsletter_card_dark.webp";
+import newsletterCardLight from "../assets/newsletter_card_light.webp";
 import "../style/newsletter.css";
 
 function formatIssueDate(issueDate) {
@@ -29,6 +29,8 @@ function MagazineCard({ newsletter, position, theme }) {
           <img
             src={newsletter.thumbnail_url}
             alt={`First page preview of ${newsletter.title}`}
+            loading="lazy"
+            decoding="async"
           />
         </div>
       )}

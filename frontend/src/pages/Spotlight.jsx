@@ -1,5 +1,5 @@
-import spotlightDark from "../assets/spotlight_dark.png";
-import spotlightLight from "../assets/spotlight_light.png";
+import spotlightDark from "../assets/spotlight_dark.webp";
+import spotlightLight from "../assets/spotlight_light.webp";
 import { useApiCollection } from "../utils/api.js";
 import { SkeletonCards } from "../components/Skeleton.jsx";
 import "../style/sportlight.css";
@@ -54,7 +54,12 @@ export default function Spotlight({ theme = "light" }) {
             }
             return (
               <article className="spotlight-card" key={item.id}>
-                <img src={item.photo_url} alt={`${item.name}, ${item.achievement}`} />
+                <img
+                  src={item.photo_url}
+                  alt={`${item.name}, ${item.achievement}`}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="spotlight-card__content">
                   <h2>{item.name}</h2>
                   <p>{item.achievement}</p>

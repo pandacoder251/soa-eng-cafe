@@ -1,6 +1,6 @@
 import { useState } from "react";
-import coreDark from "../assets/core_dark.png";
-import coreLight from "../assets/core_light.png";
+import coreDark from "../assets/core_dark.webp";
+import coreLight from "../assets/core_light.webp";
 import { useApiCollection } from "../utils/api.js";
 import { SkeletonCards } from "../components/Skeleton.jsx";
 import "../style/core.css";
@@ -12,6 +12,8 @@ function CoreMemberCard({ member, categoryName }) {
         <img
           src={member.photo_url}
           alt={`${member.name}, ${member.role}`}
+          loading="lazy"
+          decoding="async"
         />
       )}
       <div className="core-member-card__content">

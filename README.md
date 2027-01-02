@@ -23,7 +23,7 @@ The following diagram illustrates the frontend architecture, backend API, conten
 - **Seasonal Effects:** Backend-controlled seasonal animations for autumn, winter, spring, and summer.
 - **Substack Integration:** Embedded newsletter subscription interface.
 - **Dynamic Content Management:** Django Admin for publishing and managing website content.
-- **Automatic Content Updates:** Frontend polls the backend every 30 seconds to retrieve published content.
+- **Automatic Content Updates:** Frontend refreshes content every five minutes while visible and refreshes when a hidden tab becomes visible.
 
 ## Tech Stack
 
@@ -324,11 +324,12 @@ frontend/src/utils/api.js
 
 The API client handles collection requests and periodically refreshes published content.
 
-The frontend polls the backend periodically, allowing administrators to publish updates through Django Admin without requiring a new frontend deployment. Core Members, Founders, Events, Podcasts, Newsletters, and Spotlights are managed in Django Admin; public pages read them through the corresponding API endpoints.
+The frontend refreshes data every five minutes while visible and refreshes when a hidden tab becomes visible, allowing administrators to publish updates through Django Admin without requiring a new frontend deployment. Core Members, Founders, Events, Podcasts, Newsletters, and Spotlights are managed in Django Admin; public pages read them through the corresponding API endpoints.
 
 Admin changes are shared by all users of the same deployed backend. PostgreSQL stores profile records and other application data; media files still require persistent storage or object storage. A fork with a fresh database receives migration seed data, but subsequent Admin edits belong to that fork's database and media storage.
 
 The newsletter API includes a `read_url` field that provides an inline PDF endpoint for the embedded newsletter reader.
+Raw `/media/*.pdf` URLs are rejected in development and production; use the inline reader endpoint instead.
 
 The combined `site-content` endpoint provides the public collections and current seasonal information in a single response.
 

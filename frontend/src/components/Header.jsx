@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import darkThemeLogo from "../assets/dark_theme.png";
 import lightThemeLogo from "../assets/light_logo.png";
@@ -7,6 +7,17 @@ import "../style/header.css";
 
 export default function Header({ theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, []);
 
   return (
     <header>
@@ -30,6 +41,7 @@ export default function Header({ theme, onToggleTheme }) {
 
         {/* Navigation */}
         <nav
+          id="primary-navigation"
           className={`nav ${menuOpen ? "active" : ""}`}
           aria-label="Main navigation"
         >
@@ -62,6 +74,7 @@ export default function Header({ theme, onToggleTheme }) {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
           >
             {menuOpen ? <X size={25} /> : <Menu size={25} />}
           </button>

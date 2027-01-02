@@ -1,35 +1,43 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import darkMobileVideo from "../assets/dark_theme_hero_mobile.mp4";
+import lightMobileVideo from "../assets/light_theme_hero_mobile.mp4";
 import "../style/hero.css";
 
 export default function Hero({ theme }) {
-  const videoRef = useRef(null);
   const [videoReady, setVideoReady] = useState(false);
-  const videoSource =
-    theme === "light"
-      ? "/light_theme_hero.mp4"
-      : "/dark_theme_hero.mp4";
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia("(max-width: 820px)").matches,
+  );
 
   useEffect(() => {
-    setVideoReady(false);
-    const video = videoRef.current;
-    video.load();
-    video.play().catch((error) => {
-      console.error("Unable to play the hero video:", error);
-    });
-  }, [videoSource]);
+    const mobileQuery = window.matchMedia("(max-width: 820px)");
+    const updateViewport = (event) => setIsMobile(event.matches);
+
+    mobileQuery.addEventListener("change", updateViewport);
+    return () => mobileQuery.removeEventListener("change", updateViewport);
+  }, []);
+
+  const videoSource =
+    isMobile
+      ? theme === "light"
+        ? lightMobileVideo
+        : darkMobileVideo
+      : theme === "light"
+        ? "/light_theme_hero.mp4"
+        : "/dark_theme_hero.mp4";
 
   return (
     <section className={`hero${videoReady ? " hero--ready" : ""}`}>
       <video
-        ref={videoRef}
         key={videoSource}
         src={videoSource}
-        preload="auto"
+        preload="metadata"
         autoPlay
         muted
         loop
         playsInline
         fetchPriority="high"
+        onLoadStart={() => setVideoReady(false)}
         onCanPlay={() => setVideoReady(true)}
         aria-label="SOA English Café hero video"
       />

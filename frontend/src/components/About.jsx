@@ -1,35 +1,11 @@
 
 import "../style/about.css";
-import aboutDarkTheme from "../assets/about_dark_theme.png";
-import aboutLightTheme from "../assets/about_light.png";
-import { useApiCollection } from "../utils/api.js";
-
-function ProfileCard({ profile }) {
-  return (
-    <article className="about-profile">
-      <img
-        src={profile.photo_url}
-        alt={`${profile.name}, ${profile.role}`}
-      />
-      <div className="about-profile-copy">
-        <h3>{profile.name}</h3>
-        <p className="about-profile-role">{profile.role}</p>
-        <blockquote>{profile.quote}</blockquote>
-      </div>
-    </article>
-  );
-}
+import aboutDarkTheme from "../assets/about_dark_theme.webp";
+import aboutLightTheme from "../assets/about_light.webp";
 
 function About({ theme }) {
   const aboutImage =
     theme === "dark" ? aboutDarkTheme : aboutLightTheme;
-  const {
-    data: founders,
-    error: founderError,
-    loading: founderLoading,
-  } = useApiCollection("/founders/");
-  const profileError = founderError;
-  const profileLoading = founderLoading;
 
   return (
     <section
@@ -38,7 +14,7 @@ function About({ theme }) {
       aria-labelledby="about-heading"
     >
       <div className="about-visual" aria-hidden="true">
-        <img src={aboutImage} alt="" />
+        <img src={aboutImage} alt="" loading="lazy" decoding="async" />
         <div className="about-visual-shade" />
       </div>
 
